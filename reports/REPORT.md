@@ -127,4 +127,4 @@
 
 Confidence intervals cover simulation noise only. They do not cover the chance that the backtest itself is wrong. Simulated pass rates are not a forecast. Expected evaluation and reset cost is not shown because no official price was found.
 
-Data: 3,593 sessions, 3,452 tradable. Commit `178dcc915a`, protocol `47abc31ece68725e`.
+Data: 3,593 sessions, 3,452 tradable. Commit `66f9f323c3`, protocol `47abc31ece68725e`.
