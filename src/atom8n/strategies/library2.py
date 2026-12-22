@@ -345,8 +345,8 @@ def vol_burst(s: Sessions, f: Features, p: P) -> Signals:
     b = bars(f, 5)
     m = np.abs(b.C - b.O) / f.prev_close[:, None]
     base = np.full(b.shape, nan)
-    for j in range(b.shape[1]):
-        base[:, j] = lagged_mean(m[:, j], 20)
+    for i in range(b.shape[1]):
+        base[:, i] = lagged_mean(m[:, i], 20)
     hit = (m > p["burst"] * base) & (b.end >= 9) & (b.end < N_RTH - 45) & b.done
     r, j = np.nonzero(hit)
     side = np.sign(b.C[r, j] - b.O[r, j])
