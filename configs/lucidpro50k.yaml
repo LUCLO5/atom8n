@@ -5,6 +5,7 @@
 name: LucidPro 50K
 retrieved: "2026-12-21"
 start_balance: 50000
+has_evaluation: true
 rules:
   profit_target: {value: 3000, status: VERIFIED, source: eval}
   max_loss_limit: {value: 2000, status: VERIFIED, source: eval}
@@ -47,6 +48,10 @@ rules:
     status: UNVERIFIED
     source: payouts
     note: The payouts page lists caps of 2,000 then 2,500, but the funded-account page advertises no simulated payout caps. We use the caps.
+  payout_goals: {value: [500, 500], status: VERIFIED, source: payouts}
+  consistency_strict: {value: false, status: VERIFIED, source: payouts}
+  max_payouts: {value: 5, status: UNVERIFIED, source: live, note: Payout 5 is the maximum level. Lucid may move an account to live review sooner.}
+  min_trading_days: {value: 0, status: VERIFIED, source: payouts, note: None listed.}
   payout_split: {value: 0.90, status: VERIFIED, source: payouts}
   commission_per_side: {value: {NQ: 1.75, MNQ: 0.50}, status: VERIFIED, source: commissions}
   commission_includes_exchange_fees:
@@ -54,10 +59,11 @@ rules:
     status: UNVERIFIED
     source: commissions
     note: The page does not say. The adverse and severe cost scenarios add exchange fees on top.
-  evaluation_price: {value: null, status: UNVERIFIED, source: fees, note: No dollar price in the official pages we could read.}
-  reset_price: {value: null, status: UNVERIFIED, source: fees}
+  purchase_price: {value: 180, status: UNVERIFIED, source: fees, note: "Undiscounted price with the daily loss limit on, reported by several reviewers who read Lucid's pricing cards in December 2026."}
+  reset_price: {value: 126, status: UNVERIFIED, source: fees, note: Reported the same way.}
   api_access: {value: null, status: UNVERIFIED, source: platforms, note: "The platforms page lists NinjaTrader, Tradovate, TradingView (CQG) and several Rithmic front ends. It says nothing about direct API access."}
 sources:
+  live: https://support.lucidtrading.com/en/articles/16558826-new-live-structure
   eval: https://support.lucidtrading.com/en/articles/12890029-lucidpro-evaluation-account
   drawdown: https://support.lucidtrading.com/en/articles/12890136-lucidpro-drawdown
   dll: https://support.lucidtrading.com/en/articles/12890122-lucidpro-daily-loss-limit

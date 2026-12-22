@@ -1,11 +1,11 @@
 {
- "rows_raw": 6512647,
- "spread_rows_excluded": 536352,
+ "rows_raw": 4433567,
+ "spread_rows_excluded": 304345,
  "out_of_order_rows": 0,
  "duplicate_rows": 0,
  "invalid_rows": 0,
  "rows_in_maintenance_hour": 9871,
- "rows_clean": 5966424,
+ "rows_clean": 4119351,
  "dataset": "GLBX.MDP3",
  "schema": "ohlcv-1m",
  "symbols": [
@@ -34,30 +34,17 @@
   "2020-07-01",
   "2021-12-05",
   "2022-01-02",
-  "2022-11-06",
-  "2024-09-18",
-  "2025-09-17",
-  "2025-09-24",
-  "2025-11-28",
-  "2026-01-31",
-  "2026-03-15",
-  "2026-03-16",
-  "2026-03-21",
-  "2026-04-10",
-  "2026-05-24",
-  "2026-11-01",
-  "2026-11-08",
-  "2026-11-15",
-  "2026-11-22"
+  "2022-11-06"
  ],
+ "sealed_from": "2023-01-01",
  "first_date": "2013-01-03",
- "last_date": "2026-12-18",
- "sessions": 3593,
- "tradable_sessions": 3452,
+ "last_date": "2022-12-30",
+ "sessions": 2567,
+ "tradable_sessions": 2474,
  "excluded": {
-  "holiday_or_early_close": 115,
-  "vendor_degraded": 17,
-  "over_15_missing_cash_minutes": 2
+  "holiday_or_early_close": 76,
+  "vendor_degraded": 12,
+  "over_15_missing_cash_minutes": 1
  },
  "missing_cash_minutes_on_tradable_days": 56,
  "rolls": [
@@ -260,86 +247,6 @@
    "date": "2022-12-13",
    "from": "NQZ2",
    "to": "NQH3"
-  },
-  {
-   "date": "2023-03-14",
-   "from": "NQH3",
-   "to": "NQM3"
-  },
-  {
-   "date": "2023-06-13",
-   "from": "NQM3",
-   "to": "NQU3"
-  },
-  {
-   "date": "2023-09-12",
-   "from": "NQU3",
-   "to": "NQZ3"
-  },
-  {
-   "date": "2023-12-12",
-   "from": "NQZ3",
-   "to": "NQH4"
-  },
-  {
-   "date": "2024-03-12",
-   "from": "NQH4",
-   "to": "NQM4"
-  },
-  {
-   "date": "2024-06-18",
-   "from": "NQM4",
-   "to": "NQU4"
-  },
-  {
-   "date": "2024-09-17",
-   "from": "NQU4",
-   "to": "NQZ4"
-  },
-  {
-   "date": "2024-12-18",
-   "from": "NQZ4",
-   "to": "NQH5"
-  },
-  {
-   "date": "2025-03-19",
-   "from": "NQH5",
-   "to": "NQM5"
-  },
-  {
-   "date": "2025-06-17",
-   "from": "NQM5",
-   "to": "NQU5"
-  },
-  {
-   "date": "2025-09-17",
-   "from": "NQU5",
-   "to": "NQZ5"
-  },
-  {
-   "date": "2025-12-16",
-   "from": "NQZ5",
-   "to": "NQH6"
-  },
-  {
-   "date": "2026-03-17",
-   "from": "NQH6",
-   "to": "NQM6"
-  },
-  {
-   "date": "2026-06-16",
-   "from": "NQM6",
-   "to": "NQU6"
-  },
-  {
-   "date": "2026-09-15",
-   "from": "NQU6",
-   "to": "NQZ6"
-  },
-  {
-   "date": "2026-12-15",
-   "from": "NQZ6",
-   "to": "NQH7"
   }
  ],
  "instruments_present": [
@@ -347,5 +254,5 @@
  ],
  "mnq_present": false,
  "data_type": "OHLCV bars only: no trades, quotes or order book",
- "sessions_sha256": "2da58d389fa560046cecbacb7432bf776e48ce9f11efad466f1d53668afd06fa"
+ "sessions_sha256": "d8c276ed6995cacb7eb3590e12ad344411595e54e673e57fd726a5a769194eda"
 }

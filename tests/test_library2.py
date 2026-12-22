@@ -15,7 +15,7 @@ from atom8n.features import Features
 from atom8n.kernel import simulate
 from atom8n.risk import RiskConfig
 from atom8n.rules import RuleSet
-from atom8n.strategies import LIBRARY, LIBRARY2, REGISTRY
+from atom8n.strategies import LIBRARY, LIBRARY2, LIBRARY3, REGISTRY
 from atom8n.strategies.bars import Bars, bars
 from atom8n.strategies.library2 import hmm_high_vol
 
@@ -35,11 +35,11 @@ def market2():
     return s, Features(s)
 
 
-@pytest.mark.parametrize("st", LIBRARY2, ids=lambda s: s.name)
+@pytest.mark.parametrize("st", [*LIBRARY2, *LIBRARY3], ids=lambda s: s.name)
 def test_no_look_ahead(market2, st):
     s, f = market2
     rng = np.random.default_rng(9)
-    points = [(int(r), int(t)) for r, t in zip(rng.integers(130, len(s), 3), rng.integers(RTH_OPEN, RTH_CLOSE, 3))]
+    points = [(int(r), int(t)) for r, t in zip(rng.integers(130, len(s), 3), rng.integers(RTH_OPEN, RTH_CLOSE, 3))] + [(150, slot(3, 10)), (171, slot(23, 7))]
     for p in params(st):
         sig = st.generate(s, f, p)
         x = sig.intents
@@ -55,7 +55,7 @@ def test_no_look_ahead(market2, st):
                 assert np.allclose(a[col].astype(float), b[col].astype(float), equal_nan=True, rtol=1e-7), (col, row, now)
 
 
-@pytest.mark.parametrize("st", LIBRARY2, ids=lambda s: s.name)
+@pytest.mark.parametrize("st", [*LIBRARY2, *LIBRARY3], ids=lambda s: s.name)
 def test_both_simulators_agree_and_rules_hold(market2, st):
     s, f = market2
     r = RuleSet.load().override(max_loss_limit=1e9, daily_loss_limit_enabled=False, profit_target=1e9, locked_floor=1e9)
@@ -80,7 +80,7 @@ def test_registry_matches_code_and_budget():
     assert b["prior_configs"] == sum(len(s.configs()) for s in LIBRARY)
     for s in LIBRARY2:
         assert s.rationale and s.entry and s.exits and s.regime and s.source and s.family
-    assert len(REGISTRY) == len(LIBRARY) + len(LIBRARY2)
+    assert len(REGISTRY) == len(LIBRARY) + len(LIBRARY2) + len(LIBRARY3)
 
 
 def test_gates_were_not_loosened():

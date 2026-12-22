@@ -16,6 +16,7 @@ from .config import CONFIG_DIR, ROOT, code_fingerprint, data_dir, file_sha256, f
 from .costs import CostModel
 from .data import Sessions
 from .features import Features
+from .holdout import HoldoutSealed
 from .kernel import TRADE, simulate
 from .montecarlo import day_table, draw_days, run_paths, scaled, summarize
 from .risk import RiskConfig
@@ -23,8 +24,19 @@ from .rules import RuleSet
 from .strategies import LIBRARIES, REGISTRY, Strategy
 
 RESEARCH = ROOT / "research"
-RESULTS = {1: ROOT / "reports" / "results", 2: ROOT / "reports" / "results_v2"}
-PROTOCOLS = {1: "protocol.yaml", 2: "protocol_v2.yaml"}
+RESULTS = {1: ROOT / "reports" / "results", 2: ROOT / "reports" / "results_v2", 3: ROOT / "research" / "results"}
+PROTOCOLS = {1: "protocol.yaml", 2: "protocol_v2.yaml", 3: "protocol_v3.yaml"}
+
+
+def canonical_data_hash(path: Path) -> str:
+    """Same id for the sealed file and the earlier file it was proven equal to, so old records still match."""
+    h = file_sha256(path)[:16]
+    f = RESEARCH / "data_lineage.json"
+    if f.exists():
+        line = json.loads(f.read_text())
+        if h == line["current"]:
+            return next(iter(line["equivalent"]))
+    return h
 SIM_VERSION = 3  # bump when trade generation changes; old ledger rows stay. See docs/AMENDMENTS.md
 
 
@@ -64,13 +76,9 @@ class Research:
         path = data or data_dir() / "sessions.npz"
         if not path.exists():
             raise FileNotFoundError(f"{path} not found; run: atom8n ingest --archive <databento zip>")
-        self.data_hash = file_sha256(path)[:16]
-        self._full = Sessions.load(path)
+        self.data_hash = canonical_data_hash(path)
         P = self.protocol["partitions"]
-        end = self._full.between("1900-01-01", P["validation"][1])[-1]
-        # Research code sees a copy that ends before the holdout begins: it cannot leak what it does not have.
-        self.s = Sessions(**{k: getattr(self._full, k)[: end + 1] for k in
-                             ("dates", "symbols", "o", "h", "l", "c", "v", "prev", "tradable")})
+        self.s = Sessions.load(path)  # refuses any file that contains the sealed years
         self.f = Features(self.s)
         self.ref, self.root = float(self.protocol["pricing"]["reference_price"]), self.protocol["pricing"]["root"]
         self.trials = Ledger(RESEARCH / "ledger.jsonl")
@@ -293,22 +301,8 @@ class Research:
         return rec
 
     def open_holdout(self, st: Strategy, p: dict[str, Any], risk_dollars: float) -> dict[str, Any]:
-        """One look per strategy per protocol, logged before the result is computed."""
-        key = dict(strategy=st.name, protocol=self.protocol_hash, data=self.data_hash)
-        for r in self.opened.rows:
-            if all(r[k] == v for k, v in key.items()) and r["params"] != p:
-                raise PermissionError(f"holdout already opened for {st.name} with other parameters; a new untouched period is required")
-        if not any(all(r[k] == v for k, v in (key | {"params": p}).items()) for r in self.opened.rows):
-            self.opened.add(key | {"params": p, "at": now(), "commit": git_head()})
-        s, f = self._full, Features(self._full)
-        rows = self._rows(s, *self.protocol["partitions"]["holdout"])
-        t = simulate(s, st.generate(s, f, p), st.max_trades)
-        t = t[np.isin(t["row"], rows)]
-        np.save(self.cache / f"holdout-{st.name}.npy", t)
-        m = validation.metrics(t, rows, self.root, self.ref, self.seed, self.protocol["budget"]["bootstrap"])
-        r = scaled(t, CostModel.load("baseline", self.root), self.ref)["r"]
-        m["regimes"] = validation.regimes(t, r, s, f, self.train_rows) if len(t) else {}
-        return {"metrics": m, "account": self.account_sims(t, rows, f.atr_pct, risk_dollars)}
+        """Disabled. A blind test now goes through atom8n.holdout.unseal, with a frozen spec and the owner's approval."""
+        raise HoldoutSealed(f"{st.name}: the holdout is not opened during research")
 
     def run_judgements(self, limit: int | None = None, rejudge: bool = False, jobs: int = 1) -> int:
         have = set() if rejudge else {(r["strategy"], r["protocol"], r["data"]) for r in self.verdicts.rows}

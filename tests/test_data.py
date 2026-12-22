@@ -12,9 +12,11 @@ import zstandard
 from atom8n.calendar import RTH_OPEN, is_standard_day, slot
 from atom8n.data import Sessions
 from atom8n.features import Features
+from atom8n.holdout import HoldoutSealed, Permit
 from atom8n.ingest import DataError, ingest
 from atom8n.instruments import expiry_year, round_tick
 
+FAKE = Permit("synthetic-test-data", "none")  # hand-made bars with 2024 dates, not market data
 HEAD = "ts_event,rtype,publisher_id,instrument_id,open,high,low,close,volume,symbol\n"
 
 
@@ -48,8 +50,8 @@ def make_days(dates, lead):
 def test_roll_is_causal_and_prior_stats_use_the_same_contract(tmp_path):
     days = [dt.date(2024, 3, 4) + dt.timedelta(i) for i in range(5)]
     a = archive(tmp_path / "a.zip", make_days(days, [1, 1, 2, 2, 2]) + [row(dt.datetime(2024, 3, 4, 15), 9, 5, 5, "NQH4-NQM4")])
-    rep = ingest(a, tmp_path / "s.npz", tmp_path / "r.json")
-    s = Sessions.load(tmp_path / "s.npz")
+    rep = ingest(a, tmp_path / "s.npz", tmp_path / "r.json", FAKE)
+    s = Sessions.load(tmp_path / "s.npz", FAKE)
     assert list(s.symbols) == ["NQH4", "NQH4", "NQM4", "NQM4"]  # volume moved on day 3, so we roll on day 4
     assert s.prev[2, 3] == 202  # prior close of the NEW contract, not the old one's 102
     assert rep["spread_rows_excluded"] == 1 and len(rep["rolls"]) == 1
@@ -61,7 +63,7 @@ def test_duplicates_disorder_and_bad_rows_are_counted(tmp_path):
     days = [dt.date(2024, 1, 8) + dt.timedelta(i) for i in range(3)]
     rows = make_days(days, [1, 1, 1])
     rows += [rows[0], "2024-01-08T14:31:00.000000000Z,33,1,1,100.10,101,99,100,5,NQH4\n"]
-    rep = ingest(archive(tmp_path / "a.zip", rows), tmp_path / "s.npz", tmp_path / "r.json")
+    rep = ingest(archive(tmp_path / "a.zip", rows), tmp_path / "s.npz", tmp_path / "r.json", FAKE)
     assert rep["out_of_order_rows"] >= 1 and rep["duplicate_rows"] == 2
 
 
@@ -78,8 +80,8 @@ def test_daylight_saving_keeps_the_cash_open_in_place(tmp_path):
     for d, h in ((7, 14), (8, 14), (11, 13)):
         for m in range(390):
             rows.append(row(dt.datetime(2024, 3, d, h, 30) + dt.timedelta(minutes=m), 1, 100, 5, "NQH4"))
-    ingest(archive(tmp_path / "a.zip", rows), tmp_path / "s.npz", tmp_path / "r.json")
-    s = Sessions.load(tmp_path / "s.npz")
+    ingest(archive(tmp_path / "a.zip", rows), tmp_path / "s.npz", tmp_path / "r.json", FAKE)
+    s = Sessions.load(tmp_path / "s.npz", FAKE)
     assert [int(np.argmax(~np.isnan(r))) for r in s.c] == [RTH_OPEN, RTH_OPEN]
     assert slot(17, 0) == 0 and slot(16, 59) == 1439
 
@@ -92,3 +94,15 @@ def test_calendar_and_symbols():
     assert round_tick(100.13) == 100.25 and round_tick(100.13, how="down") == 100.0
 
 
+
+
+def test_ingest_drops_the_sealed_years_and_loader_refuses_them(tmp_path):
+    days = [dt.date(2022, 12, 27) + dt.timedelta(i) for i in range(4)] + [dt.date(2023, 1, 3), dt.date(2023, 1, 4)]
+    a = archive(tmp_path / "a.zip", make_days(days, [1] * 6))
+    rep = ingest(a, tmp_path / "s.npz", tmp_path / "r.json")
+    s = Sessions.load(tmp_path / "s.npz")
+    assert str(s.dates[-1]) == "2022-12-30" and rep["last_date"] == "2022-12-30" and "2023" not in (tmp_path / "r.json").read_text().replace(
+        rep["sealed_from"], "")
+    ingest(a, tmp_path / "full.npz", tmp_path / "r2.json", FAKE)
+    with pytest.raises(HoldoutSealed):
+        Sessions.load(tmp_path / "full.npz")

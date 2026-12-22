@@ -7,6 +7,7 @@ from pathlib import Path
 
 import numpy as np
 
+from . import holdout
 from .calendar import MINUTES
 
 
@@ -27,8 +28,9 @@ class Sessions:
         return len(self.dates)
 
     @staticmethod
-    def load(path: Path) -> Sessions:
+    def load(path: Path, permit: holdout.Permit | None = None) -> Sessions:
         z = np.load(path)
+        holdout.check(z["dates"], permit)
         return Sessions(z["dates"], z["symbols"], z["o"], z["h"], z["l"], z["c"], z["v"], z["prev"], z["tradable"])
 
     def between(self, start: str, end: str) -> np.ndarray:

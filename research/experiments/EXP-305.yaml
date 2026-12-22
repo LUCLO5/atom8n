@@ -1,0 +1,57 @@
+experiment: EXP-305
+batch: A
+strategy: macro_release
+title: Reaction to 7:30 CT releases
+hypothesis: US data lands at 7:30 CT. A shock that large takes longer than five minutes to absorb, or overshoots.
+why_now: Volatility bursts in cash hours failed. Scheduled releases before the open are a separate, more specific
+  event.
+entry: At 7:35 CT, if the five-minute move is 3 or 5 times its 20-day norm.
+exit: 0.12 ATR stop; flat 8:25 CT.
+conditions: Release days
+proxies: Releases are inferred from the size of the move. No news calendar is used.
+source: Original
+data:
+  development:
+  - '2013-01-01'
+  - '2018-12-31'
+  validation_reused:
+  - '2019-01-01'
+  - '2022-12-31'
+  holdout: sealed, not accessed
+parameters:
+  burst:
+  - 3.0
+  - 5.0
+  mode:
+  - follow
+  - fade
+max_configurations: 4
+search: exhaustive over the grid above; nothing else
+max_trades_per_day: 1
+position_sizing:
+- 1 MNQ
+- 2 MNQ
+- 3 MNQ
+costs: configs/costs.yaml baseline; adverse and severe reported
+execution: next bar open for market orders; stop before target; NQ prices used for MNQ
+statistics:
+  min_trades: 200
+  mean_net_r_ci95_low_above: 0.0
+  profit_factor_min: 1.1
+  adverse_cost_mean_r_above: 0.0
+  deflated_sharpe_min: 0.95
+  spa_p_max: 0.1
+  positive_year_share_min: 0.6
+  worst_regime_mean_r_above: -0.1
+  neighbour_positive_share_min: 0.6
+  random_direction_p_max: 0.05
+  mean_r_without_best_5pct_above: 0.0
+account_success:
+  p_payout_min: 0.6
+  p_fail_before_payout_max: 0.35
+  adverse_p_payout_min: 0.5
+  p_payout_over_no_edge_min: 0.1
+  half_edge_expected_net_above: 0.0
+reject_if: any statistical or payout gate is missed
+stop_after: 4 configurations, one judgement
+source_hash: eb407d9e63a42c60

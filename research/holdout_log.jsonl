@@ -1,0 +1,5 @@
+{"at": "2026-12-22T04:59:52+00:00", "event": "DISCLOSURE", "note": "Rounds 1 and 2 kept the full 2013-2026 file on disk. Research code only received a copy ending in 2022. No strategy was ever run on 2023-2026."}
+{"at": "2026-12-22T04:59:52+00:00", "event": "DISCLOSURE", "note": "During the round 1 data quality check, the median cash close, median daily range as a percentage and count of tradable sessions were printed for each of 2023, 2024, 2025 and 2026. These are price-level and volatility summaries, not returns."}
+{"at": "2026-12-22T04:59:52+00:00", "event": "DISCLOSURE", "note": "The 28,000 reference index level used to size contracts comes from December 2026 prices."}
+{"at": "2026-12-22T04:59:52+00:00", "event": "DISCLOSURE", "note": "Two abstracts on MNQ signals in 2021-2025 (arXiv 2605.04004 and 2605.11423) appeared in a search in round 2. They were not opened."}
+{"at": "2026-12-22T04:59:52+00:00", "event": "SEALED", "note": "2023-01-01 to 2026-12-18 removed from the research data file. Loader refuses any file containing it."}

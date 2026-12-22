@@ -18,6 +18,7 @@ import numpy as np
 import polars as pl
 import zstandard
 
+from . import holdout
 from .calendar import MINUTES, RTH_CLOSE, RTH_OPEN, is_standard_day
 from .config import file_sha256
 from .instruments import expiry_year
@@ -189,9 +190,16 @@ def build_sessions(df: pl.DataFrame, info: dict[str, Any], rep: dict[str, Any], 
     return rep
 
 
-def ingest(archive: Path, out: Path, report: Path) -> dict[str, Any]:
+def ingest(archive: Path, out: Path, report: Path, permit: holdout.Permit | None = None) -> dict[str, Any]:
     raw, info = read_archive(archive)
+    if permit is None:  # drop the sealed years first, so nothing downstream can see or summarise them
+        cut = str(holdout.SEAL_START)
+        raw = raw.filter(pl.col("ts_event").str.slice(0, 10) < cut)
+        info["degraded_dates"] = [d for d in info["degraded_dates"] if d < cut]
+        info["sealed_from"] = cut
     df, rep = clean(raw)
+    if permit is None:
+        df = df.filter(pl.col("date") < holdout.SEAL_START.astype(object))
     rep = build_sessions(df, info, rep, out)
     report.parent.mkdir(parents=True, exist_ok=True)
     report.write_text(json.dumps(rep, indent=1, default=str))
