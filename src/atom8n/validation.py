@@ -87,7 +87,7 @@ def regimes(trades: np.ndarray, r: np.ndarray, s: Sessions, f: Features, train_r
         "uptrend": trend[row], "downtrend": ~trend[row],
         "long": trades["side"] > 0, "short": trades["side"] < 0,
     }
-    out = {k: {"n": int(m.sum()), "mean_r": float(r[m].mean()) if m.any() else None} for k, m in masks.items()}
+    out: dict[str, Any] = {k: {"n": int(m.sum()), "mean_r": float(r[m].mean()) if m.any() else None} for k, m in masks.items()}
     yr = s.dates[row].astype("datetime64[Y]").astype(int) + 1970
     out["years"] = {int(y): {"n": int((yr == y).sum()), "mean_r": float(r[yr == y].mean()), "sum_r": float(r[yr == y].sum())}
                     for y in np.unique(yr)}
@@ -137,7 +137,7 @@ def account(sim: dict[str, Any], g: dict[str, float]) -> Verdict:
     b, a, z = sim["baseline"]["evaluation"], sim["adverse"]["evaluation"], sim["no_edge"]["evaluation"]
     gates = [
         gate("P(pass evaluation)", b["p_pass"], g["pass_probability_min"], ">="),
-        gate("P(fail evaluation)", b["p_fail"], g["failure_probability_max"], "<="),
+        gate("P(fail or stall in evaluation)", b["p_fail_effective"], g["failure_probability_max"], "<="),
         gate("P(pass) at adverse costs", a["p_pass"], g["adverse_pass_probability_min"], ">="),
         gate("P(pass) above no-edge control", b["p_pass"] - z["p_pass"], g["pass_edge_over_no_edge_min"], ">="),
     ]

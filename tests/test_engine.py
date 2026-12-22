@@ -190,3 +190,15 @@ def test_look_ahead_test_has_teeth(market):
         y = leaky.generate(cut, Features(cut), {}).intents
         diffs += int(x[x["row"] == row]["side"][0] != y[y["row"] == row]["side"][0])
     assert diffs > 5
+
+
+def test_no_signal_while_the_market_is_halted():
+    """Regression: March 2020 circuit breakers. No print at decision time means no trade, in both simulators."""
+    s = synthetic(40, seed=4)
+    st = REGISTRY["gap"]
+    p = {"mode": "follow", "min_gap": 0.0}
+    x = st.generate(s, Features(s), p).intents
+    r = int(x["row"][-1])
+    for a in (s.o, s.h, s.l, s.c):
+        a[r, RTH_OPEN + 10 : RTH_OPEN + 20] = np.nan
+    assert r not in st.generate(s, Features(s), p).intents["row"]

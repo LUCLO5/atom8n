@@ -1,1 +1,72 @@
-draft
+ATOM8N COMMERCIAL SOFTWARE LICENSE
+
+DRAFT - NOT REVIEWED BY A LAWYER - DO NOT RELY ON OR SELL UNDER THIS TEXT UNTIL IT HAS BEEN.
+
+Copyright (c) 2026 [COPYRIGHT HOLDER LEGAL NAME - TO BE COMPLETED]. All rights reserved.
+
+1. DEFINITIONS
+"Software" means the source code, configuration, documentation and reports in this repository.
+"Licensor" means [LEGAL NAME / BUSINESS ENTITY - TO BE COMPLETED].
+"Licensee" means the one person or legal entity named in a written License Confirmation.
+"License Confirmation" means a message from the Licensor that names the Licensee and confirms the grant.
+
+2. NO RIGHTS WITHOUT A LICENSE
+The Software is proprietary. It is not open source. Being able to view it, including on a public website,
+grants no right to use, copy, modify or distribute it, except rights that the hosting service's terms or
+applicable law give and that this text cannot remove.
+
+3. GRANT
+After the Licensee has paid the License Fee AND received a License Confirmation, the Licensor grants the
+Licensee a non-exclusive, non-transferable, non-sublicensable, perpetual license to install, run and modify
+the Software for the Licensee's own internal use, including the Licensee's own trading, subject to these
+terms. Payment alone does not create a license. If the Licensor declines a request, it will return the payment
+[REFUND TERMS, INCLUDING NETWORK FEES AND SOL PRICE CHANGES - TO BE COMPLETED].
+
+4. LICENSE FEE
+The fee is USD 250, paid once. It is payable in SOL on the Solana network to:
+
+    138nU4rsn45XxCLmZdp2MDjhhEY446j7fZCMBhVg4FE5
+
+The amount of SOL is USD 250 divided by the SOL-USD spot price published by Coinbase at the time of payment,
+rounded up to four decimal places. If that price is unavailable, the CoinGecko SOL/USD price applies.
+Price tolerance and quote expiry: [TO BE COMPLETED]. The Licensee pays network fees and any taxes.
+Taxes: [TO BE COMPLETED]. The Licensor never asks for a private key or seed phrase.
+
+5. RESTRICTIONS
+The Licensee may not, without prior written permission: (a) distribute, publish, sell, rent, lend or host the
+Software or a modified version for others; (b) sublicense or transfer the license; (c) offer the Software, or a
+service that gives others its functions, commercially; or (d) remove copyright or license notices.
+
+6. OWNERSHIP
+The Licensor keeps all right, title and interest in the Software. Nothing here is a sale of the Software.
+Ownership of Licensee modifications: [TO BE COMPLETED].
+
+7. THIRD-PARTY COMPONENTS
+Third-party packages used by the Software remain under their own licenses, which this license does not limit.
+Market data is not included. The Licensee must obtain its own data rights.
+
+8. NO ADVICE, NO PROMISE OF RESULTS
+The Software is a research tool. The Licensor is not acting as an investment adviser, broker or fiduciary, and no
+advisory relationship is created. The Licensor does not promise profit, that any strategy works, that any
+evaluation will be passed, that a payout will be made, or that use complies with the rules of any trading firm.
+Futures trading can lose more than the amount deposited. At the date of this draft the Software's own tests found
+no validated strategy.
+
+9. DISCLAIMER OF WARRANTY
+TO THE EXTENT THE LAW ALLOWS, THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+INCLUDING MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, ACCURACY AND NON-INFRINGEMENT.
+
+10. LIMITATION OF LIABILITY
+TO THE EXTENT THE LAW ALLOWS, THE LICENSOR IS NOT LIABLE FOR TRADING LOSSES, LOST PROFITS, LOST ACCOUNTS OR FEES,
+OR ANY INDIRECT OR CONSEQUENTIAL LOSS. TOTAL LIABILITY IS LIMITED TO THE LICENSE FEE PAID. Nothing here limits
+liability or consumer rights that the law does not allow to be limited.
+
+11. TERMINATION
+The license ends if the Licensee materially breaches it and does not cure the breach within [30] days of notice.
+On termination the Licensee must stop using the Software and delete its copies. Sections 5 to 10 survive.
+
+12. GENERAL
+Governing law and venue: [JURISDICTION - TO BE COMPLETED]. If a term is unenforceable, the rest stands. This is the
+whole agreement about the Software.
+
+Contact for licenses and notices: [CONTACT - TO BE COMPLETED]

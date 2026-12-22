@@ -24,6 +24,7 @@ from .strategies import LIBRARY, REGISTRY, Strategy
 
 RESEARCH = ROOT / "research"
 RESULTS = ROOT / "reports" / "results"
+SIM_VERSION = 2  # bump when trade generation changes; old ledger rows stay. See docs/AMENDMENTS.md
 
 
 def now() -> str:
@@ -88,7 +89,7 @@ class Research:
 
     # ---- stage A: every configuration, pre-holdout data only -------------------------------
     def trial_id(self, st: Strategy, p: dict[str, Any]) -> str:
-        return fingerprint([st.name, p, self.data_hash, self.protocol_hash])
+        return fingerprint([st.name, p, self.data_hash, self.protocol_hash, SIM_VERSION])
 
     def trades(self, st: Strategy, p: dict[str, Any]) -> np.ndarray:
         path = self.cache / f"{self.trial_id(st, p)}.npy"
@@ -110,7 +111,7 @@ class Research:
                 if tid in done:
                     continue
                 t = self.trades(st, p)
-                rec: dict[str, Any] = dict(id=tid, at=now(), strategy=st.name, params=p, data=self.data_hash,
+                rec: dict[str, Any] = dict(id=tid, sim_version=SIM_VERSION, at=now(), strategy=st.name, params=p, data=self.data_hash,
                                            protocol=self.protocol_hash, code=code_fingerprint(), commit=git_head())
                 for name, rows in (("train", self.train_rows), ("validation", self._rows(self.s, *self.protocol["partitions"]["validation"]))):
                     x = t[np.isin(t["row"], rows)]
@@ -174,9 +175,9 @@ class Research:
         sizes = {}
         for x in A["risk_grid"]:
             r = summarize(run_paths(tb, idx_e, rules, cfg(x), self.root), "evaluation", rules)
-            sizes[x] = {k: r[k] for k in ("p_pass", "p_fail", "p_unresolved", "days_to_pass")}
+            sizes[x] = {k: r[k] for k in ("p_pass", "p_fail_effective", "p_unresolved", "share_of_signals_not_taken", "days_to_pass")}
         if risk_dollars is None:
-            risk_dollars = max(sizes, key=lambda k: (sizes[k]["p_pass"], -sizes[k]["p_fail"]))
+            risk_dollars = max(sizes, key=lambda k: (sizes[k]["p_pass"], -sizes[k]["p_fail_effective"]))
         c = cfg(risk_dollars)
         gross_r = float(np.nanmean(tb.gross / tb.risk)) if len(t) else 0.0
         flat = replace(tb, net=tb.net - gross_r * tb.risk)
@@ -271,8 +272,8 @@ class Research:
         m["regimes"] = validation.regimes(t, r, s, f, self.train_rows) if len(t) else {}
         return {"metrics": m, "account": self.account_sims(t, rows, f.atr_pct, risk_dollars)}
 
-    def run_judgements(self, limit: int | None = None) -> int:
-        have = {(r["strategy"], r["protocol"], r["data"]) for r in self.verdicts.rows}
+    def run_judgements(self, limit: int | None = None, rejudge: bool = False) -> int:
+        have = set() if rejudge else {(r["strategy"], r["protocol"], r["data"]) for r in self.verdicts.rows}
         todo = [st for st in LIBRARY if (st.name, self.protocol_hash, self.data_hash) not in have]
         if not todo:
             return 0

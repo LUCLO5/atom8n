@@ -12,6 +12,9 @@ from .instruments import INSTRUMENTS
 from .rules import RuleSet
 from .stats import stationary_index, wilson
 
+# An account the risk manager will no longer trade is lost in practice even if Lucid has not closed it.
+STALL_DAYS = 40
+
 
 @dataclass
 class DayTable:
@@ -82,6 +85,7 @@ def run_paths(t: DayTable, idx: np.ndarray, rules: RuleSet, risk: Any, root: str
     paid, n_paid, first_pay = np.zeros(P), np.zeros(P, int), np.full(P, -1)
     target = s0 + rules["profit_target"]
     consistency_block = np.zeros(P, bool)
+    last_trade, offered, taken = np.zeros(P, int), np.zeros(P, int), np.zeros(P, int)
     K = t.risk.shape[1]
     unreal = rules["mll_counts_unrealized"]
     for d in range(D):
@@ -105,6 +109,9 @@ def run_paths(t: DayTable, idx: np.ndarray, rules: RuleSet, risk: Any, root: str
                 q = np.floor(bud * t.vol[i] / ((rk + t.cost[i, k]) * mult))
             q = np.where(has, np.clip(np.nan_to_num(q), 0, cap), 0)
             go = q > 0
+            offered += ~np.isnan(rk) & ~lock & alive
+            taken += go
+            last_trade = np.where(go, d + 1, last_trade)
             worst = np.where(go, np.nan_to_num(t.mae[i, k]) * mult * q, 0.0)
             pnl = np.where(go, np.nan_to_num(t.net[i, k]) * mult * q, 0.0)
             low = bal - (worst if unreal else 0.0)
@@ -157,7 +164,8 @@ def run_paths(t: DayTable, idx: np.ndarray, rules: RuleSet, risk: Any, root: str
             cyc_profit, cyc_max = np.where(pay, 0.0, cyc_profit), np.where(pay, 0.0, cyc_max)
     return dict(passed=passed, failed=failed, days=day_end, dll_hits=dll_hits, dd_intra=dd_intra, dd_eod=dd_eod,
                 streak=worst_streak, balance=bal, paid=paid, n_paid=n_paid, first_pay=first_pay,
-                consistency_block=consistency_block, floor=floor)
+                consistency_block=consistency_block, floor=floor, offered=offered, taken=taken,
+                stalled=alive & ((bal - floor < risk.min_buffer) | (D - last_trade >= STALL_DAYS)))
 
 
 def summarize(r: dict[str, np.ndarray], phase: str, rules: RuleSet) -> dict[str, Any]:
@@ -166,6 +174,10 @@ def summarize(r: dict[str, np.ndarray], phase: str, rules: RuleSet) -> dict[str,
     out: dict[str, Any] = {
         "paths": P,
         "p_fail": float(r["failed"].mean()), "p_fail_ci": wilson(r["failed"].sum(), P),
+        "p_stalled": float(r["stalled"].mean()),
+        "p_fail_effective": float((r["failed"] | r["stalled"]).mean()),
+        "p_fail_effective_ci": wilson((r["failed"] | r["stalled"]).sum(), P),
+        "share_of_signals_not_taken": float(1 - r["taken"].sum() / max(1, r["offered"].sum())),
         "p_daily_limit_hit": float((r["dll_hits"] > 0).mean()),
         "dd_intraday_median": q(r["dd_intra"], 50), "dd_intraday_p95": q(r["dd_intra"], 95),
         "dd_eod_median": q(r["dd_eod"], 50), "dd_eod_p95": q(r["dd_eod"], 95),
@@ -176,7 +188,7 @@ def summarize(r: dict[str, np.ndarray], phase: str, rules: RuleSet) -> dict[str,
         p = float(r["passed"].mean())
         out |= {
             "p_pass": p, "p_pass_ci": wilson(r["passed"].sum(), P),
-            "p_unresolved": float((~r["passed"] & ~r["failed"]).mean()),
+            "p_unresolved": float((~r["passed"] & ~r["failed"] & ~r["stalled"]).mean()),
             "days_to_pass": {k: q(d, v) for k, v in dict(p10=10, median=50, p90=90).items()},
             "mean_days_to_pass": float(d.mean()) if len(d) else None,
             "expected_attempts_per_pass": 1 / p if p else None,
@@ -184,7 +196,7 @@ def summarize(r: dict[str, np.ndarray], phase: str, rules: RuleSet) -> dict[str,
     else:
         first = r["first_pay"][r["first_pay"] > 0]
         out |= {
-            "p_any_payout": float((r["n_paid"] > 0).mean()), "p_any_payout_ci": wilson((r["n_paid"] > 0).sum(), P),
+            "p_any_payout": float((r["n_paid"] > 0).mean()), "p_any_payout_ci": wilson(float((r["n_paid"] > 0).sum()), P),
             "median_days_to_first_payout": q(first, 50),
             "mean_trader_payout": float(r["paid"].mean() * rules["payout_split"]),
             "median_trader_payout": float(np.median(r["paid"]) * rules["payout_split"]),

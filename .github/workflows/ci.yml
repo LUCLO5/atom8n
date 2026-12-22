@@ -1,0 +1,19 @@
+name: ci
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --extra dev --python ${{ matrix.python }} --locked
+      - run: uv run --no-sync ruff check src tests scripts
+      - run: uv run --no-sync mypy
+      - run: uv run --no-sync pytest

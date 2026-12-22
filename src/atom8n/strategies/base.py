@@ -58,6 +58,7 @@ class Strategy:
             s.tradable[x["row"]]
             & np.isfinite(x["stop"])
             & np.isfinite(x["price"])
+            & ~np.isnan(s.c[x["row"], x["slot"]])  # no print at decision time (halt, outage): no decision
             & ((x["row"] < len(s) - 1) | (x["slot"] <= s.now))
         )
         x = x[ok]
