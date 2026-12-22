@@ -20,10 +20,11 @@ from .kernel import TRADE, simulate
 from .montecarlo import day_table, draw_days, run_paths, scaled, summarize
 from .risk import RiskConfig
 from .rules import RuleSet
-from .strategies import LIBRARY, REGISTRY, Strategy
+from .strategies import LIBRARIES, REGISTRY, Strategy
 
 RESEARCH = ROOT / "research"
-RESULTS = ROOT / "reports" / "results"
+RESULTS = {1: ROOT / "reports" / "results", 2: ROOT / "reports" / "results_v2"}
+PROTOCOLS = {1: "protocol.yaml", 2: "protocol_v2.yaml"}
 SIM_VERSION = 2  # bump when trade generation changes; old ledger rows stay. See docs/AMENDMENTS.md
 
 
@@ -53,10 +54,13 @@ class Ledger:
 
 
 class Research:
-    def __init__(self, data: Path | None = None, log: Any = print) -> None:
-        self.log = log
-        self.protocol = load_yaml("protocol.yaml")
-        self.protocol_hash = file_sha256(CONFIG_DIR / "protocol.yaml")[:16]
+    def __init__(self, data: Path | None = None, log: Any = print, version: int = 1) -> None:
+        self.log, self.version = log, version
+        self.protocol = load_yaml(PROTOCOLS[version])
+        self.protocol_hash = file_sha256(CONFIG_DIR / PROTOCOLS[version])[:16]
+        self.library = LIBRARIES[version]
+        self.earlier = [st for v, lib in LIBRARIES.items() if v < version for st in lib]
+        self.results = RESULTS[version]
         path = data or data_dir() / "sessions.npz"
         if not path.exists():
             raise FileNotFoundError(f"{path} not found; run: atom8n ingest --archive <databento zip>")
@@ -101,11 +105,11 @@ class Research:
 
     def run_trials(self) -> int:
         done = {r["id"] for r in self.trials.rows}
-        total = sum(len(st.configs()) for st in LIBRARY)
+        total = sum(len(st.configs()) for st in self.library)
         if total > self.protocol["budget"]["max_configs"]:
             raise RuntimeError(f"{total} configurations exceed the frozen budget")
         n = 0
-        for st in LIBRARY:
+        for st in self.library:
             for p in st.configs():
                 tid = self.trial_id(st, p)
                 if tid in done:
@@ -187,6 +191,11 @@ class Research:
                 "evaluation": summarize(run_paths(x, idx_e, rules, c, self.root), "evaluation", rules),
                 "funded": summarize(run_paths(x, idx_f, rules, c, self.root, "funded"), "funded", rules),
             }
+        if self.version >= 2:
+            one = replace(base_cfg, max_risk_per_trade=1e9, risk_fraction_of_buffer=1.0, max_net_micros=1)
+            out["one_mnq"] = {sc: summarize(run_paths(table(sc), idx_e, rules, one, self.root), "evaluation", rules)
+                              for sc in ("baseline", "adverse")}
+            out["extra_r_needed"] = self._extra_edge(tb, idx_e, rules, c)
         no_dll = rules.override(daily_loss_limit_enabled=False)
         soft = rules.override(mll_counts_unrealized=False, dll_counts_unrealized=False)
         out["rule_sensitivity"] = {
@@ -195,22 +204,42 @@ class Research:
         }
         return out
 
+    def _extra_edge(self, tb: Any, idx: np.ndarray, rules: RuleSet, cfg: RiskConfig) -> float | None:
+        """How much more average R per trade this strategy would need to reach the required pass rate."""
+        need = self.protocol["gates"]["account"]["pass_probability_min"]
+        lo, hi = 0.0, 1.0
+
+        def ok(x: float) -> bool:
+            t = replace(tb, net=tb.net + x * tb.risk)
+            return bool(run_paths(t, idx[:1000], rules, cfg, self.root)["passed"].mean() >= need)
+
+        if ok(0.0):
+            return 0.0
+        if not ok(hi):
+            return None
+        for _ in range(6):
+            mid = (lo + hi) / 2
+            lo, hi = (lo, mid) if ok(mid) else (mid, hi)
+        return hi
+
     def shared_tests(self) -> dict[str, Any]:
         """Family-wise statistics across every configuration and every walk-forward series."""
         w = self.protocol["walk_forward"]
         rows = self.year_rows(w["first_test_year"], w["last_test_year"])
+        everything = self.earlier + self.library  # earlier trials count against new ones
         cols, names = [], []
-        for st in LIBRARY:
+        for st in everything:
             cols.append(self.daily_r(self.walk_forward(st)[0], rows))
             names.append(st.name)
-        for st in LIBRARY:
+        for st in everything:
             cols += [self.daily_r(self.trades(st, p), rows) for p in st.configs()]
         m = np.column_stack(cols)
         p = stats.spa_test(m, np.random.default_rng(self.seed), self.protocol["budget"]["bootstrap"])
         k = m[:, len(names):]
         sd = k.std(0, ddof=1)
         sh = np.divide(k.mean(0), sd, out=np.zeros(k.shape[1]), where=sd > 0)
-        return {"spa": dict(zip(names, map(float, p))), "trial_sharpes": sh, "n_trials": k.shape[1], "best_p": float(p.min())}
+        return {"spa": dict(zip(names, map(float, p))), "trial_sharpes": sh, "n_configs": k.shape[1],
+                "n_trials": k.shape[1] + self.protocol["budget"].get("exploration_looks", 0), "best_p": float(p.min())}
 
     def judge(self, st: Strategy, shared: dict[str, Any]) -> dict[str, Any]:
         w, g, B = self.protocol["walk_forward"], self.protocol["gates"], self.protocol["budget"]
@@ -241,6 +270,15 @@ class Research:
         rec["account"] = self.account_sims(t, rows, self.f.atr_pct)
         v = validation.pre_holdout(m, rec["regimes"], dsr, shared["spa"][st.name], nb, pr, g["pre_holdout"])
         gates, reasons, status = list(v.gates), list(v.reasons), v.status
+        stages = {"statistical": all(x.ok for x in gates if "Sharpe" not in x.name and "SPA" not in x.name) and bool(gates),
+                  "multiple_testing": status == "CLEARED"}
+        if self.version >= 2 and gates:  # the account must work before the holdout may be opened
+            av = validation.account(rec["account"], g["account"])
+            stages["account"] = av.status == "CLEARED"
+            gates += [replace(x, name=f"{x.name}, walk-forward") for x in av.gates]
+            reasons += av.reasons
+            status = validation.FAIL if reasons else status
+        rec["stages"] = stages
         if status == "CLEARED":
             h = self.open_holdout(st, final, rec["account"]["risk_dollars"])
             rec |= {"holdout_opened": True, "holdout": h["metrics"], "holdout_account": h["account"]}
@@ -272,25 +310,39 @@ class Research:
         m["regimes"] = validation.regimes(t, r, s, f, self.train_rows) if len(t) else {}
         return {"metrics": m, "account": self.account_sims(t, rows, f.atr_pct, risk_dollars)}
 
-    def run_judgements(self, limit: int | None = None, rejudge: bool = False) -> int:
+    def run_judgements(self, limit: int | None = None, rejudge: bool = False, jobs: int = 1) -> int:
         have = set() if rejudge else {(r["strategy"], r["protocol"], r["data"]) for r in self.verdicts.rows}
-        todo = [st for st in LIBRARY if (st.name, self.protocol_hash, self.data_hash) not in have]
+        todo = [st for st in self.library if (st.name, self.protocol_hash, self.data_hash) not in have]
         if not todo:
             return 0
         shared = self.shared_tests()
-        self.log(f"library-wide best family-wise p = {shared['best_p']:.3f} over {shared['n_trials']} configurations")
-        RESULTS.mkdir(parents=True, exist_ok=True)
-        for st in todo[:limit]:
-            rec = self.judge(st, shared)
-            (RESULTS / f"{st.name}.json").write_text(json.dumps(rec, indent=1, default=float))
+        self.log(f"library-wide best family-wise p = {shared['best_p']:.3f} over {shared['n_configs']} configurations, {shared['n_trials']} trials counted")
+        self.results.mkdir(parents=True, exist_ok=True)
+        todo = todo[:limit]
+        if jobs > 1:  # results are identical to a serial run: every seed is fixed per strategy
+            import multiprocessing as mp
+
+            global _WORKER
+            _WORKER = (self, shared)
+            with mp.get_context("fork").Pool(jobs) as pool:
+                recs = pool.imap(_judge_one, [st.name for st in todo])
+                return self._save(recs)
+        return self._save(self.judge(st, shared) for st in todo)
+
+    def _save(self, recs: Any) -> int:
+        n = 0
+        for rec in recs:
+            st = REGISTRY[rec["strategy"]]
+            (self.results / f"{st.name}.json").write_text(json.dumps(rec, indent=1, default=float))
             self.verdicts.add({k: rec.get(k) for k in ("strategy", "status", "reasons", "at", "protocol", "data", "code", "commit", "final_params", "holdout_opened")})
             self.log(f"{rec['status']:<18}{st.name:<22} OOS mean R {rec['oos'].get('mean_r', float('nan')):+.3f}")
-        return len(todo[:limit])
+            n += 1
+        return n
 
     def latest(self) -> list[dict[str, Any]]:
         out = []
-        for st in LIBRARY:
-            p = RESULTS / f"{st.name}.json"
+        for st in self.library:
+            p = self.results / f"{st.name}.json"
             if p.exists():
                 r = json.loads(p.read_text())
                 if r["protocol"] == self.protocol_hash and r["data"] == self.data_hash:
@@ -298,5 +350,9 @@ class Research:
         return out
 
 
-def strategy(name: str) -> Strategy:
-    return REGISTRY[name]
+_WORKER: Any = None
+
+
+def _judge_one(name: str) -> dict[str, Any]:
+    me, shared = _WORKER
+    return me.judge(REGISTRY[name], shared)

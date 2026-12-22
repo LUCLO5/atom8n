@@ -46,6 +46,12 @@ class Strategy:
     rationale: str = ""
     adaptation: str = ""
     max_trades: int = 1
+    family: str = ""
+    entry: str = ""
+    exits: str = ""
+    regime: str = ""
+    proxy: str = ""  # anything inferred from bars that bars cannot actually show
+    history: int = 160  # sessions of context the signal needs when run live
 
     def configs(self) -> list[dict[str, Any]]:
         keys = list(self.grid)

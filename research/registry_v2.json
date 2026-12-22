@@ -1,0 +1,1112 @@
+{
+ "protocol": "protocol_v2.yaml",
+ "protocol_sha256": "700293364a2c11656bf9b0051d5bcd8db0bd252b9f81dee1746a71de71e94cd0",
+ "hypotheses": 46,
+ "configurations": 183,
+ "strategies": [
+  {
+   "name": "mtf_align",
+   "title": "Multi-timeframe alignment",
+   "family": "trend and momentum",
+   "source": "Original",
+   "hypothesis": "Moves backed by several horizons at once are less likely to be noise.",
+   "entry": "5-minute close crosses to the side of its 20-bar average while 15 and 30-minute averages slope the same way.",
+   "exit": "ATR stop; none or 3R target. Time exit 14:59 CT.",
+   "conditions": "Orderly trends",
+   "proxy": "",
+   "grid": {
+    "stop_atr": [
+     0.15,
+     0.3
+    ],
+    "target_r": [
+     0.0,
+     3.0
+    ]
+   },
+   "configurations": 4,
+   "max_trades_per_day": 1,
+   "position_size": "risk manager: floor(risk budget / (stop + cost)), at most 20 MNQ"
+  },
+  {
+   "name": "kama_trend",
+   "title": "Adaptive moving-average trend",
+   "family": "trend and momentum",
+   "source": "Kaufman, Trading Systems and Methods",
+   "hypothesis": "An average that speeds up in clean moves avoids whipsaw.",
+   "entry": "15-minute close on one side of KAMA(10,2,30) with efficiency above a floor.",
+   "exit": "ATR stop. Time exit 14:59 CT.",
+   "conditions": "Efficient trends",
+   "proxy": "",
+   "grid": {
+    "er_min": [
+     0.3,
+     0.5
+    ],
+    "stop_atr": [
+     0.2,
+     0.35
+    ]
+   },
+   "configurations": 4,
+   "max_trades_per_day": 1,
+   "position_size": "risk manager: floor(risk budget / (stop + cost)), at most 20 MNQ"
+  },
+  {
+   "name": "vol_momentum",
+   "title": "Volatility-scaled momentum",
+   "family": "trend and momentum",
+   "source": "Adapted from Moskowitz, Ooi & Pedersen, Time Series Momentum, JFE 2012",
+   "hypothesis": "Returns that are large for current volatility show under-reaction.",
+   "entry": "8 or 26-bar return on 15-minute bars passes 1.5 standard deviations.",
+   "exit": "ATR stop. Time exit 14:59 CT.",
+   "conditions": "Trending",
+   "proxy": "",
+   "grid": {
+    "bars": [
+     8,
+     26
+    ],
+    "stop_atr": [
+     0.2,
+     0.35
+    ]
+   },
+   "configurations": 4,
+   "max_trades_per_day": 1,
+   "position_size": "risk manager: floor(risk budget / (stop + cost)), at most 20 MNQ"
+  },
+  {
+   "name": "trend_accel",
+   "title": "Trend acceleration",
+   "family": "trend and momentum",
+   "source": "Original",
+   "hypothesis": "A trend that steepens is drawing in new participants.",
+   "entry": "12-bar regression slope passes 1.5 times the 36-bar slope, same sign (5-minute bars).",
+   "exit": "ATR stop; none or 3R target. Time exit 14:59 CT.",
+   "conditions": "Building trends",
+   "proxy": "",
+   "grid": {
+    "stop_atr": [
+     0.15,
+     0.3
+    ],
+    "target_r": [
+     0.0,
+     3.0
+    ]
+   },
+   "configurations": 4,
+   "max_trades_per_day": 1,
+   "position_size": "risk manager: floor(risk budget / (stop + cost)), at most 20 MNQ"
+  },
+  {
+   "name": "orb_retest",
+   "title": "Breakout then retest",
+   "family": "trend and momentum",
+   "source": "Original",
+   "hypothesis": "A retest gives a better price and a closer stop than chasing the break.",
+   "entry": "After a 5-minute close beyond the 30-minute range, limit order at the broken edge until 12:30 CT.",
+   "exit": "ATR stop inside the range; 2R or 3R. Time exit 14:59 CT.",
+   "conditions": "Breakouts that pause",
+   "proxy": "",
+   "grid": {
+    "stop_atr": [
+     0.12,
+     0.2
+    ],
+    "target_r": [
+     2.0,
+     3.0
+    ]
+   },
+   "configurations": 4,
+   "max_trades_per_day": 1,
+   "position_size": "risk manager: floor(risk budget / (stop + cost)), at most 20 MNQ"
+  },
+  {
+   "name": "consolidation",
+   "title": "Trend resumes after consolidation",
+   "family": "trend and momentum",
+   "source": "Original",
+   "hypothesis": "A tight pause after a move means the move was not rejected.",
+   "entry": "Move over 0.4 ATR, then a one-hour range under 0.15 or 0.25 ATR: stop order beyond it, with the trend.",
+   "exit": "Stop at the other side of the pause. Time exit 14:59 CT.",
+   "conditions": "Trend days",
+   "proxy": "",
+   "grid": {
+    "tight": [
+     0.15,
+     0.25
+    ],
+    "target_r": [
+     0.0,
+     3.0
+    ]
+   },
+   "configurations": 4,
+   "max_trades_per_day": 1,
+   "position_size": "risk manager: floor(risk budget / (stop + cost)), at most 20 MNQ"
+  },
+  {
+   "name": "exhaustion",
+   "title": "Momentum exhaustion",
+   "family": "trend and momentum",
+   "source": "Original",
+   "hypothesis": "Late buyers are trapped when a stretched move prints its first opposite bar.",
+   "entry": "RSI(7) beyond 75 or 85 on the prior 15-minute bar, over 0.5 ATR from the open, then an opposite close.",
+   "exit": "Stop past the two-bar extreme; 1.5R or 3R. Time exit 14:59 CT.",
+   "conditions": "Climactic days",
+   "proxy": "",
+   "grid": {
+    "rsi": [
+     75,
+     85
+    ],
+    "target_r": [
+     1.5,
+     3.0
+    ]
+   },
+   "configurations": 4,
+   "max_trades_per_day": 1,
+   "position_size": "risk manager: floor(risk budget / (stop + cost)), at most 20 MNQ"
+  },
+  {
+   "name": "adx_trend",
+   "title": "Directional movement trend",
+   "family": "trend and momentum",
+   "source": "Wilder (1978)",
+   "hypothesis": "Trade direction only when trend strength is confirmed.",
+   "entry": "ADX(14) above 20 or 30 with +DI or -DI leading, on 15-minute bars.",
+   "exit": "ATR stop. Time exit 14:59 CT.",
+   "conditions": "Strong trends",
+   "proxy": "",
+   "grid": {
+    "adx": [
+     20,
+     30
+    ],
+    "stop_atr": [
+     0.2,
+     0.35
+    ]
+   },
+   "configurations": 4,
+   "max_trades_per_day": 1,
+   "position_size": "risk manager: floor(risk budget / (stop + cost)), at most 20 MNQ"
+  },
+  {
+   "name": "regression_pullback",
+   "title": "Regression-line pullback",
+   "family": "trend and momentum",
+   "source": "Original",
+   "hypothesis": "Residuals around a strong trend line revert to the line.",
+   "entry": "Close 1.5 or 2 residual deviations against a slope worth over 0.3 ATR.",
+   "exit": "0.2 ATR stop, 2R. Time exit 14:59 CT.",
+   "conditions": "Steady trends",
+   "proxy": "",
+   "grid": {
+    "bars": [
+     24,
+     48
+    ],
+    "dip": [
+     1.5,
+     2.0
+    ]
+   },
+   "configurations": 4,
+   "max_trades_per_day": 2,
+   "position_size": "risk manager: floor(risk budget / (stop + cost)), at most 20 MNQ"
+  },
+  {
+   "name": "stoch_pullback",
+   "title": "Stochastic pullback with daily trend",
+   "family": "trend and momentum",
+   "source": "Original",
+   "hypothesis": "Dips in a daily uptrend are liquidity events, not reversals.",
+   "entry": "15-minute stochastic(14) leaves the 20 or 80 zone in the direction of the 50-day average.",
+   "exit": "ATR stop, 2R or 3R. Time exit 14:59 CT.",
+   "conditions": "Daily trends",
+   "proxy": "",
+   "grid": {
+    "stop_atr": [
+     0.2,
+     0.3
+    ],
+    "target_r": [
+     2.0,
+     3.0
+    ]
+   },
+   "configurations": 4,
+   "max_trades_per_day": 2,
+   "position_size": "risk manager: floor(risk budget / (stop + cost)), at most 20 MNQ"
+  },
+  {
+   "name": "trend_vote",
+   "title": "Trend committee",
+   "family": "trend and momentum",
+   "source": "Original",
+   "hypothesis": "Averaging weak signals cuts noise without choosing a winner.",
+   "entry": "At a fixed time, open, VWAP, prior close, 26-bar average and 20-day average vote; 4 or 5 net votes needed.",
+   "exit": "0.25 ATR stop. Time exit 14:59 CT.",
+   "conditions": "Trend days",
+   "proxy": "",
+   "grid": {
+    "votes": [
+     4,
+     5
+    ],
+    "time": [
+     "9:30",
+     "10:30"
+    ]
+   },
+   "configurations": 4,
+   "max_trades_per_day": 1,
+   "position_size": "risk manager: floor(risk budget / (stop + cost)), at most 20 MNQ"
+  },
+  {
+   "name": "zscore_reversion",
+   "title": "Rolling z-score reversion",
+   "family": "mean reversion",
+   "source": "Original",
+   "hypothesis": "In inefficient, choppy tape, stretched prices are paid liquidity provision.",
+   "entry": "5-minute close beyond 2.25 deviations of its 2-hour mean with low efficiency.",
+   "exit": "Target the mean; ATR stop. Time exit 14:59 CT.",
+   "conditions": "Chop",
+   "proxy": "",
+   "grid": {
+    "er_max": [
+     0.2,
+     0.35
+    ],
+    "stop_atr": [
+     0.12,
+     0.2
+    ]
+   },
+   "configurations": 4,
+   "max_trades_per_day": 2,
+   "position_size": "risk manager: floor(risk budget / (stop + cost)), at most 20 MNQ"
+  },
+  {
+   "name": "anchored_vwap",
+   "title": "Anchored VWAP reversion",
+   "family": "mean reversion",
+   "source": "Original",
+   "hypothesis": "The full-session average price is a fair-value anchor.",
+   "entry": "Price 0.5 or 0.8 ATR from VWAP anchored at 17:00 CT.",
+   "exit": "Target that VWAP; ATR stop. Time exit 14:59 CT.",
+   "conditions": "Range days",
+   "proxy": "",
+   "grid": {
+    "dev": [
+     0.5,
+     0.8
+    ],
+    "stop_atr": [
+     0.15,
+     0.3
+    ]
+   },
+   "configurations": 4,
+   "max_trades_per_day": 1,
+   "position_size": "risk manager: floor(risk budget / (stop + cost)), at most 20 MNQ"
+  },
+  {
+   "name": "extreme_fade",
+   "title": "ATR-extreme retrace",
+   "family": "mean reversion",
+   "source": "Original",
+   "hypothesis": "Daily range is bounded in practice; very stretched days give some back.",
+   "entry": "Over 1.0 or 1.4 ATR from the prior close, first opposite 15-minute bar.",
+   "exit": "Target 40% retrace; ATR stop. Time exit 14:59 CT.",
+   "conditions": "Very large days",
+   "proxy": "",
+   "grid": {
+    "ext": [
+     1.0,
+     1.4
+    ],
+    "stop_atr": [
+     0.15,
+     0.3
+    ]
+   },
+   "configurations": 4,
+   "max_trades_per_day": 1,
+   "position_size": "risk manager: floor(risk budget / (stop + cost)), at most 20 MNQ"
+  },
+  {
+   "name": "failed_orb",
+   "title": "Failed opening breakout",
+   "family": "mean reversion",
+   "source": "Original",
+   "hypothesis": "A break that cannot hold leaves trapped traders on the wrong side.",
+   "entry": "5-minute close back inside the opening range within 30 or 60 minutes of closing outside it.",
+   "exit": "Stop past the day's extreme; target the other side. Time exit 14:59 CT.",
+   "conditions": "Range days",
+   "proxy": "",
+   "grid": {
+    "minutes": [
+     15,
+     30
+    ],
+    "within": [
+     6,
+     12
+    ]
+   },
+   "configurations": 4,
+   "max_trades_per_day": 1,
+   "position_size": "risk manager: floor(risk budget / (stop + cost)), at most 20 MNQ"
+  },
+  {
+   "name": "volume_sweep",
+   "title": "High-volume sweep reversal",
+   "family": "mean reversion",
+   "source": "Original",
+   "hypothesis": "Heavy volume with no follow-through suggests absorption.",
+   "entry": "5-minute bar takes the 2-hour extreme on 1.5 or 2.5 times usual volume and closes back inside.",
+   "exit": "Stop past the bar. Time exit 14:59 CT.",
+   "conditions": "Two-way markets",
+   "proxy": "Absorption and stop runs are inferred from price and volume. Bars do not show orders or liquidity.",
+   "grid": {
+    "volume": [
+     1.5,
+     2.5
+    ],
+    "target_r": [
+     1.5,
+     3.0
+    ]
+   },
+   "configurations": 4,
+   "max_trades_per_day": 2,
+   "position_size": "risk manager: floor(risk budget / (stop + cost)), at most 20 MNQ"
+  },
+  {
+   "name": "ib_fade",
+   "title": "First-hour range fade",
+   "family": "mean reversion",
+   "source": "Original",
+   "hypothesis": "If the first hour still holds at 10:30 the day is likely balanced.",
+   "entry": "Limits at both edges of an unbroken first hour, 10:30 to 13:30 CT.",
+   "exit": "Target the middle; ATR stop. Time exit 14:59 CT.",
+   "conditions": "Balanced days",
+   "proxy": "",
+   "grid": {
+    "ib_max": [
+     0.5,
+     0.8
+    ],
+    "stop_atr": [
+     0.1,
+     0.2
+    ]
+   },
+   "configurations": 4,
+   "max_trades_per_day": 1,
+   "position_size": "risk manager: floor(risk budget / (stop + cost)), at most 20 MNQ"
+  },
+  {
+   "name": "shock_reversal",
+   "title": "Reversal after a shock day",
+   "family": "mean reversion",
+   "source": "Original",
+   "hypothesis": "Forced selling and buying overshoots.",
+   "entry": "Prior close-to-close move over 0.8 or 1.2 ATR: enter against it at 8:35 CT.",
+   "exit": "0.3 ATR stop. Time exit 14:59 CT.",
+   "conditions": "After shocks",
+   "proxy": "",
+   "grid": {
+    "shock": [
+     0.8,
+     1.2
+    ],
+    "long_only": [
+     false,
+     true
+    ]
+   },
+   "configurations": 4,
+   "max_trades_per_day": 1,
+   "position_size": "risk manager: floor(risk budget / (stop + cost)), at most 20 MNQ"
+  },
+  {
+   "name": "overnight_sweep",
+   "title": "Overnight extreme rejection",
+   "family": "mean reversion",
+   "source": "Original",
+   "hypothesis": "Failed breaks of the overnight range trap early traders.",
+   "entry": "Close back inside the overnight range within 3 bars of closing outside it.",
+   "exit": "Stop past the day's extreme. Time exit 14:59 CT.",
+   "conditions": "Balanced days",
+   "proxy": "Trapped traders are assumed, not observed.",
+   "grid": {
+    "bar": [
+     5,
+     15
+    ],
+    "target_r": [
+     1.5,
+     3.0
+    ]
+   },
+   "configurations": 4,
+   "max_trades_per_day": 1,
+   "position_size": "risk manager: floor(risk budget / (stop + cost)), at most 20 MNQ"
+  },
+  {
+   "name": "keltner_squeeze",
+   "title": "Bollinger-Keltner squeeze release",
+   "family": "volatility and breakout",
+   "source": "Carter, Mastering the Trade",
+   "hypothesis": "Compression ends in expansion.",
+   "entry": "Bollinger(20,2) leaves Keltner(20,1.5) after 3 or 6 bars inside, on 15-minute bars.",
+   "exit": "ATR stop. Time exit 14:59 CT.",
+   "conditions": "After quiet periods",
+   "proxy": "",
+   "grid": {
+    "bars": [
+     3,
+     6
+    ],
+    "stop_atr": [
+     0.2,
+     0.35
+    ]
+   },
+   "configurations": 4,
+   "max_trades_per_day": 1,
+   "position_size": "risk manager: floor(risk budget / (stop + cost)), at most 20 MNQ"
+  },
+  {
+   "name": "multiday_break",
+   "title": "Multi-day range breakout",
+   "family": "volatility and breakout",
+   "source": "Original",
+   "hypothesis": "Wider ranges hold more resting orders.",
+   "entry": "Stop orders beyond the prior 3 or 10-day cash extremes.",
+   "exit": "ATR stop. Time exit 14:59 CT.",
+   "conditions": "Range expansion",
+   "proxy": "",
+   "grid": {
+    "days": [
+     3,
+     10
+    ],
+    "stop_atr": [
+     0.15,
+     0.25
+    ]
+   },
+   "configurations": 4,
+   "max_trades_per_day": 1,
+   "position_size": "risk manager: floor(risk budget / (stop + cost)), at most 20 MNQ"
+  },
+  {
+   "name": "compression_day",
+   "title": "Inside-day and NR4 breakout",
+   "family": "volatility and breakout",
+   "source": "Crabel (1990)",
+   "hypothesis": "A narrow day is stored energy.",
+   "entry": "After an inside day or the narrowest of 4, stop orders beyond that day's range.",
+   "exit": "ATR stop. Time exit 14:59 CT.",
+   "conditions": "After quiet days",
+   "proxy": "",
+   "grid": {
+    "pattern": [
+     "inside",
+     "nr4"
+    ],
+    "stop_atr": [
+     0.15,
+     0.25
+    ]
+   },
+   "configurations": 4,
+   "max_trades_per_day": 1,
+   "position_size": "risk manager: floor(risk budget / (stop + cost)), at most 20 MNQ"
+  },
+  {
+   "name": "vol_shift",
+   "title": "Volatility regime shift",
+   "family": "volatility and breakout",
+   "source": "Original",
+   "hypothesis": "Trends carry further just as volatility picks up.",
+   "entry": "5-day range over 1.15 or 1.35 times the 20-day: follow the first half hour.",
+   "exit": "ATR stop. Time exit 14:59 CT.",
+   "conditions": "Rising volatility",
+   "proxy": "",
+   "grid": {
+    "ratio": [
+     1.15,
+     1.35
+    ],
+    "stop_atr": [
+     0.2,
+     0.35
+    ]
+   },
+   "configurations": 4,
+   "max_trades_per_day": 1,
+   "position_size": "risk manager: floor(risk budget / (stop + cost)), at most 20 MNQ"
+  },
+  {
+   "name": "close_anchor_break",
+   "title": "ATR break from prior close",
+   "family": "volatility and breakout",
+   "source": "Original",
+   "hypothesis": "Distance from the last settlement drives hedging flows.",
+   "entry": "Stop orders 0.5 or 0.8 ATR from the prior cash close.",
+   "exit": "ATR stop. Time exit 14:59 CT.",
+   "conditions": "Large days",
+   "proxy": "",
+   "grid": {
+    "trigger": [
+     0.5,
+     0.8
+    ],
+    "stop_atr": [
+     0.15,
+     0.25
+    ]
+   },
+   "configurations": 4,
+   "max_trades_per_day": 1,
+   "position_size": "risk manager: floor(risk budget / (stop + cost)), at most 20 MNQ"
+  },
+  {
+   "name": "vol_burst",
+   "title": "Time-of-day volatility burst",
+   "family": "volatility and breakout",
+   "source": "Original",
+   "hypothesis": "News is absorbed over minutes, not instantly.",
+   "entry": "5-minute body 3 or 4.5 times normal for that time of day.",
+   "exit": "0.2 ATR stop; exit after 30 or 120 minutes.",
+   "conditions": "News",
+   "proxy": "News is inferred from the size of the move.",
+   "grid": {
+    "burst": [
+     3.0,
+     4.5
+    ],
+    "hold": [
+     30,
+     120
+    ]
+   },
+   "configurations": 4,
+   "max_trades_per_day": 2,
+   "position_size": "risk manager: floor(risk budget / (stop + cost)), at most 20 MNQ"
+  },
+  {
+   "name": "vol_cluster_orb",
+   "title": "Opening breakout after a wide day",
+   "family": "volatility and breakout",
+   "source": "Original",
+   "hypothesis": "Volatility clusters, so breakouts after wide days have room.",
+   "entry": "Prior day's range over 1.2 or 1.6 ATR: 15-minute range breakout.",
+   "exit": "ATR stop. Time exit 14:59 CT.",
+   "conditions": "High volatility",
+   "proxy": "",
+   "grid": {
+    "wide": [
+     1.2,
+     1.6
+    ],
+    "stop_atr": [
+     0.15,
+     0.25
+    ]
+   },
+   "configurations": 4,
+   "max_trades_per_day": 1,
+   "position_size": "risk manager: floor(risk budget / (stop + cost)), at most 20 MNQ"
+  },
+  {
+   "name": "wide_day",
+   "title": "Follow or fade a wide directional day",
+   "family": "volatility and breakout",
+   "source": "Original",
+   "hypothesis": "Unfinished flow may continue, or an overshoot may correct.",
+   "entry": "Prior day wide and closed in its outer 15%: enter at 8:35 CT.",
+   "exit": "0.3 ATR stop. Time exit 14:59 CT.",
+   "conditions": "After trend days",
+   "proxy": "",
+   "grid": {
+    "mode": [
+     "follow",
+     "fade"
+    ],
+    "wide": [
+     0.9,
+     1.2
+    ]
+   },
+   "configurations": 4,
+   "max_trades_per_day": 1,
+   "position_size": "risk manager: floor(risk budget / (stop + cost)), at most 20 MNQ"
+  },
+  {
+   "name": "acceptance",
+   "title": "Acceptance beyond prior range",
+   "family": "market structure",
+   "source": "Original",
+   "hypothesis": "Time spent beyond a level is stronger evidence than a touch.",
+   "entry": "Two 30-minute closes in a row beyond the prior day's high or low.",
+   "exit": "ATR stop. Time exit 14:59 CT.",
+   "conditions": "Migration of value",
+   "proxy": "",
+   "grid": {
+    "stop_atr": [
+     0.15,
+     0.3
+    ],
+    "target_r": [
+     0.0,
+     3.0
+    ]
+   },
+   "configurations": 4,
+   "max_trades_per_day": 1,
+   "position_size": "risk manager: floor(risk budget / (stop + cost)), at most 20 MNQ"
+  },
+  {
+   "name": "ib_extension",
+   "title": "Initial balance extension",
+   "family": "market structure",
+   "source": "Adapted from Steidlmayer's Market Profile",
+   "hypothesis": "Narrow first hours tend to be extended.",
+   "entry": "Break of the first hour if it is under 0.5 or 0.9 ATR.",
+   "exit": "Stop at mid-range; target 1 or 2 range heights. Time exit 14:59 CT.",
+   "conditions": "Trend days",
+   "proxy": "",
+   "grid": {
+    "ib_max": [
+     0.5,
+     0.9
+    ],
+    "extension": [
+     1.0,
+     2.0
+    ]
+   },
+   "configurations": 4,
+   "max_trades_per_day": 1,
+   "position_size": "risk manager: floor(risk budget / (stop + cost)), at most 20 MNQ"
+  },
+  {
+   "name": "open_outside_fail",
+   "title": "Open outside, fail back in",
+   "family": "market structure",
+   "source": "Adapted from the Market Profile 80% rule",
+   "hypothesis": "A rejected open outside yesterday's range often rotates through it.",
+   "entry": "Opens beyond the prior range and closes back inside by 11:00 CT.",
+   "exit": "Stop past the extreme; target middle or far side. Time exit 14:59 CT.",
+   "conditions": "Failed gaps",
+   "proxy": "",
+   "grid": {
+    "bar": [
+     5,
+     15
+    ],
+    "target": [
+     "middle",
+     "far"
+    ]
+   },
+   "configurations": 4,
+   "max_trades_per_day": 1,
+   "position_size": "risk manager: floor(risk budget / (stop + cost)), at most 20 MNQ"
+  },
+  {
+   "name": "overnight_fade",
+   "title": "Overnight inventory fade",
+   "family": "market structure",
+   "source": "Original, from exploration of 2013-2018",
+   "hypothesis": "Overnight positions are unwound at the cash open.",
+   "entry": "Fade the overnight move at 8:30 CT.",
+   "exit": "0.2 ATR stop; exit after 30 or 90 minutes.",
+   "conditions": "One-sided nights",
+   "proxy": "Inventory is inferred from the overnight price change.",
+   "grid": {
+    "min_move": [
+     0.1,
+     0.3
+    ],
+    "hold": [
+     30,
+     90
+    ]
+   },
+   "configurations": 4,
+   "max_trades_per_day": 1,
+   "position_size": "risk manager: floor(risk budget / (stop + cost)), at most 20 MNQ"
+  },
+  {
+   "name": "swing_structure",
+   "title": "Swing structure break",
+   "family": "market structure",
+   "source": "Original",
+   "hypothesis": "Higher highs and higher lows define a trend.",
+   "entry": "Two rising (falling) confirmed swing highs and lows: stop order beyond the last swing.",
+   "exit": "Stop at the last opposite swing. Time exit 14:59 CT.",
+   "conditions": "Intraday trends",
+   "proxy": "",
+   "grid": {
+    "wing": [
+     2,
+     4
+    ],
+    "target_r": [
+     0.0,
+     2.0
+    ]
+   },
+   "configurations": 4,
+   "max_trades_per_day": 1,
+   "position_size": "risk manager: floor(risk budget / (stop + cost)), at most 20 MNQ"
+  },
+  {
+   "name": "prior_vwap_touch",
+   "title": "Prior-day VWAP retest",
+   "family": "market structure",
+   "source": "Original",
+   "hypothesis": "Yesterday's average price is where acceptance is tested.",
+   "entry": "Opens over 0.15 ATR away: limit at the prior day's VWAP until 13:00 CT.",
+   "exit": "ATR stop, 2R or 3R. Time exit 14:59 CT.",
+   "conditions": "Orderly pullbacks",
+   "proxy": "",
+   "grid": {
+    "stop_atr": [
+     0.12,
+     0.2
+    ],
+    "target_r": [
+     2.0,
+     3.0
+    ]
+   },
+   "configurations": 4,
+   "max_trades_per_day": 1,
+   "position_size": "risk manager: floor(risk budget / (stop + cost)), at most 20 MNQ"
+  },
+  {
+   "name": "double_level",
+   "title": "Double top or bottom level",
+   "family": "market structure",
+   "source": "Original",
+   "hypothesis": "Levels seen twice attract orders.",
+   "entry": "Two prior daily highs or lows within 0.08 or 0.15 ATR: trade the break or the rejection.",
+   "exit": "0.15 ATR stop; 2R on fades. Time exit 14:59 CT.",
+   "conditions": "Well-defined ranges",
+   "proxy": "Resting orders are assumed, not observed.",
+   "grid": {
+    "mode": [
+     "break",
+     "fade"
+    ],
+    "tolerance": [
+     0.08,
+     0.15
+    ]
+   },
+   "configurations": 4,
+   "max_trades_per_day": 1,
+   "position_size": "risk manager: floor(risk budget / (stop + cost)), at most 20 MNQ"
+  },
+  {
+   "name": "hmm_regime",
+   "title": "Hidden Markov volatility regime",
+   "family": "statistical and adaptive",
+   "source": "Method: Hamilton (1989)",
+   "hypothesis": "First-hour moves persist in the high-volatility state.",
+   "entry": "Two-state HMM on daily range, refitted quarterly: if the high state is likely, follow the first hour.",
+   "exit": "ATR stop. Time exit 14:59 CT.",
+   "conditions": "High-volatility state",
+   "proxy": "",
+   "grid": {
+    "prob": [
+     0.5,
+     0.8
+    ],
+    "stop_atr": [
+     0.2,
+     0.35
+    ]
+   },
+   "configurations": 4,
+   "max_trades_per_day": 1,
+   "position_size": "risk manager: floor(risk budget / (stop + cost)), at most 20 MNQ"
+  },
+  {
+   "name": "autocorr_adaptive",
+   "title": "Rolling autocorrelation",
+   "family": "statistical and adaptive",
+   "source": "Original",
+   "hypothesis": "Short-term serial correlation is persistent across days.",
+   "entry": "Follow or fade the 9:00-9:30 CT move by the sign of recent 5-minute autocorrelation.",
+   "exit": "0.2 ATR stop. Time exit 14:59 CT.",
+   "conditions": "Adapts",
+   "proxy": "",
+   "grid": {
+    "days": [
+     5,
+     20
+    ],
+    "min_ac": [
+     0.0,
+     0.03
+    ]
+   },
+   "configurations": 4,
+   "max_trades_per_day": 1,
+   "position_size": "risk manager: floor(risk budget / (stop + cost)), at most 20 MNQ"
+  },
+  {
+   "name": "variance_ratio",
+   "title": "Variance-ratio regime",
+   "family": "statistical and adaptive",
+   "source": "Method: Lo & MacKinlay (1988)",
+   "hypothesis": "The variance ratio separates trending from reverting tape.",
+   "entry": "2-hour breakout: follow if the recent ratio is above 1, fade if below.",
+   "exit": "0.2 ATR stop, 2R. Time exit 14:59 CT.",
+   "conditions": "Adapts",
+   "proxy": "",
+   "grid": {
+    "days": [
+     5,
+     20
+    ],
+    "band": [
+     0.05,
+     0.15
+    ]
+   },
+   "configurations": 4,
+   "max_trades_per_day": 1,
+   "position_size": "risk manager: floor(risk budget / (stop + cost)), at most 20 MNQ"
+  },
+  {
+   "name": "return_tail",
+   "title": "Tail returns by time of day",
+   "family": "statistical and adaptive",
+   "source": "Original",
+   "hypothesis": "Abnormal half-hours either continue or correct.",
+   "entry": "Half-hour return in its own 2% or 5% tail over 120 sessions.",
+   "exit": "0.25 ATR stop; exit after 60 minutes.",
+   "conditions": "Unusual moves",
+   "proxy": "",
+   "grid": {
+    "mode": [
+     "follow",
+     "fade"
+    ],
+    "tail": [
+     0.02,
+     0.05
+    ]
+   },
+   "configurations": 4,
+   "max_trades_per_day": 2,
+   "position_size": "risk manager: floor(risk budget / (stop + cost)), at most 20 MNQ"
+  },
+  {
+   "name": "ridge_day",
+   "title": "Ridge forecast of the day",
+   "family": "statistical and adaptive",
+   "source": "Original",
+   "hypothesis": "Many weak predictors combined with shrinkage may beat any one rule.",
+   "entry": "At 10:00 CT, 11 features forecast the move to the close; trade the strongest half or fifth.",
+   "exit": "0.25 ATR stop. Time exit 14:59 CT.",
+   "conditions": "All",
+   "proxy": "",
+   "grid": {
+    "penalty": [
+     30.0,
+     300.0
+    ],
+    "quantile": [
+     0.5,
+     0.8
+    ]
+   },
+   "configurations": 4,
+   "max_trades_per_day": 1,
+   "position_size": "risk manager: floor(risk budget / (stop + cost)), at most 20 MNQ"
+  },
+  {
+   "name": "ridge_hour",
+   "title": "Ridge forecast of the next hour",
+   "family": "statistical and adaptive",
+   "source": "Original",
+   "hypothesis": "Pooling times of day gives more samples.",
+   "entry": "Five times a day, 12 features forecast the next hour.",
+   "exit": "0.2 ATR stop; exit after 60 minutes.",
+   "conditions": "All",
+   "proxy": "",
+   "grid": {
+    "penalty": [
+     100.0
+    ],
+    "quantile": [
+     0.7,
+     0.85,
+     0.95
+    ]
+   },
+   "configurations": 3,
+   "max_trades_per_day": 3,
+   "position_size": "risk manager: floor(risk budget / (stop + cost)), at most 20 MNQ"
+  },
+  {
+   "name": "tod_expectancy",
+   "title": "Rolling time-of-day drift",
+   "family": "statistical and adaptive",
+   "source": "Original",
+   "hypothesis": "Recurring flows leave a pattern at fixed times.",
+   "entry": "Trade a half hour while its trailing mean return has |t| over 1.5 or 2.25.",
+   "exit": "0.2 ATR stop; exit after 30 minutes.",
+   "conditions": "Stable seasonality",
+   "proxy": "",
+   "grid": {
+    "days": [
+     120,
+     250
+    ],
+    "t_min": [
+     1.5,
+     2.25
+    ]
+   },
+   "configurations": 4,
+   "max_trades_per_day": 3,
+   "position_size": "risk manager: floor(risk budget / (stop + cost)), at most 20 MNQ"
+  },
+  {
+   "name": "adaptive_switch",
+   "title": "Follow-or-fade switch",
+   "family": "statistical and adaptive",
+   "source": "Original",
+   "hypothesis": "Trend and reversion regimes last for weeks.",
+   "entry": "Follow or fade the first hour, whichever paid over the last 20 or 60 sessions.",
+   "exit": "ATR stop. Time exit 14:59 CT.",
+   "conditions": "Adapts",
+   "proxy": "",
+   "grid": {
+    "days": [
+     20,
+     60
+    ],
+    "stop_atr": [
+     0.2,
+     0.35
+    ]
+   },
+   "configurations": 4,
+   "max_trades_per_day": 1,
+   "position_size": "risk manager: floor(risk budget / (stop + cost)), at most 20 MNQ"
+  },
+  {
+   "name": "morning_persistence",
+   "title": "Morning half-hour persistence",
+   "family": "statistical and adaptive",
+   "source": "Original, from exploration of 2013-2018",
+   "hypothesis": "Half-hour moves before 10:30 CT carried into the next half hour in 2013-2018.",
+   "entry": "At 9:00, 9:30 and 10:00 CT, follow the last half hour.",
+   "exit": "ATR stop; exit after 30 minutes.",
+   "conditions": "Mornings",
+   "proxy": "",
+   "grid": {
+    "min_move": [
+     0.05,
+     0.15
+    ],
+    "stop_atr": [
+     0.15,
+     0.25
+    ]
+   },
+   "configurations": 4,
+   "max_trades_per_day": 3,
+   "position_size": "risk manager: floor(risk budget / (stop + cost)), at most 20 MNQ"
+  },
+  {
+   "name": "quiet_open",
+   "title": "Quiet-open continuation",
+   "family": "statistical and adaptive",
+   "source": "Original, from exploration of 2013-2018",
+   "hypothesis": "Small early moves were more reliable than large ones in 2013-2018.",
+   "entry": "At 10:00 CT, follow the direction if the move is under 0.1 or 0.2 ATR.",
+   "exit": "ATR stop. Time exit 14:59 CT.",
+   "conditions": "Quiet opens",
+   "proxy": "",
+   "grid": {
+    "max_move": [
+     0.1,
+     0.2
+    ],
+    "stop_atr": [
+     0.2,
+     0.3
+    ]
+   },
+   "configurations": 4,
+   "max_trades_per_day": 1,
+   "position_size": "risk manager: floor(risk budget / (stop + cost)), at most 20 MNQ"
+  },
+  {
+   "name": "premarket_drift",
+   "title": "Pre-market drift",
+   "family": "statistical and adaptive",
+   "source": "Original, from exploration of 2013-2018",
+   "hypothesis": "US participants arriving around 7:00 ET push prices up on average.",
+   "entry": "Buy at 6:00 CT.",
+   "exit": "0.15 ATR stop; exit 6:30 or 7:00 CT.",
+   "conditions": "Quiet mornings",
+   "proxy": "",
+   "grid": {
+    "after_down_day": [
+     false,
+     true
+    ],
+    "exit": [
+     "6:30",
+     "7:00"
+    ]
+   },
+   "configurations": 4,
+   "max_trades_per_day": 1,
+   "position_size": "risk manager: floor(risk budget / (stop + cost)), at most 20 MNQ"
+  },
+  {
+   "name": "post_close_drift",
+   "title": "After-close drift",
+   "family": "statistical and adaptive",
+   "source": "Original, from exploration of 2013-2018",
+   "hypothesis": "Hedges are lifted after the cash close.",
+   "entry": "At 15:00 CT, buy, or follow the day's direction.",
+   "exit": "ATR stop; exit 15:29 CT.",
+   "conditions": "All",
+   "proxy": "Hedging flow is assumed, not observed.",
+   "grid": {
+    "mode": [
+     "long",
+     "with_day"
+    ],
+    "stop_atr": [
+     0.1,
+     0.2
+    ]
+   },
+   "configurations": 4,
+   "max_trades_per_day": 1,
+   "position_size": "risk manager: floor(risk budget / (stop + cost)), at most 20 MNQ"
+  }
+ ]
+}
