@@ -1,7 +1,7 @@
 {
- "built": "2026-12-22T04:34:41+00:00",
- "commit": "66f9f323c3235aefd611e45b5e06292b0fe49142",
- "code": "178f3169e2b64a1f",
+ "built": "2026-12-22T05:47:12+00:00",
+ "commit": "a46fc4f3428156a8115621acf349b2839fc4db8b",
+ "code": "2839ab76cd4988d1",
  "protocol": "47abc31ece68725e",
  "data": "2da58d389fa56004",
  "sim_version": 3,
@@ -15,13 +15,15 @@
  },
  "configs": {
   "costs.yaml": "753a88675863b17c",
-  "lucidpro50k.yaml": "b4453ed48da030a8",
+  "luciddirect50k.yaml": "b81369aad62bcbb1",
+  "lucidpro50k.yaml": "6ebf07a81ddaac90",
   "protocol.yaml": "47abc31ece68725e",
   "protocol_v2.yaml": "700293364a2c1165",
+  "protocol_v3.yaml": "65a31c2e14790ea1",
   "risk.yaml": "8e7e00b3a3d17ffb"
  },
- "trials_current": 293,
- "trials_logged": 696,
+ "trials_current": 341,
+ "trials_logged": 744,
  "verdicts": {
   "PASS": 0,
   "FAIL": 23,

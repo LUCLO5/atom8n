@@ -84,3 +84,19 @@ def test_real_holdout_is_unused_and_loader_checks_dates():
     holdout.check(np.array(["2022-12-30"], "datetime64[D]"))
     with pytest.raises(holdout.HoldoutSealed):
         holdout.check(np.array(["2022-12-30", "2023-01-03"], "datetime64[D]"))
+
+
+def test_round_3_trials_cannot_start_without_registration():
+    from atom8n.orchestrator import Research
+
+    r = Research.__new__(Research)
+    r.version = 3
+    with pytest.raises(PermissionError, match="registration"):
+        r.run_trials()
+
+
+def test_turn_of_month_uses_the_calendar_only():
+    from atom8n.strategies.library3 import month_position
+
+    d = np.array(["2022-04-28", "2022-04-29", "2022-05-02", "2022-05-04"], "datetime64[D]")
+    assert month_position(d).tolist() == [-2, -1, 1, 3]

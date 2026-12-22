@@ -1,5 +1,7 @@
 # Method
 
+This describes rounds 1 and 2. Round 3 adds a [blind-testing protocol](BLIND_TESTING_PROTOCOL.md) and replaces our internal account limits with [Lucid's own rules](RULES_AUDIT.md).
+
 ## Data
 
 Databento `GLBX.MDP3`, `ohlcv-1m`, parent symbol `NQ.FUT`. Checksums match the vendor's manifest.
@@ -41,7 +43,7 @@ Partial fills are not modelled, because bars carry no depth. At 20 MNQ or fewer 
 |---|---|
 | 2013-2018, 2019-2022 | Every setting is run and logged |
 | 2017-2022 | Walk-forward: each year uses the setting that did best over the four years before it |
-| 2023-01 to 2026-12-18 | Holdout. Opened once, only for a strategy that clears every earlier gate. **Still sealed** |
+| 2023-01 to 2026-12-18 | Holdout. **Still sealed**, and since round 3 no longer in the research data file |
 
 Gates, budget and seeds are in [`configs/protocol.yaml`](../configs/protocol.yaml), committed before the first real-data run. The research code loads a copy of the data that ends in 2022.
 

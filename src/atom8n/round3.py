@@ -120,6 +120,7 @@ def run(ids: list[str], jobs: int = 2, log: Any = print) -> list[dict[str, Any]]
         if (RESULTS / f"{e}.json").exists():
             raise FileExistsError(f"{e} already has a result; a new look needs a new experiment")
     R = Research(log=lambda *a: None, version=3)
+    R.registered = True
     n = R.run_trials()
     shared = R.shared_tests()
     log(f"{n} new trials; {shared['n_trials']} trials counted")

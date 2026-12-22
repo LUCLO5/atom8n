@@ -113,6 +113,8 @@ def _run(a: argparse.Namespace) -> int:
         from .live import live_gate
 
         p = ROOT / "reports" / ("results" if st in LIBRARIES[1] else "results_v2") / f"{a.strategy}.json"
+        if st in LIBRARIES[3]:
+            p = next((q for q in (ROOT / "research" / "results").glob("EXP-*.json") if json.loads(q.read_text()).get("strategy") == a.strategy), p)
         print("Live trading refused:")
         for b in live_gate(json.loads(p.read_text()) if p.exists() else None, RuleSet.load()):
             print(f"  - {b}")

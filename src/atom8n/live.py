@@ -227,6 +227,9 @@ def feed_lines(r: PaperRunner, lines: list[str], symbol: str, prev: list[float],
 
 def follow_csv(path: Path, full: Sessions, sleeve: Sleeve, state: Path, symbol: str, prev: list[float]) -> None:
     """Paper-trade a growing CSV of closed bars: ts,open,high,low,close,volume."""
+    if (np.datetime64("today") - full.dates[-1]).astype(int) > 7:
+        raise ValueError(f"history ends {full.dates[-1]}. The research file stops at 2022 because later data is sealed. "
+                         "Following a live feed needs recent history, which means spending the holdout or waiting for new data")
     keys = ("dates", "symbols", "o", "h", "l", "c", "v", "prev", "tradable")
     recent = Sessions(**{k: getattr(full, k)[-max(HISTORY, sleeve.strategy.history):] for k in keys})
     r = PaperRunner(recent, [sleeve], RuleSet.load(), RiskConfig.load(), state)

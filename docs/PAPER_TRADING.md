@@ -25,7 +25,7 @@ atom8n paper follow --strategy orb --csv bars.csv --symbol NQH7 --prev 28010.25,
 
 `--prev` is the prior cash session's open, high, low and close, then the prior full session's close, all for the contract you trade. Restart the command each day with new values.
 
-The recorded history must run up to yesterday for the indicators to be right. Ingest fresh data first. This mode has been tested on recorded bars, not on a live platform feed.
+The recorded history must run up to yesterday for the indicators to be right. **At present it stops at 2022**, because later data is sealed, so `follow` refuses to start. This mode has been tested on recorded bars, not on a live platform feed.
 
 ## Safety controls
 
@@ -48,7 +48,7 @@ Limits are in `configs/risk.yaml`.
 ## Before live trading could be considered
 
 1. A strategy reaches PASS.
-2. Lucid confirms the seven open rules in writing ([list](RULES.md)).
+2. Lucid confirms the open rules in writing ([list](RULES_AUDIT.md)).
 3. Someone builds and tests a broker adapter with position read-back.
 4. Weeks of paper trading match the backtest's fills.
 5. You opt in explicitly.

@@ -1,4 +1,6 @@
-# New strategy research
+# New strategy research, round 2
+
+> **Later work:** [Round 3](ROUND_3.md) judges strategies on being paid under Lucid's own rules, and tests this report's lead further.
 
 ## Outcome: NO VALIDATED STRATEGY
 
@@ -19,6 +21,8 @@
 ![Overview](figures_v2/overview.png)
 
 ## Strongest candidates
+
+Pass and fail figures use the best size in the registered range, up to $400 of risk per trade.
 
 | Strategy | Expectancy (95% CI) | Profit factor | Adverse costs | SPA p | Deflated Sharpe | Pass / fail | Pass / fail, always 1 MNQ | Extra edge needed for 60% |
 |---|--:|--:|--:|--:|--:|--:|--:|--:|
@@ -47,7 +51,7 @@
 - 2013-2016 was close to flat (+0.025R).
 - +0.66R came from 2022, a strongly trending bear market. Shorts made +0.56R and longs +0.12R.
 - It is a relative of round 1's multi-horizon rule, and I designed it after seeing round 1's results on the same years. Its record is not independent evidence.
-- With registered sizing it passes 39% of simulated evaluations. 60% is required.
+- It passes 39% of simulated evaluations at up to $400 of risk per trade, the top of the registered range. At the repository's default of $250 it passes 19%. 60% is required.
 
 **One MNQ on every signal**
 

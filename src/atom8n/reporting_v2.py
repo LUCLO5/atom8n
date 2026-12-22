@@ -7,12 +7,11 @@ import platform
 from importlib.metadata import version
 from typing import Any
 
-from .config import CONFIG_DIR, ROOT, code_fingerprint, file_sha256
+from .config import CONFIG_DIR, code_fingerprint, file_sha256
 from .costs import CostModel
 from .montecarlo import scaled
 from .orchestrator import SIM_VERSION, Research, git_head, now
 from .reporting import REPORTS, figure, order, overview, pct
-from .rules import RuleSet
 from .strategies import REGISTRY
 
 LEAD = "trend_vote"
@@ -90,7 +89,7 @@ def build(R: Research) -> dict[str, Any]:
         "- **Simulation error** on pass and failure is about 1.5 points either way. It does not cover the chance that the backtest is wrong.", ""]))
     research(R, v2, man, ex)
     requirements(R, v2, ex)
-    state(R, v1, v2, man)
+    # RESEARCH_STATE.md is written by scripts/build_round3.py
     return {k: man[k] for k in ("new_hypotheses", "new_configurations", "trials_counted_in_correction", "verdicts", "stages")}
 
 
@@ -99,7 +98,7 @@ def research(R: Research, res: list[dict[str, Any]], man: dict[str, Any], ex: di
     dd = json.loads((REPORTS / "results_v2" / f"deep_dive_{LEAD}.json").read_text())
     lead = next(r for r in res if r["strategy"] == LEAD)
     o, y = dd["one_mnq"], lead["regimes"]["years"]
-    L = ["# New strategy research", "", "## Outcome: " + ("NO VALIDATED STRATEGY" if not man["verdicts"]["PASS"] else "see PASS rows"), "",
+    L = ["# New strategy research, round 2", "", "> **Later work:** [Round 3](ROUND_3.md) judges strategies on being paid under Lucid's own rules, and tests this report's lead further.", "", "## Outcome: " + ("NO VALIDATED STRATEGY" if not man["verdicts"]["PASS"] else "see PASS rows"), "",
          f"{man['new_hypotheses']} new hypotheses, {man['new_configurations']} settings. With round 1 and the exploratory statistics, "
          f"{man['trials_counted_in_correction']} trials count against every result. The 2023-2026 holdout was not opened.", "",
          "| Stage | Strategies left |", "|---|--:|", f"| Registered | {man['new_hypotheses']} |",
@@ -107,7 +106,7 @@ def research(R: Research, res: list[dict[str, Any]], man: dict[str, Any], ex: di
          f"| Made money out of sample, 2017-2022 | {s['positive_out_of_sample']} |", f"| 95% interval above zero | {s['interval_above_zero']} |",
          f"| Passed every single-strategy test | {s['all_single_strategy_tests']} |", f"| Also survived the multiple-testing correction | {s['multiple_testing']} |",
          f"| Met the account gates with registered sizing | {s['account']} |", f"| Holdout opened | {s['holdout_opened']} |", f"| **Validated** | **{s['validated']}** |", "",
-         "![Overview](figures_v2/overview.png)", "", "## Strongest candidates", "",
+         "![Overview](figures_v2/overview.png)", "", "## Strongest candidates", "", "Pass and fail figures use the best size in the registered range, up to $400 of risk per trade.", "",
          "| Strategy | Expectancy (95% CI) | Profit factor | Adverse costs | SPA p | Deflated Sharpe | Pass / fail | Pass / fail, always 1 MNQ | Extra edge needed for 60% |",
          "|---|--:|--:|--:|--:|--:|--:|--:|--:|"]
     for r in best:
@@ -131,7 +130,7 @@ def research(R: Research, res: list[dict[str, Any]], man: dict[str, Any], ex: di
           f"- 2013-2016 was close to flat ({dd['2013_2016_in_sample_mean_r']:+.3f}R).",
           f"- {y['2022']['mean_r']:+.2f}R came from 2022, a strongly trending bear market. Shorts made {lead['regimes']['short']['mean_r']:+.2f}R and longs {lead['regimes']['long']['mean_r']:+.2f}R.",
           "- It is a relative of round 1's multi-horizon rule, and I designed it after seeing round 1's results on the same years. Its record is not independent evidence.",
-          f"- With registered sizing it passes {pct(lead['account']['baseline']['evaluation']['p_pass'])} of simulated evaluations. 60% is required.", "",
+          f"- It passes {pct(lead['account']['baseline']['evaluation']['p_pass'])} of simulated evaluations at up to $400 of risk per trade, the top of the registered range. At the repository's default of $250 it passes {pct(lead['account']['size_sensitivity']['250']['p_pass'])}. 60% is required.", "",
           "**One MNQ on every signal**", "",
           "The risk manager skips many of its best trades, because one contract's stop exceeds the budget once volatility rises. Taking one MNQ on every signal looks like this:", "",
           "| Assumption | Pass in 250 days | Fail or stall | Pass in 500 days | Fail or stall |", "|---|--:|--:|--:|--:|"]
@@ -198,62 +197,3 @@ def requirements(R: Research, res: list[dict[str, Any]], ex: dict[str, Any]) -> 
          "## Strategies that could not be judged", "", f"{', '.join(thin)}. Each trades too rarely to reach 200 out-of-sample trades. More years would help. Finer bars would not.", ""]
     (REPORTS / "DATA_REQUIREMENTS.md").write_text("\n".join(L))
 
-
-def state(R: Research, v1: list[dict[str, Any]], v2: list[dict[str, Any]], man: dict[str, Any]) -> None:
-    near = order(v2)[:5]
-    unv = RuleSet.load()
-    nl = "\n"
-    s = man["stages"]
-    txt = f"""# Research state
-
-Generated by `atom8n report` at {man['built']}. Do not edit by hand.
-
-## Where things stand
-
-- **NO VALIDATED STRATEGY.** Live execution stays disabled.
-- Protocols v1 and v2 are complete. No process is running.
-- {len(v1) + len(v2)} strategies and {man['cumulative_configurations']} settings tested. {man['trials_counted_in_correction']} trials now count against any new idea.
-- v2: {s['all_single_strategy_tests']} strategies passed every single-strategy test, {s['multiple_testing']} survived the multiple-testing correction, {s['account']} met the account gates.
-- Holdout ({' to '.join(R.protocol['partitions']['holdout'])}): sealed, never opened.
-- Remaining registered candidates: none.
-
-## Closest to passing
-
-{nl.join(f"- **{r['title']}** `{json.dumps(r['final_params'])}`: missed {'; '.join(r['reasons'])}" for r in near)}
-
-Do not re-tune these on 2013-2022. That data has been seen twice.
-
-## Data limits
-
-- One-minute NQ bars only. No MNQ, trades, quotes or order book.
-- A strategy traded in MNQ can reach UNVERIFIED at best until MNQ data is added.
-- Databento lists an open issue for bars before 2015-11-20, which can include system-priced spread trades.
-
-## Records
-
-- Every setting: `research/ledger.jsonl`. Every verdict: `research/verdicts.jsonl`. Superseded rows are kept.
-- Hypotheses as registered: `research/registry_v2.json`.
-- Reports: `reports/NEW_STRATEGY_RESEARCH.md`, `reports/STRATEGY_COMPARISON.md`, `reports/DATA_REQUIREMENTS.md`, `reports/REPORT.md` (round 1).
-
-## To verify before any live use
-
-{nl.join(f"- `{k}`: {unv.raw['rules'][k].get('note', 'no official value found')}" for k in unv.unverified())}
-
-## Resume
-
-```bash
-atom8n ingest --archive /path/to/GLBX-20261220-GWAL7SGEEV.zip
-atom8n research run --protocol 1 --jobs 2     # skips finished work
-atom8n research run --protocol 2 --jobs 2
-python scripts/deep_dive.py trend_vote
-atom8n report --protocol 1 && atom8n report --protocol 2
-python scripts/crosscheck_real.py 2           # both simulators on real data
-```
-
-## Next
-
-1. Get NQ bars for June 2010 to 2012 and run the frozen trend committee on them once. Write that test down first.
-2. Decide whether to spend the holdout on that single frozen rule. This needs the owner's say-so: it can be done once.
-3. Before any new strategies, write protocol v3 and carry {man['trials_counted_in_correction']} trials forward.
-"""
-    (ROOT / "RESEARCH_STATE.md").write_text(txt)

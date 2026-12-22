@@ -1,0 +1,34 @@
+experiment: EXP-401
+kind: one-shot confirmation on unseen older data
+status: FROZEN, WAITING FOR DATA. Not run.
+rule: vote_bounded
+frozen_params:
+  target_r: 2.0
+rule_source_hash: ae6d06590d4471f5
+entry: 'Same entry as trend_vote: all five readings agree at 9:30 CT.'
+exit: 0.25 ATR stop, 2R target, 14:59 CT
+sizing: 1 MNQ, fixed
+data:
+  test:
+  - '2010-06-06'
+  - '2012-12-31'
+  instrument: NQ.FUT ohlcv-1m, Databento GLBX.MDP3
+  status: never obtained or seen in this project
+  holdout_2023_2026: sealed, not accessed
+costs: configs/costs.yaml, at the 28,000 reference level; adverse costs must also be positive
+configurations: 1
+trial_accounting: One hypothesis, one setting, one look at unseen data. The result is judged without the multiple-testing
+  penalty because nothing was chosen on this period. It still counts as a trial afterwards.
+pass_if:
+- at least 100 trades
+- 90% interval for mean net R above zero
+- profit factor at least 1.05
+- mean R at adverse costs above zero
+meaning:
+  pass: supports the rule; it then needs the owner's decision on the 2023-2026 blind test. It is not a validation
+    for live trading
+  fail: the trend committee is retired. No variation of it may be tested on 2010-2012
+known_limits:
+- 2010-2012 was calmer than today
+- an older CME feed; some bars before 2015-11-20 may include system-priced spread trades
+- NQ prices stand in for MNQ, which did not exist

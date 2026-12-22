@@ -20,6 +20,9 @@ bars -> features -> strategy -> portfolio -> RISK MANAGER -> order manager -> br
 | `kernel` | Fast research path, checked against `engine` |
 | `costs`, `fills` | One cost model and one set of fill rules for everything |
 | `montecarlo`, `stats`, `validation` | Account paths, statistics, gates |
+| `payout` | LucidDirect and LucidPro paths from purchase to payout, official rules only |
+| `experiments`, `round3` | Registration checks and the round 3 judge |
+| `holdout` | The seal on 2023-2026 |
 | `orchestrator` | Resumable research loop and ledgers |
 | `live`, `monitoring` | Paper runner, logs, alerts, health checks |
 | `reporting`, `cli` | Reports and commands |

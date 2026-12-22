@@ -111,7 +111,11 @@ class Research:
         np.save(path, t)
         return t
 
+    registered = False  # round3.run sets this after checking every specification on GitHub
+
     def run_trials(self) -> int:
+        if self.version >= 3 and not self.registered:
+            raise PermissionError("round 3 strategies run only through atom8n.round3.run, which checks their registration")
         done = {r["id"] for r in self.trials.rows}
         total = sum(len(st.configs()) for st in self.library)
         if total > self.protocol["budget"]["max_configs"]:

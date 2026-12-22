@@ -35,11 +35,15 @@ Read from Lucid's help centre on 2026-12-21. Generated from `configs/lucidpro50k
 | payout min cycle profit | 500 | VERIFIED | [payouts](https://support.lucidtrading.com/en/articles/12890092-lucidpro-payouts) |  |
 | payout min request | 500 | VERIFIED | [payouts](https://support.lucidtrading.com/en/articles/12890092-lucidpro-payouts) |  |
 | payout caps | [2000, 2500] | UNVERIFIED | [payouts](https://support.lucidtrading.com/en/articles/12890092-lucidpro-payouts) | The payouts page lists caps of 2,000 then 2,500, but the funded-account page advertises no simulated payout caps. We use the caps. |
+| payout goals | [500, 500] | VERIFIED | [payouts](https://support.lucidtrading.com/en/articles/12890092-lucidpro-payouts) |  |
+| consistency strict | False | VERIFIED | [payouts](https://support.lucidtrading.com/en/articles/12890092-lucidpro-payouts) |  |
+| max payouts | 5 | UNVERIFIED | [live](https://support.lucidtrading.com/en/articles/16558826-new-live-structure) | Payout 5 is the maximum level. Lucid may move an account to live review sooner. |
+| min trading days | 0 | VERIFIED | [payouts](https://support.lucidtrading.com/en/articles/12890092-lucidpro-payouts) | None listed. |
 | payout split | 0.9 | VERIFIED | [payouts](https://support.lucidtrading.com/en/articles/12890092-lucidpro-payouts) |  |
 | commission per side | {'NQ': 1.75, 'MNQ': 0.5} | VERIFIED | [commissions](https://support.lucidtrading.com/en/articles/11508978-approved-products-and-commissions) |  |
 | commission includes exchange fees | True | UNVERIFIED | [commissions](https://support.lucidtrading.com/en/articles/11508978-approved-products-and-commissions) | The page does not say. The adverse and severe cost scenarios add exchange fees on top. |
-| evaluation price | none | UNVERIFIED | [fees](https://support.lucidtrading.com/en/articles/11404620-simulated-account-fees) | No dollar price in the official pages we could read. |
-| reset price | none | UNVERIFIED | [fees](https://support.lucidtrading.com/en/articles/11404620-simulated-account-fees) |  |
+| purchase price | 180 | UNVERIFIED | [fees](https://support.lucidtrading.com/en/articles/11404620-simulated-account-fees) | Undiscounted price with the daily loss limit on, reported by several reviewers who read Lucid's pricing cards in December 2026. |
+| reset price | 126 | UNVERIFIED | [fees](https://support.lucidtrading.com/en/articles/11404620-simulated-account-fees) | Reported the same way. |
 | api access | none | UNVERIFIED | [platforms](https://support.lucidtrading.com/en/articles/11404614-supported-platforms) | The platforms page lists NinjaTrader, Tradovate, TradingView (CQG) and several Rithmic front ends. It says nothing about direct API access. |
 
 ## How the drawdown works
@@ -70,7 +74,8 @@ Read from Lucid's help centre on 2026-12-21. Generated from `configs/lucidpro50k
 - **mll counts unrealized.** Page says a breach occurs when the account balance reaches the MLL. It does not say whether open losses count. We assume they do (worst case).
 - **dll counts unrealized.** Page is silent. Conservative assumption.
 - **payout caps.** The payouts page lists caps of 2,000 then 2,500, but the funded-account page advertises no simulated payout caps. We use the caps.
+- **max payouts.** Payout 5 is the maximum level. Lucid may move an account to live review sooner.
 - **commission includes exchange fees.** The page does not say. The adverse and severe cost scenarios add exchange fees on top.
-- **evaluation price.** No dollar price in the official pages we could read.
-- **reset price.** No official figure found.
+- **purchase price.** Undiscounted price with the daily loss limit on, reported by several reviewers who read Lucid's pricing cards in December 2026.
+- **reset price.** Reported the same way.
 - **api access.** The platforms page lists NinjaTrader, Tradovate, TradingView (CQG) and several Rithmic front ends. It says nothing about direct API access.
