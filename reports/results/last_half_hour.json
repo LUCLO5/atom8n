@@ -3,11 +3,11 @@
  "title": "Last half-hour momentum (Gao et al.)",
  "origin": "published",
  "source": "Gao, Han, Li & Zhou, Market Intraday Momentum, JFE 129(2), 2018",
- "at": "2026-12-22T03:17:38+00:00",
+ "at": "2026-12-22T04:19:45+00:00",
  "protocol": "47abc31ece68725e",
  "data": "2da58d389fa56004",
- "code": "01f391372e422f9a",
- "commit": "85a371ee5f436530cb943a285ea57997dab59bfb",
+ "code": "3c769ee378c598ee",
+ "commit": "178dcc915a57c0b01b34006095764b44a4d5f243",
  "configs_tried": 4,
  "chosen_by_year": {
   "2017": {
@@ -499,6 +499,10 @@
    "without_daily_loss_limit": 0.0005,
    "if_open_losses_do_not_count": 0.0005
   }
+ },
+ "stages": {
+  "statistical": false,
+  "multiple_testing": false
  },
  "status": "FAIL",
  "reasons": [

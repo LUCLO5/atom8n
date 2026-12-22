@@ -49,6 +49,7 @@ class PaperRunner:
                  phase: Phase = Phase.EVAL) -> None:
         self.hist = history
         self.sleeves = sleeves
+        self.keep = max([HISTORY, *(sl.strategy.history for sl in sleeves)])
         self.mon = Monitor(state)
         store = OrderStore(state / "orders.db" if state else ":memory:")
         self.engine = Engine(history, sleeves, rules, cfg, phase=phase, store=store)
@@ -121,7 +122,7 @@ class PaperRunner:
             e.account.end_session()
         if self.day is not None:
             d = replace(self.day, now=MINUTES - 1)
-            keep = slice(-HISTORY, None)
+            keep = slice(-self.keep, None)
             self.hist = Sessions(**{k: getattr(d, k)[keep] for k in
                                     ("dates", "symbols", "o", "h", "l", "c", "v", "prev", "tradable")})
         self.mon.log("session_end", date=self.date, balance=e.account.balance, floor=e.account.floor)
@@ -186,7 +187,7 @@ def replay(full: Sessions, sleeve: Sleeve, start: str, end: str, state: Path | N
     rows = full.between(start, end)
     if not len(rows):
         raise ValueError("no sessions in that range")
-    a = max(0, int(rows[0]) - HISTORY)
+    a = max(0, int(rows[0]) - max(HISTORY, sleeve.strategy.history))
     keys = ("dates", "symbols", "o", "h", "l", "c", "v", "prev", "tradable")
     hist = Sessions(**{k: getattr(full, k)[a : rows[0]] for k in keys})
     r = PaperRunner(hist, [sleeve], RuleSet.load(), RiskConfig.load(), state)
@@ -227,7 +228,7 @@ def feed_lines(r: PaperRunner, lines: list[str], symbol: str, prev: list[float],
 def follow_csv(path: Path, full: Sessions, sleeve: Sleeve, state: Path, symbol: str, prev: list[float]) -> None:
     """Paper-trade a growing CSV of closed bars: ts,open,high,low,close,volume."""
     keys = ("dates", "symbols", "o", "h", "l", "c", "v", "prev", "tradable")
-    recent = Sessions(**{k: getattr(full, k)[-HISTORY:] for k in keys})
+    recent = Sessions(**{k: getattr(full, k)[-max(HISTORY, sleeve.strategy.history):] for k in keys})
     r = PaperRunner(recent, [sleeve], RuleSet.load(), RiskConfig.load(), state)
     seen, first, last_new = 0, True, time.monotonic()
     while True:

@@ -38,8 +38,11 @@ def main(argv: list[str] | None = None) -> int:
     x = sub.add_parser("research", help="run or inspect the research loop")
     x.add_argument("action", choices=["run", "status"])
     x.add_argument("--limit", type=int, help="judge at most this many strategies, then stop")
+    x.add_argument("--protocol", type=int, choices=[1, 2], default=2)
+    x.add_argument("--jobs", type=int, default=1)
     x.add_argument("--rejudge", action="store_true", help="append fresh verdicts; old ones are kept")
-    sub.add_parser("report", help="rebuild reports and RESEARCH_STATE.md")
+    x = sub.add_parser("report", help="rebuild reports and RESEARCH_STATE.md")
+    x.add_argument("--protocol", type=int, choices=[1, 2], default=2)
     x = sub.add_parser("paper", help="paper trading")
     x.add_argument("mode", choices=["replay", "follow", "reset"])
     x.add_argument("--strategy", default="orb")
@@ -81,22 +84,24 @@ def _run(a: argparse.Namespace) -> int:
         k.touch()
         print(f"kill file created: {k}")
         return 0
-    from .strategies import LIBRARY, REGISTRY
+    from .strategies import LIBRARIES, REGISTRY
 
     if a.cmd == "strategies":
-        for s in LIBRARY:
-            print(f"{s.name:<21}{s.origin:<10}{len(s.configs()):>3} settings  {s.title}")
+        for v, s in ((v, s) for v, lib in LIBRARIES.items() for s in lib):
+            print(f"v{v}  {s.name:<21}{s.origin:<10}{len(s.configs()):>3} settings  {s.title}")
         return 0
     if a.cmd in ("research", "report"):
         from .orchestrator import Research
 
-        R = Research()
+        R = Research(version=a.protocol)
         if a.cmd == "report":
-            from .reporting import build
-
+            if a.protocol == 1:
+                from .reporting import build
+            else:
+                from .reporting_v2 import build
             print(json.dumps(build(R), indent=1))
         elif a.action == "run":
-            print(f"{R.run_trials()} new trials, {R.run_judgements(a.limit, a.rejudge)} new verdicts. Finished; nothing is left running.")
+            print(f"{R.run_trials()} new trials, {R.run_judgements(a.limit, a.rejudge, a.jobs)} new verdicts. Finished; nothing is left running.")
         else:
             for r in R.latest():
                 print(f"{r['status']:<18}{r['strategy']:<21}{'; '.join(r['reasons'])}")
@@ -107,7 +112,7 @@ def _run(a: argparse.Namespace) -> int:
     if a.cmd == "live":
         from .live import live_gate
 
-        p = ROOT / "reports" / "results" / f"{a.strategy}.json"
+        p = ROOT / "reports" / ("results" if st in LIBRARIES[1] else "results_v2") / f"{a.strategy}.json"
         print("Live trading refused:")
         for b in live_gate(json.loads(p.read_text()) if p.exists() else None, RuleSet.load()):
             print(f"  - {b}")

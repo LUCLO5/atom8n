@@ -141,13 +141,15 @@ def _trade(x, group, O, H, L, C, lat, sig, r, flip):  # type: ignore[no-untyped-
     elif kind == 2:
         px, upto, slips, why = float(o[j]), j, 1, "signal"
     else:
-        later = O[x1 : x1 + 1]
-        if len(later) and later[0] == later[0]:
-            px = float(later[0])
+        # If the market is halted at the exit time, the exit waits for the next print.
+        wait = _first(~np.isnan(O[x1:]))
+        if wait >= 0:
+            px = float(O[x1 + wait])
+            j, upto, slips, why = n + wait, n, 1, "time"
         else:
             seen = C[t0:x1][~np.isnan(C[t0:x1])]
             px = float(seen[-1])
-        j, upto, slips, why = n, n, 1, "time"
+            j, upto, slips, why = n, n, 1, "time"
     a, f = adv[:upto], fav[:upto]
     mae = max(0.0, float(np.nanmax(side * (fill - a)))) if np.isfinite(a).any() else 0.0
     mfe = max(0.0, float(np.nanmax(side * (f - fill)))) if np.isfinite(f).any() else 0.0

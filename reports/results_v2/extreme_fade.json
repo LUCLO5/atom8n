@@ -1,0 +1,585 @@
+{
+ "strategy": "extreme_fade",
+ "title": "ATR-extreme retrace",
+ "origin": "original",
+ "source": "Original",
+ "at": "2026-12-22T04:04:02+00:00",
+ "protocol": "700293364a2c1165",
+ "data": "2da58d389fa56004",
+ "code": "3c769ee378c598ee",
+ "commit": "178dcc915a57c0b01b34006095764b44a4d5f243",
+ "configs_tried": 4,
+ "chosen_by_year": {
+  "2017": {
+   "ext": 1.4,
+   "stop_atr": 0.15
+  },
+  "2018": {
+   "ext": 1.4,
+   "stop_atr": 0.3
+  },
+  "2019": {
+   "ext": 1.4,
+   "stop_atr": 0.3
+  },
+  "2020": {
+   "ext": 1.4,
+   "stop_atr": 0.3
+  },
+  "2021": {
+   "ext": 1.0,
+   "stop_atr": 0.3
+  },
+  "2022": {
+   "ext": 1.0,
+   "stop_atr": 0.3
+  }
+ },
+ "final_params": {
+  "ext": 1.4,
+  "stop_atr": 0.3
+ },
+ "oos_dates": [
+  "2017-01-03",
+  "2022-12-30"
+ ],
+ "holdout_opened": false,
+ "oos": {
+  "trades": 167,
+  "days": 1486,
+  "mean_r": -0.19181905351001516,
+  "gross_mean_r": -0.16692184269824653,
+  "ci95": [
+   -0.3634789160982022,
+   -0.01827481505584637
+  ],
+  "ci90_low": -0.33537632011127794,
+  "profit_factor": 0.6806504586354617,
+  "win_rate": 0.3473053892215569,
+  "sharpe_daily": -0.8512647797213374,
+  "t_stat": -2.067158604698105,
+  "max_dd_r": 38.21794385364717,
+  "total_r": -32.03378193617253,
+  "losing_streak": 11,
+  "net_points_per_contract": -5020.343983496876,
+  "net_dollars_per_mnq": -10040.687966993752,
+  "median_stop_points": 123.83098591549295,
+  "worst_trade_r": -1.133889751552795,
+  "adverse_mean_r": -0.22019964247230125,
+  "severe_mean_r": -0.25924534036083957,
+  "original_price_mean_r": -0.23429839298836008
+ },
+ "regimes": {
+  "low_vol": {
+   "n": 35,
+   "mean_r": -0.016721716592122904
+  },
+  "mid_vol": {
+   "n": 35,
+   "mean_r": 0.1144637329113595
+  },
+  "high_vol": {
+   "n": 97,
+   "mean_r": -0.365512912446864
+  },
+  "uptrend": {
+   "n": 112,
+   "mean_r": -0.15117614593341908
+  },
+  "downtrend": {
+   "n": 55,
+   "mean_r": -0.27458279257508356
+  },
+  "long": {
+   "n": 103,
+   "mean_r": -0.17613640614647086
+  },
+  "short": {
+   "n": 64,
+   "mean_r": -0.2170583141107193
+  },
+  "years": {
+   "2017": {
+    "n": 19,
+    "mean_r": 0.08481743248821397,
+    "sum_r": 1.6115312172760654
+   },
+   "2018": {
+    "n": 14,
+    "mean_r": -0.058081693823646016,
+    "sum_r": -0.8131437135310442
+   },
+   "2019": {
+    "n": 18,
+    "mean_r": 0.020195842955906866,
+    "sum_r": 0.3635251732063236
+   },
+   "2020": {
+    "n": 21,
+    "mean_r": -0.4074647343912095,
+    "sum_r": -8.5567594222154
+   },
+   "2021": {
+    "n": 53,
+    "mean_r": -0.09930569338933744,
+    "sum_r": -5.263201749634884
+   },
+   "2022": {
+    "n": 42,
+    "mean_r": -0.4613269866969903,
+    "sum_r": -19.375733441273592
+   }
+  },
+  "extreme_days": {
+   "n": 12,
+   "mean_r": -0.29139679472680285,
+   "worst_r": -1.022292372881356
+  }
+ },
+ "robustness": {
+  "deflated_sharpe": 2.6278449029174866e-10,
+  "spa_p": 1.0,
+  "grid_total_r": [
+   -43.20668820486066,
+   -20.284791075322186,
+   -20.94868800762557,
+   -7.175955252069005
+  ],
+  "grid_positive_share": 0.0,
+  "random_direction_p": 0.9850746268656716,
+  "one_bar_late_mean_r": -0.1475428910022542
+ },
+ "account": {
+  "risk_dollars": 400,
+  "size_sensitivity": {
+   "100": {
+    "p_pass": 0.0,
+    "p_fail_effective": 0.6645,
+    "p_unresolved": 0.3355,
+    "share_of_signals_not_taken": 0.8942891967153317,
+    "days_to_pass": {
+     "p10": null,
+     "median": null,
+     "p90": null
+    }
+   },
+   "150": {
+    "p_pass": 0.0,
+    "p_fail_effective": 0.56275,
+    "p_unresolved": 0.43725,
+    "share_of_signals_not_taken": 0.8463269899733988,
+    "days_to_pass": {
+     "p10": null,
+     "median": null,
+     "p90": null
+    }
+   },
+   "200": {
+    "p_pass": 0.001,
+    "p_fail_effective": 0.4475,
+    "p_unresolved": 0.5515,
+    "share_of_signals_not_taken": 0.7562657366299812,
+    "days_to_pass": {
+     "p10": 201.9,
+     "median": 240.0,
+     "p90": 248.0
+    }
+   },
+   "250": {
+    "p_pass": 0.0045,
+    "p_fail_effective": 0.36275,
+    "p_unresolved": 0.63275,
+    "share_of_signals_not_taken": 0.6465161014534055,
+    "days_to_pass": {
+     "p10": 128.4,
+     "median": 208.5,
+     "p90": 237.0
+    }
+   },
+   "300": {
+    "p_pass": 0.00725,
+    "p_fail_effective": 0.319,
+    "p_unresolved": 0.67375,
+    "share_of_signals_not_taken": 0.5812700197185863,
+    "days_to_pass": {
+     "p10": 64.0,
+     "median": 163.0,
+     "p90": 225.8
+    }
+   },
+   "400": {
+    "p_pass": 0.027,
+    "p_fail_effective": 0.29275,
+    "p_unresolved": 0.68025,
+    "share_of_signals_not_taken": 0.5244212004464768,
+    "days_to_pass": {
+     "p10": 56.60000000000001,
+     "median": 144.0,
+     "p90": 227.0
+    }
+   }
+  },
+  "baseline": {
+   "evaluation": {
+    "paths": 4000,
+    "p_fail": 0.0,
+    "p_fail_ci": [
+     0.0,
+     0.000959478516832434
+    ],
+    "p_stalled": 0.29275,
+    "p_fail_effective": 0.29275,
+    "p_fail_effective_ci": [
+     0.2788528556707134,
+     0.3070448481745136
+    ],
+    "share_of_signals_not_taken": 0.5244212004464768,
+    "p_daily_limit_hit": 0.0,
+    "dd_intraday_median": 1152.7040028941556,
+    "dd_intraday_p95": 1484.417012199934,
+    "dd_eod_median": 1124.2977070234047,
+    "dd_eod_p95": 1474.422824352458,
+    "losing_streak_median": 4.0,
+    "losing_streak_p95": 7.0,
+    "p_pass": 0.027,
+    "p_pass_ci": [
+     0.022412759562488588,
+     0.03249490711443489
+    ],
+    "p_unresolved": 0.68025,
+    "days_to_pass": {
+     "p10": 56.60000000000001,
+     "median": 144.0,
+     "p90": 227.0
+    },
+    "mean_days_to_pass": 144.74074074074073,
+    "expected_attempts_per_pass": 37.03703703703704
+   },
+   "funded": {
+    "paths": 4000,
+    "p_fail": 0.0,
+    "p_fail_ci": [
+     0.0,
+     0.000959478516832434
+    ],
+    "p_stalled": 0.29925,
+    "p_fail_effective": 0.29925,
+    "p_fail_effective_ci": [
+     0.2852567347991661,
+     0.3136284958253421
+    ],
+    "share_of_signals_not_taken": 0.521882344562353,
+    "p_daily_limit_hit": 0.0,
+    "dd_intraday_median": 1157.4907851720418,
+    "dd_intraday_p95": 1494.9462499699766,
+    "dd_eod_median": 1135.7029134887744,
+    "dd_eod_p95": 1508.296228856276,
+    "losing_streak_median": 4.0,
+    "losing_streak_p95": 7.0,
+    "p_any_payout": 0.02725,
+    "p_any_payout_ci": [
+     0.022640090348215743,
+     0.032767096589449325
+    ],
+    "median_days_to_first_payout": 159.0,
+    "mean_trader_payout": 33.31117361894601,
+    "median_trader_payout": 0.0,
+    "p_consistency_delayed_payout": 0.04225,
+    "median_survival_days": 250.0
+   }
+  },
+  "adverse": {
+   "evaluation": {
+    "paths": 4000,
+    "p_fail": 0.0,
+    "p_fail_ci": [
+     0.0,
+     0.000959478516832434
+    ],
+    "p_stalled": 0.308,
+    "p_fail_effective": 0.308,
+    "p_fail_effective_ci": [
+     0.29388270421688184,
+     0.32248573553358173
+    ],
+    "share_of_signals_not_taken": 0.5353093153437635,
+    "p_daily_limit_hit": 0.0,
+    "dd_intraday_median": 1152.1608665002896,
+    "dd_intraday_p95": 1458.5526582905088,
+    "dd_eod_median": 1122.9780420514908,
+    "dd_eod_p95": 1455.583029436314,
+    "losing_streak_median": 4.0,
+    "losing_streak_p95": 7.0,
+    "p_pass": 0.02125,
+    "p_pass_ci": [
+     0.01721862025455441,
+     0.026200080425312647
+    ],
+    "p_unresolved": 0.67075,
+    "days_to_pass": {
+     "p10": 72.60000000000001,
+     "median": 158.0,
+     "p90": 228.60000000000002
+    },
+    "mean_days_to_pass": 155.68235294117648,
+    "expected_attempts_per_pass": 47.05882352941176
+   },
+   "funded": {
+    "paths": 4000,
+    "p_fail": 0.0,
+    "p_fail_ci": [
+     0.0,
+     0.000959478516832434
+    ],
+    "p_stalled": 0.314,
+    "p_fail_effective": 0.314,
+    "p_fail_effective_ci": [
+     0.2998011419920779,
+     0.3285557840161837
+    ],
+    "share_of_signals_not_taken": 0.5351826792963463,
+    "p_daily_limit_hit": 0.0,
+    "dd_intraday_median": 1151.9871836400744,
+    "dd_intraday_p95": 1470.4922652281336,
+    "dd_eod_median": 1124.4530419749608,
+    "dd_eod_p95": 1480.4171311744178,
+    "losing_streak_median": 4.0,
+    "losing_streak_p95": 7.0,
+    "p_any_payout": 0.02425,
+    "p_any_payout_ci": [
+     0.01991987736365025,
+     0.029493066445115807
+    ],
+    "median_days_to_first_payout": 145.0,
+    "mean_trader_payout": 26.441304399487624,
+    "median_trader_payout": 0.0,
+    "p_consistency_delayed_payout": 0.0245,
+    "median_survival_days": 250.0
+   }
+  },
+  "severe": {
+   "evaluation": {
+    "paths": 4000,
+    "p_fail": 0.0,
+    "p_fail_ci": [
+     0.0,
+     0.000959478516832434
+    ],
+    "p_stalled": 0.33025,
+    "p_fail_effective": 0.33025,
+    "p_fail_effective_ci": [
+     0.3158441130240401,
+     0.3449816299324244
+    ],
+    "share_of_signals_not_taken": 0.5502088494941997,
+    "p_daily_limit_hit": 0.0,
+    "dd_intraday_median": 1134.7800666466828,
+    "dd_intraday_p95": 1443.4993865537333,
+    "dd_eod_median": 1106.852278743525,
+    "dd_eod_p95": 1433.9483093901722,
+    "losing_streak_median": 4.0,
+    "losing_streak_p95": 7.0,
+    "p_pass": 0.013,
+    "p_pass_ci": [
+     0.009927575881841604,
+     0.01700695619355318
+    ],
+    "p_unresolved": 0.65675,
+    "days_to_pass": {
+     "p10": 83.3,
+     "median": 137.5,
+     "p90": 231.7
+    },
+    "mean_days_to_pass": 150.28846153846155,
+    "expected_attempts_per_pass": 76.92307692307692
+   },
+   "funded": {
+    "paths": 4000,
+    "p_fail": 0.0,
+    "p_fail_ci": [
+     0.0,
+     0.000959478516832434
+    ],
+    "p_stalled": 0.3275,
+    "p_fail_effective": 0.3275,
+    "p_fail_effective_ci": [
+     0.3131277474870635,
+     0.3422032726012436
+    ],
+    "share_of_signals_not_taken": 0.5494444840111103,
+    "p_daily_limit_hit": 0.0,
+    "dd_intraday_median": 1139.9207373456265,
+    "dd_intraday_p95": 1430.932653304305,
+    "dd_eod_median": 1117.243917809792,
+    "dd_eod_p95": 1442.5448398176181,
+    "losing_streak_median": 4.0,
+    "losing_streak_p95": 7.0,
+    "p_any_payout": 0.019,
+    "p_any_payout_ci": [
+     0.015207486272194884,
+     0.023715532060997916
+    ],
+    "median_days_to_first_payout": 134.0,
+    "mean_trader_payout": 18.473293765353244,
+    "median_trader_payout": 0.0,
+    "p_consistency_delayed_payout": 0.013,
+    "median_survival_days": 250.0
+   }
+  },
+  "no_edge": {
+   "evaluation": {
+    "paths": 4000,
+    "p_fail": 0.0,
+    "p_fail_ci": [
+     0.0,
+     0.000959478516832434
+    ],
+    "p_stalled": 0.21425,
+    "p_fail_effective": 0.21425,
+    "p_fail_effective_ci": [
+     0.20181195482866737,
+     0.22723638714370228
+    ],
+    "share_of_signals_not_taken": 0.4683765372834088,
+    "p_daily_limit_hit": 0.0,
+    "dd_intraday_median": 1029.9743403253597,
+    "dd_intraday_p95": 1398.3429302052325,
+    "dd_eod_median": 960.3337975991417,
+    "dd_eod_p95": 1375.3126749551811,
+    "losing_streak_median": 4.0,
+    "losing_streak_p95": 7.0,
+    "p_pass": 0.06925,
+    "p_pass_ci": [
+     0.06178843275901845,
+     0.0775381579832327
+    ],
+    "p_unresolved": 0.7165,
+    "days_to_pass": {
+     "p10": 68.6,
+     "median": 158.0,
+     "p90": 233.0
+    },
+    "mean_days_to_pass": 154.36462093862815,
+    "expected_attempts_per_pass": 14.440433212996389
+   },
+   "funded": {
+    "paths": 4000,
+    "p_fail": 0.0,
+    "p_fail_ci": [
+     0.0,
+     0.000959478516832434
+    ],
+    "p_stalled": 0.2225,
+    "p_fail_effective": 0.2225,
+    "p_fail_effective_ci": [
+     0.20988003479714065,
+     0.2356524757797013
+    ],
+    "share_of_signals_not_taken": 0.46501317569973644,
+    "p_daily_limit_hit": 0.0,
+    "dd_intraday_median": 1051.8218422923273,
+    "dd_intraday_p95": 1439.887685686865,
+    "dd_eod_median": 1001.6247760738879,
+    "dd_eod_p95": 1582.5113035616885,
+    "losing_streak_median": 4.0,
+    "losing_streak_p95": 7.0,
+    "p_any_payout": 0.06925,
+    "p_any_payout_ci": [
+     0.06178843275901845,
+     0.0775381579832327
+    ],
+    "median_days_to_first_payout": 170.0,
+    "mean_trader_payout": 87.82807690839591,
+    "median_trader_payout": 0.0,
+    "p_consistency_delayed_payout": 0.088,
+    "median_survival_days": 250.0
+   }
+  },
+  "one_mnq": {
+   "baseline": {
+    "paths": 4000,
+    "p_fail": 0.00025,
+    "p_fail_ci": [
+     4.41313667375981e-05,
+     0.0014148674108364196
+    ],
+    "p_stalled": 0.33425,
+    "p_fail_effective": 0.3345,
+    "p_fail_effective_ci": [
+     0.3200432373178574,
+     0.3492743500712141
+    ],
+    "share_of_signals_not_taken": 0.3210446698700836,
+    "p_daily_limit_hit": 0.0,
+    "dd_intraday_median": 1398.2559942460903,
+    "dd_intraday_p95": 1905.3127134371614,
+    "dd_eod_median": 1329.1348828233822,
+    "dd_eod_p95": 1904.9305640948899,
+    "losing_streak_median": 5.0,
+    "losing_streak_p95": 9.0,
+    "p_pass": 0.0,
+    "p_pass_ci": [
+     0.0,
+     0.000959478516832434
+    ],
+    "p_unresolved": 0.6655,
+    "days_to_pass": {
+     "p10": null,
+     "median": null,
+     "p90": null
+    },
+    "mean_days_to_pass": null,
+    "expected_attempts_per_pass": null
+   },
+   "adverse": {
+    "paths": 4000,
+    "p_fail": 0.0,
+    "p_fail_ci": [
+     0.0,
+     0.000959478516832434
+    ],
+    "p_stalled": 0.358,
+    "p_fail_effective": 0.358,
+    "p_fail_effective_ci": [
+     0.34328561406541214,
+     0.37298687783336815
+    ],
+    "share_of_signals_not_taken": 0.3328618072792947,
+    "p_daily_limit_hit": 0.0,
+    "dd_intraday_median": 1431.0707317793567,
+    "dd_intraday_p95": 1908.0716638582226,
+    "dd_eod_median": 1372.6399743156544,
+    "dd_eod_p95": 1909.1633433432946,
+    "losing_streak_median": 5.0,
+    "losing_streak_p95": 8.0,
+    "p_pass": 0.0,
+    "p_pass_ci": [
+     0.0,
+     0.000959478516832434
+    ],
+    "p_unresolved": 0.642,
+    "days_to_pass": {
+     "p10": null,
+     "median": null,
+     "p90": null
+    },
+    "mean_days_to_pass": null,
+    "expected_attempts_per_pass": null
+   }
+  },
+  "extra_r_needed": 0.78125,
+  "rule_sensitivity": {
+   "without_daily_loss_limit": 0.027,
+   "if_open_losses_do_not_count": 0.027
+  }
+ },
+ "stages": {
+  "statistical": false,
+  "multiple_testing": false
+ },
+ "status": "INSUFFICIENT_DATA",
+ "reasons": [
+  "only 167 out-of-sample trades, 200 required"
+ ],
+ "gates": []
+}

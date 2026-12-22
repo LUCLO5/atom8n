@@ -1,4 +1,9 @@
-"""Re-derive walk-forward trades with the event engine on real data and compare with the research path."""
+"""Re-derive trades with the event engine on real data and compare with the research path.
+
+Usage: python scripts/crosscheck_real.py [protocol version, default 2]
+"""
+
+import sys
 
 import numpy as np
 
@@ -8,14 +13,13 @@ from atom8n.kernel import simulate
 from atom8n.orchestrator import Research
 from atom8n.risk import RiskConfig
 from atom8n.rules import RuleSet
-from atom8n.strategies import LIBRARY
 
-R = Research(log=lambda *a: None)
+R = Research(log=lambda *a: None, version=int(sys.argv[1]) if len(sys.argv) > 1 else 2)
 rows = R.year_rows(2019, 2022)
 rules = RuleSet.load().override(max_loss_limit=1e9, daily_loss_limit_enabled=False, profit_target=1e9, locked_floor=1e9)
 cfg = RiskConfig.load(max_daily_loss=1e9, max_consecutive_losses=99, max_trades_per_session=99, no_new_entries_after_ct="15:39")
 cm, bad, total = CostModel.load("baseline", "MNQ"), 0, 0
-for st in LIBRARY:
+for st in R.library:
     p = R.pick(st, 2019, 2022)
     k = simulate(R.s, st.generate(R.s, R.f, p), st.max_trades)
     k = k[np.isin(k["row"], rows)]

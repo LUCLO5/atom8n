@@ -47,6 +47,8 @@ Gates, budget and seeds are in [`configs/protocol.yaml`](../configs/protocol.yam
 
 Selection bias is handled in two ways. The deflated Sharpe ratio counts all 110 settings. A bootstrap test (Hansen-style SPA) asks how often the best of all of them would look this good by luck.
 
+**Round 2** keeps the same gates ([`protocol_v2.yaml`](../configs/protocol_v2.yaml)). It counts 391 trials: 110 from round 1, 183 new settings and 98 exploratory statistics. The account gates must also be met before the holdout can be opened.
+
 ## Account simulation
 
 Each strategy's out-of-sample days are resampled in five-day blocks into 4,000 evaluations of up to 250 days. Lucid's rules and the risk manager apply to every trade. Trades are rescaled to an index of 28,000, so contract size bites as it would today.
@@ -57,7 +59,7 @@ The no-edge control uses the same trades with the average gross profit removed.
 
 ## Checks on the code
 
-- Two simulators, a fast one and an event-driven one, agree on all 15,776 trades compared on real data.
+- Two simulators, a fast one and an event-driven one, agree on all 39,670 trades compared on real data.
 - The account Monte Carlo matches a separate rule-by-rule account model.
 - Erasing the future never changes a past signal. A planted cheating strategy is caught.
 - Paper trading bar by bar gives the same trades as the backtest, including after a restart mid-trade.
@@ -70,3 +72,4 @@ The no-edge control uses the same trades with the average gross profit removed.
 4. **Pass-rate intervals cover simulation noise only.**
 5. **The random-direction control has no indicator exits**, so it is a looser match for strategies that use them.
 6. **The holdout is one stretch of history**, mostly a rising market.
+7. **Early bars may be imperfect.** Databento lists an open issue: before 20 November 2015, some bars can include system-priced spread trades.
