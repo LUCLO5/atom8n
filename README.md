@@ -7,7 +7,7 @@ A research, backtesting and paper-trading system for NQ and MNQ futures under th
 | | |
 |---|---|
 | [Dashboard](DASHBOARD.md) | Protected strategies, leaders, champions, data and trial counts |
-| [SAFETY](SAFETY/README.md) | The three protected strategies, with their own code |
+| [SAFETY](SAFETY/README.md) | The four protected strategies, with their own code |
 | [Round 3](reports/ROUND_3.md) | LucidDirect against LucidPro, payout odds, and why the search stopped |
 | [Round 2](reports/NEW_STRATEGY_RESEARCH.md) | 46 strategies and the trend committee |
 | [Strategy comparison](reports/STRATEGY_COMPARISON.md) | Rounds 1 and 2 side by side |

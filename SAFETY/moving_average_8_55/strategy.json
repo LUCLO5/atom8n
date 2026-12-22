@@ -1,0 +1,20 @@
+{
+ "id": "moving_average_8_55",
+ "function": "ma_trend",
+ "frozen_params": {
+  "fast": 8,
+  "slow": 55,
+  "stop_atr": 0.25
+ },
+ "contracts": 1,
+ "root": "MNQ",
+ "years": [
+  2017,
+  2022
+ ],
+ "reference_price": 28000.0,
+ "seed": 20261223,
+ "horizon_days": 750,
+ "block_days": 5,
+ "paths": 4000
+}

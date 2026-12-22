@@ -136,6 +136,63 @@
     "src/atom8n/validation.py": "8f818394d3da8fd13bd2be9a0ad7277a4910f5772addf37043d149b9bf4c6106",
     "strategy.json": "b7ef1e2c6e70a9fd89b748fdaa791e29f22b70f815a8cc266d8d55f69df9e0d3"
    }
+  },
+  "moving_average_8_55": {
+   "digest": "d5f77c9976043cc43a0c2039ffbcd466c202e2d4252211a43907424442eeb875",
+   "source_commit": "f23bfb17b6a387038ddcfae7ea367d2e8aa2e4e6",
+   "experiment": "EXP-507",
+   "files": {
+    "MANIFEST.json": "1d22303bf34090c88bb50c71b51263c21681c954cf38e20ecf4727c9da8023b7",
+    "README.md": "1f711cc04ca32088920a1d86feded9baedb627071ca6ad8d9929b517aaffc927",
+    "configs/costs.yaml": "753a88675863b17c50b159af89362caf80eadd3aaf60b2d2a81ac0ca1cf746d9",
+    "configs/luciddirect50k.yaml": "b81369aad62bcbb1461ceb6c67b411f49f2d7b6ae9d280bd64fb928cbb13c34a",
+    "configs/lucidpro50k.yaml": "6ebf07a81ddaac9081b87d2cc4db87762ca69117eefc38d5d446595cf0550079",
+    "configs/protocol_v3.yaml": "65a31c2e14790ea17506309609751c98454c4e50085eddd8d0b3ff4c8baa9e97",
+    "configs/risk.yaml": "8e7e00b3a3d17ffbd0cdf0ff0d8eb53b40284af76946adebec77c1bba12f8acb",
+    "configs/vault.yaml": "ad59dccd5cbd378c4de7adf6ff63ff85417acf7bcf18b8b06f447b40b3ba1e5b",
+    "expected/frozen_trades.json": "a2f3848b424ef50b3347e498ff5aa68e80299646db0e768a261deaa0f2bbb4e3",
+    "expected/synthetic.json": "2897f32cbcfb31bd675e745acce58fc4c772d799a6b0f60b0a5d33fe7543af4a",
+    "reproduce.py": "83f5c4e4a7ac20d58b850c08c081d000e9309257047b69c6874ccbd59ce7f726",
+    "requirements.txt": "2efae9499aa43833306bd0befe592be3b13c77e3d2fd29b49c19f78c8b9ca216",
+    "results/EXP-507.json": "4b815aae799c37005d53171cf3538a083f17f2314f08687df392128c42f31c23",
+    "results/EXP-507.md": "23bfb79a027f1e871ed987b54b0254a0163cb33f1a1ee6abc7f3241025c19858",
+    "results/EXP-507.yaml": "6c2f05a5e7ef63300da5d23ad83f49897c0971865daf688796588c7c47bf29d9",
+    "results/family_walk_forward_other_settings.json": "fd1b1f7954a7bb2d7927af815d3d566e397c03e6b749f11a83dc9e6cda8dc0ec",
+    "results/slot3_comparison.json": "d3b0ff3c7522703f860d7ed9a6cc871192e02b0453c6cbdfb7dae259e77e8e00",
+    "src/atom8n/__init__.py": "dc19b990e08eecb78daec5cd4ddac3c3bffb1a2f231dc980860133c8a4b077bf",
+    "src/atom8n/calendar.py": "7f3af76c0ba0343f50fc031be628e02452f11a2f3d0ec4cc6e4f728879d18da9",
+    "src/atom8n/config.py": "3b7408ce5d8284c9cda8528cf7f6cdd25d2f45da1f24391374b2f71981ec8f57",
+    "src/atom8n/costs.py": "2807b7af8a46321c1af2a045dea1af2d4e699afa0dd3b42d66d92fcdcd6e6032",
+    "src/atom8n/data.py": "f0f5f2983b60dc1b2b70a0f41c216a5226345b269d569e36fc5336d9727a5135",
+    "src/atom8n/experiments.py": "8256ddda1ca66d31bc0677ab70dcd18aa5a12885750c3cb4388a5aa9aa94de71",
+    "src/atom8n/features.py": "5234a8c7c4bfd02c4b192c6846d6f9847a56dc5032c2e34250a6ed1e7dac9252",
+    "src/atom8n/fills.py": "c65ae5cfe8dc24e5f3eb6f07e9fb3bc70b912a79c7fa97608d7081a568b68668",
+    "src/atom8n/holdout.py": "bb4285eac2388648debd5982c34191ec86ed4e7625fabb79a093214bbd953d42",
+    "src/atom8n/instruments.py": "41f69860a2547f658f5eb1f70dab102fa5693d76bf47c01fffb56c0d36ce0c1f",
+    "src/atom8n/kernel.py": "e4c88f015cb9b1e7aec06f8b4e5b600e38a2c990a41c34a708908c4c4178e7fe",
+    "src/atom8n/montecarlo.py": "8de377a5df8bcb060d2c9942a4aa180c61b2946091068bf9feebbcaa5a0bc40c",
+    "src/atom8n/payout.py": "4989ca599f94973764966f8db82cf0f74c3313c6fde2db712062d3f1afccd21e",
+    "src/atom8n/rules.py": "4ecd9ceb48e78c93f2b447dc3a67c03aa9cf302a73b55e2aacba0b675eac7a9a",
+    "src/atom8n/stats.py": "a314908c371bcd91a86a952319c7962d3060a34e616f73530c797cb6af502529",
+    "src/atom8n/strategies/__init__.py": "50d7721987bdf4c96c703c1fdba9e1c7e06cfee9e199c750b020b6793b62d8d5",
+    "src/atom8n/strategies/bars.py": "2b95bda64149b7c86d2d5648a8cb351dea27794f17ee7c1bda9ff8098c971e5f",
+    "src/atom8n/strategies/base.py": "575340909c4bb1068358d60b5d09c606195d7727697df34a496be5e3f8b27e6a",
+    "src/atom8n/strategies/library.py": "081c2359e480f045f919d1095deb508b5b31ab6a7d171cc3441be748ba38365f",
+    "src/atom8n/strategies/library2.py": "8791578bb156bd68e18b7ba1112884f95883d025170be84c1c9b08d0de467a04",
+    "src/atom8n/strategies/library3.py": "828b246a2928dcf2d2940a9164e07632ef4bf2e92edb0ce3ab714f4580652f86",
+    "src/atom8n/validation.py": "8f818394d3da8fd13bd2be9a0ad7277a4910f5772addf37043d149b9bf4c6106",
+    "src/atom8n/vault/__init__.py": "e467920d11929558cab14e9bbd0c1240d2b95eef32469be957c396d38d3cba6c",
+    "src/atom8n/vault/measure.py": "6a361d8186cbe7d4b8e9a9c7ed375edc4297affc5472b40a1e11f9b231d332e4",
+    "strategy.json": "164468b00ef1a9be7a54d68485de0572201771bf6ac8189ab9979cc127dee087"
+   }
   }
- }
+ },
+ "changes": [
+  {
+   "on": "2026-12-22",
+   "by": "owner's instruction",
+   "what": "Added slot 4, moving_average_8_55. Slots 1 to 3 unchanged",
+   "previous_lock_sha256": "af878b239747ae89001be985a87909e0bf72f8bb3e14cb3f7996014c74316352"
+  }
+ ]
 }

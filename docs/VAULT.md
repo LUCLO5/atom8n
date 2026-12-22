@@ -6,7 +6,7 @@ Tests small changes to existing strategies in bounded rounds, without losing the
 
 ```bash
 atom8n vault verify            # SAFETY, champions, trial count and history
-atom8n vault verify --data     # also rebuild every protected trade and payout figure
+atom8n vault verify --data     # also rebuild every protected trade, and the payout figures of slots 1 to 3
 atom8n vault dashboard         # rewrite DASHBOARD.md
 atom8n vault round --plan research/rounds/ROUND-004.yaml   # one round, then stop
 ```
@@ -57,6 +57,7 @@ The rule is [`configs/vault.yaml`](../configs/vault.yaml), and its hash is recor
 
 - **To be ranked:** 200 trades, 100 effective trades, a Sharpe ratio of 0.5, positive net at normal and higher costs, at most 75% of accounts lost before a payout, and a worst historical fall under $6,000.
 - **Score:** a weighted average of percentile ranks. The heaviest weight is on the low end of the net range, then net at half the edge. Headline net is not used.
+- **SAFETY is separate.** Adding or changing a slot does not change scores, eligibility or champion rules.
 - **Copies:** if two candidates' daily results correlate at 0.80 or more, only the higher score is ranked.
 - **Top 10%:** rounded up, so at least one stays active if anyone is eligible.
 
@@ -94,5 +95,5 @@ A dataset only moves from unseen to used. Renaming it does not help: overlapping
 ## What it does not protect against
 
 - Someone with write access changing SAFETY, its lock and its pin in one commit. Git history would show it.
-- Bias already in the choice of the three parents.
+- Bias already in the choice of the protected strategies.
 - A numerical library changing behaviour. The checks would catch that and stop.

@@ -1,0 +1,45 @@
+# LucidDirect 50K. Same layout as lucidpro50k.yaml.
+name: LucidDirect 50K
+retrieved: "2026-12-21"
+start_balance: 50000
+has_evaluation: false
+rules:
+  max_loss_limit: {value: 2000, status: VERIFIED, source: funded}
+  drawdown_type: {value: eod_trailing, status: VERIFIED, source: drawdown}
+  initial_trail_balance: {value: 52100, status: VERIFIED, source: drawdown}
+  locked_floor: {value: 50100, status: VERIFIED, source: drawdown}
+  mll_counts_unrealized: {value: true, status: UNVERIFIED, source: drawdown, note: "The page says 'if your account balance reached the MLL'. It does not mention open positions. We assume open losses count."}
+  daily_loss_limit_enabled: {value: true, status: VERIFIED, source: dll, note: Built in at 50K. It cannot be turned off.}
+  daily_loss_limit: {value: 1200, status: VERIFIED, source: dll}
+  daily_loss_limit_is_soft: {value: true, status: VERIFIED, source: dll}
+  scaling_dll_fraction: {value: 0.60, status: VERIFIED, source: dll}
+  dll_counts_unrealized: {value: true, status: UNVERIFIED, source: dll, note: Page is silent.}
+  consistency_funded: {value: 0.20, status: VERIFIED, source: consistency, note: "One page says 'no more than 20%', another 'below 20%'. We require strictly below."}
+  consistency_strict: {value: true, status: UNVERIFIED, source: consistency}
+  payout_goals: {value: [3000, 2500], status: VERIFIED, source: payouts, note: Profit needed in the first cycle, then in each later cycle.}
+  payout_buffer_balance: {value: null, status: VERIFIED, source: payouts, note: The page lists no buffer.}
+  payout_min_request: {value: 500, status: VERIFIED, source: payouts}
+  payout_caps: {value: [2000, 2000, 2000, 2500, 2500], status: UNVERIFIED, source: payouts, note: "The payouts page lists these caps, while the account page advertises no simulated payout caps."}
+  max_payouts: {value: 5, status: UNVERIFIED, source: live, note: Payout 5 is the maximum level. Lucid may move an account to live review sooner.}
+  payout_split: {value: 0.90, status: VERIFIED, source: payouts}
+  min_trading_days: {value: 10, status: UNVERIFIED, source: product, note: "Lucid's product page says 'Trading Days: 10'. The help centre lists no minimum. We use 10."}
+  max_minis: {value: 4, status: VERIFIED, source: funded}
+  max_micros: {value: 40, status: VERIFIED, source: funded}
+  micros_per_mini: {value: 10, status: VERIFIED, source: funded}
+  inactivity_days: {value: 30, status: VERIFIED, source: inactivity, note: Calendar days without a net profit or loss of at least $1. The account is then deleted.}
+  flatten_time_ct: {value: "15:45", status: VERIFIED, source: times}
+  commission_per_side: {value: {NQ: 1.75, MNQ: 0.50}, status: VERIFIED, source: commissions}
+  purchase_price: {value: 515, status: UNVERIFIED, source: fees, note: "Undiscounted price reported by several reviewers who read Lucid's pricing cards in November and December 2026. Codes brought it to about $360 or less."}
+  reset_price: {value: null, status: UNVERIFIED, source: fees, note: No reset is offered on a funded account. A new attempt costs the full price.}
+sources:
+  funded: https://support.lucidtrading.com/en/articles/12890148-luciddirect-funded-account
+  payouts: https://support.lucidtrading.com/en/articles/12890164-luciddirect-payout-objectives
+  consistency: https://support.lucidtrading.com/en/articles/12890178-luciddirect-consistency-percentage
+  dll: https://support.lucidtrading.com/en/articles/12890185-luciddirect-daily-loss-limit
+  drawdown: https://support.lucidtrading.com/en/articles/12890192-luciddirect-drawdown
+  product: https://lucidtrading.com/product/luciddirect-50k/
+  live: https://support.lucidtrading.com/en/articles/16558826-new-live-structure
+  inactivity: https://support.lucidtrading.com/en/articles/11404632-inactivity-policy
+  times: https://support.lucidtrading.com/en/articles/11404729-allowed-trading-times
+  commissions: https://support.lucidtrading.com/en/articles/11508978-approved-products-and-commissions
+  fees: https://support.lucidtrading.com/en/articles/11404620-simulated-account-fees

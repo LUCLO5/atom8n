@@ -51,11 +51,11 @@ def build(v: Vault | None = None, check: dict[str, Any] | None = None) -> str:
          f"- **Validated strategies:** {len(validated) or 'none'}. **Frozen champions:** {len(champs) or 'none'}.", f"- **SAFETY:** {len(check)} strategies, all checks passed.",
          f"- **Trials so far:** {n}. **Vault rounds run:** {len(done)} of {v.cfg['limits']['max_rounds']} allowed on this data.",
          f"- **2023-2026 holdout:** {'sealed' if data['nq_2023_2026']['unseen'] else 'USED'}. **EXP-401:** not run.", "",
-         "## SAFETY", "", "Protected by the owner's choice. None is proven. No ranking can remove them.", "", "| Strategy | Setting | Snapshot | Check | Experiment | Statistically validated | Independently validated |", "|---|---|---|---|---|---|---|"]
+         "## SAFETY", "", "Protected by the owner's choice. None is proven. No ranking can remove them.", "", "| Slot | Strategy | Setting | Snapshot | Check | Experiment | Statistically validated | Independently validated |", "|--:|---|---|---|---|---|---|---|"]
     for sid, c in check.items():
         m = safety.manifest(sid, v.safe)
         won = [r for r in ev.of("INDEPENDENT_RESULT") if r["id"] == sid]
-        L.append(f"| [{m['title']}](SAFETY/{sid}/README.md) | `{json.dumps(m['frozen_params'])}` | `{c['digest'][:16]}` | passed, {c['files']} files | {m['experiment']} | no | {'no, never tested' if not won else won[-1]['outcome']} |")
+        L.append(f"| {c['slot']} | [{m['title']}](SAFETY/{sid}/README.md) | `{json.dumps(m['frozen_params'])}` | `{c['digest'][:16]}` | passed, {c['files']} files | {m['experiment']} | no | {'no, never tested' if not won else won[-1]['outcome']} |")
     L += ["", "| Strategy | Account | Original net | Passes evaluation | Reaches payout | Lost first |", "|---|---|--:|--:|--:|--:|"]
     for sid in check:
         m = safety.manifest(sid, v.safe)
@@ -64,7 +64,11 @@ def build(v: Vault | None = None, check: dict[str, Any] | None = None) -> str:
             L.append(f"| {m['title']} | {NAME[p]} | {usd(a['net_per_attempt'])} | {pct(a['p_pass'])} | {pct(a['p_payout'])} | {pct(a['p_lost_before_payout'])} |")
     L += ["", f"**Gates missed, judged at {P['trials']} trials**", ""]
     for sid in check:
-        c = pop[safety.manifest(sid, v.safe)["function"]]
+        m = safety.manifest(sid, v.safe)
+        c = pop[m["function"]]
+        if c["setting"] != m["frozen_params"] or m["statistics"].get("standalone_luck_tests") == "UNAVAILABLE":
+            L.append(f"- **{m['title']}:** not evaluated. No gate or luck test was ever run for this exact setting. `{m['function']}` in the rankings below is a sequence of other settings.")
+            continue
         miss = {p: [g["name"] for g in c["gates"][p] if not g["ok"]] for p in ACCOUNTS}
         both = [g for g in miss["pro"] if g in miss["direct"]]
         L.append(f"- **{c['title']}:** {'; '.join(both) or 'none in common'}." + "".join(f" {NAME[p]} also: {'; '.join(x for x in miss[p] if x not in both)}." for p in ACCOUNTS if set(miss[p]) - set(both)))

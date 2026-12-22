@@ -1,0 +1,90 @@
+experiment: EXP-507
+kind: one payout simulation from saved trades
+label: RETROSPECTIVE SIMULATION ON PREVIOUSLY USED DATA. NOT INDEPENDENT VALIDATION
+rule: ma_trend
+requested_by: owner, 2026-12-22
+question: What are the simulated payout odds of moving averages 8/55 exactly as proposed for SAFETY slot 3?
+trades:
+  file: data/cache/a768c105e37d17ca.npy
+  sha256: ba3af91a92ad24c5f0992ca8dff25591b042159b45dd7a6d3460f70c8bcf093e
+  saved_by_trial: a768c105e37d17ca
+  note: Local file. It derives from licensed data, so it is not on GitHub
+setting:
+  function: ma_trend
+  params:
+    fast: 8
+    slow: 55
+    stop_atr: 0.25
+  max_trades_per_day: 2
+  contracts: 1
+  root: MNQ
+simulator:
+  trade_version: 3
+  modules_sha256:
+    payout.py: 4989ca599f94973764966f8db82cf0f74c3313c6fde2db712062d3f1afccd21e
+    montecarlo.py: 8de377a5df8bcb060d2c9942a4aa180c61b2946091068bf9feebbcaa5a0bc40c
+    stats.py: a314908c371bcd91a86a952319c7962d3060a34e616f73530c797cb6af502529
+    costs.py: 2807b7af8a46321c1af2a045dea1af2d4e699afa0dd3b42d66d92fcdcd6e6032
+    rules.py: 4ecd9ceb48e78c93f2b447dc3a67c03aa9cf302a73b55e2aacba0b675eac7a9a
+    instruments.py: 41f69860a2547f658f5eb1f70dab102fa5693d76bf47c01fffb56c0d36ce0c1f
+    vault/measure.py: 6a361d8186cbe7d4b8e9a9c7ed375edc4297affc5472b40a1e11f9b231d332e4
+account_rules:
+  pro: LucidPro 50K / 2026-12-21 / 6ebf07a81dda
+  direct: LucidDirect 50K / 2026-12-21 / b81369aad62b
+costs:
+  file_sha256: 753a88675863b17c50b159af89362caf80eadd3aaf60b2d2a81ac0ca1cf746d9
+  baseline:
+    slip_ticks_min: 2
+    slip_bps: 0.25
+    mnq_extra_ticks: 1
+    extra_fee_per_side:
+      NQ: 0.0
+      MNQ: 0.0
+  adverse:
+    slip_ticks_min: 4
+    slip_bps: 0.6
+    mnq_extra_ticks: 2
+    extra_fee_per_side:
+      NQ: 1.4
+      MNQ: 0.37
+  commission_per_side_mnq: 0.5
+  reference_index: 28000
+  attempt_price:
+    pro: 180
+    direct: 515
+  resets: none; every attempt is a new purchase
+simulation:
+  accounts: 4000
+  history_draws: 400
+  accounts_per_history: 100
+  horizon_days: 750
+  block_days: 5
+  seed: 20261223
+  history_seed: 20261230
+scored_days:
+- '2017-01-03'
+- '2022-12-30'
+scenarios:
+- baseline
+- adverse costs
+- half the edge
+- no edge
+reported:
+- evaluation pass rate
+- payout probability
+- net per attempt
+- account-loss probability
+- drawdown
+- 90% range from the trade history
+- 90% range from simulation error
+compared_with: multi_horizon as already saved in research/vault/population.json. It is not simulated again
+known_bias: The setting was picked on 2019-2022, inside the scored period, and has the highest total of its eight
+  settings
+decision: None. No gate, ranking, eligibility or SAFETY slot changes, whatever the result
+trial_accounting: Counts as one more look, although the setting was counted before
+data:
+  used:
+  - nq_2013_2018
+  - nq_2019_2022
+  holdout_2023_2026: sealed, not accessed
+  EXP-401: not executed

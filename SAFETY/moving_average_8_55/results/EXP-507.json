@@ -1,0 +1,136 @@
+{
+ "experiment": "EXP-507",
+ "label": "RETROSPECTIVE SIMULATION ON PREVIOUSLY USED DATA. NOT INDEPENDENT VALIDATION",
+ "rule": "ma_trend",
+ "params": {
+  "fast": 8,
+  "slow": 55,
+  "stop_atr": 0.25
+ },
+ "at": "2026-12-22T18:54:59+00:00",
+ "spec_commit": "f23bfb17b6a387038ddcfae7ea367d2e8aa2e4e6",
+ "run_commit": "f23bfb17b6a387038ddcfae7ea367d2e8aa2e4e6",
+ "trades": 756,
+ "trade_days": 617,
+ "scored_days": 1486,
+ "mean_r": 0.12448732391965699,
+ "trials_counted": 440,
+ "accounts": {
+  "pro": {
+   "p_pass": 0.76225,
+   "p_payout": 0.5995,
+   "p_payout_90": [
+    0.37790356091399735,
+    0.8210964390860027
+   ],
+   "p_lost": 0.39975,
+   "p_open": 0.00075,
+   "net": 3660.344834542465,
+   "net_90": [
+    1250.567720054306,
+    6070.121949030624
+   ],
+   "net_sd_history": 1464.9100999928019,
+   "p_net_loss": 0.4005,
+   "net_adverse": 2526.6093206262426,
+   "p_payout_adverse": 0.48875,
+   "net_half_edge": 886.108915899061,
+   "p_payout_half_edge": 0.27275,
+   "net_no_edge": -29.773793817658678,
+   "p_payout_no_edge": 0.07,
+   "drawdown": {
+    "median": 2000.0,
+    "p90": 2757.0805985878565,
+    "p95": 3115.395654477981
+   },
+   "days_to_payout": {
+    "p10": 127.0,
+    "median": 234.0,
+    "p90": 403.0
+   },
+   "rules": "LucidPro 50K / 2026-12-21 / 6ebf07a81dda",
+   "p_pass_90": [
+    0.6078549648683866,
+    0.9166450351316133
+   ],
+   "p_lost_90": [
+    0.17931759970400787,
+    0.6201824002959921
+   ],
+   "drawdown_mean": 2115.9150226242095,
+   "drawdown_mean_90": [
+    1919.386161208823,
+    2312.443884039596
+   ],
+   "sim_error": {
+    "accounts": 4000,
+    "net_se": 60.45514334641919,
+    "p_payout_se": 0.007747576233894056,
+    "p_lost_se": 0.00774515877016088,
+    "p_pass_se": 0.006730990593887352,
+    "drawdown_mean_se": 7.9473826649941275,
+    "drawdown_median_90": [
+     2000.0,
+     2000.0
+    ]
+   }
+  },
+  "direct": {
+   "p_pass": null,
+   "p_payout": 0.727,
+   "p_payout_90": [
+    0.5347234557415333,
+    0.9192765442584666
+   ],
+   "p_lost": 0.25125,
+   "p_open": 0.02175,
+   "net": 2344.975,
+   "net_90": [
+    411.33398786578437,
+    4278.616012134215
+   ],
+   "net_sd_history": 1175.4656608718635,
+   "p_net_loss": 0.273,
+   "net_adverse": 1646.9125,
+   "p_payout_adverse": 0.6315,
+   "net_half_edge": 522.7,
+   "p_payout_half_edge": 0.391,
+   "net_no_edge": -260.3,
+   "p_payout_no_edge": 0.12475,
+   "drawdown": {
+    "median": 2155.7213795262505,
+    "p90": 3369.318424853182,
+    "p95": 3798.9913700194948
+   },
+   "days_to_payout": {
+    "p10": 97.0,
+    "median": 223.0,
+    "p90": 480.0
+   },
+   "rules": "LucidDirect 50K / 2026-12-21 / b81369aad62b",
+   "p_pass_90": null,
+   "p_lost_90": [
+    0.07852822777755813,
+    0.4239717722224418
+   ],
+   "drawdown_mean": 2399.441370666002,
+   "drawdown_mean_90": [
+    2092.7856900890074,
+    2706.0970512429967
+   ],
+   "sim_error": {
+    "accounts": 4000,
+    "net_se": 37.10018699203213,
+    "p_payout_se": 0.007043986797261903,
+    "p_lost_se": 0.0068579048823237555,
+    "p_pass_se": null,
+    "drawdown_mean_se": 11.186908853756524,
+    "drawdown_median_90": [
+     2127.383405112232,
+     2179.3376364756477
+    ]
+   }
+  }
+ },
+ "eligible_for_blind_test": false
+}

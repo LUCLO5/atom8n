@@ -186,7 +186,7 @@ def _vault(a: argparse.Namespace, sessions: Path) -> int:
         print(f"wrote {dashboard.OUT.name}")
     elif a.action == "verify":
         for i, x in ok["safety"].items():
-            print(f"ok  SAFETY/{i}  {x['digest'][:16]}  {x['files']} files  {', '.join(k for k, z in x['checks'].items() if z)}")
+            print(f"ok  slot {x['slot']}  SAFETY/{i}  {x['digest'][:16]}  {x['files']} files  {', '.join(k for k, z in x['checks'].items() if z)}")
         print(f"ok  {len(ok['champions'])} champions, {ok['trials']} trials, history intact")
     else:
         P = json.loads(v.population.read_text())

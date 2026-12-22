@@ -1,0 +1,53 @@
+# Research vault rules. Fixed before a round starts; each round records this file's hash.
+# The gates themselves stay in protocol_v3.yaml, unchanged.
+version: 1
+fixed_on: "2026-12-22"
+note: The weights were chosen by judgement, after earlier results were known. They rank candidates; they prove nothing.
+
+measure:
+  contracts: 1            # one size for everyone, so no candidate gains from picking its best size
+  paths: 4000
+  history_draws: 400      # resampled histories, for honest intervals on payout figures
+  paths_per_history: 100
+
+eligibility:              # a candidate must meet all of these to be ranked
+  min_trades: 200
+  min_effective_trades: 100
+  min_sharpe: 0.5
+  net_per_attempt_above: 0
+  net_at_adverse_costs_above: 0
+  max_lost_before_payout: 0.75
+  max_history_drawdown_dollars: 6000      # three times the $2,000 loss limit, one MNQ
+  duplicate_correlation: 0.80             # daily results this alike count as one idea; the higher score stays
+  related_correlation: 0.50               # flagged, not removed
+
+ranking:                  # weighted average of percentile ranks among eligible candidates, 0 to 100
+  weights:
+    net_low: 20           # low end of the 90% interval, not the headline
+    net_half_edge: 15
+    p_payout: 10
+    p_pass: 5             # LucidPro only; the other weights are scaled up on LucidDirect
+    p_lost: 10
+    net_adverse: 10
+    without_best_trades: 10
+    gates_passed: 10
+    drawdown: 5
+    worst_regime: 5
+  active_share: 0.10
+  rounding: up            # ceil(share x eligible), at least one if anyone is eligible
+  leaders: 3
+
+champions: {slots_per_account: 3, net_low_above: 0}
+
+challengers:
+  max_settings: 4         # per challenger
+  min_gain_dollars: 250   # average net per attempt, over the unchanged parent
+  alpha: 0.05             # one-sided, divided by every setting tried in the round
+
+limits:
+  max_trials_per_round: 12
+  max_challengers_per_round: 8
+  max_runtime_minutes: 60
+  max_rounds: 4                       # on the 2013-2022 bars, ever
+  max_duplicate_share: 0.5            # stop if more than half the finished challengers copy something
+  max_rounds_without_improvement: 2

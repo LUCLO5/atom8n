@@ -3,7 +3,7 @@
 **Every dollar and percentage here is simulated. No evaluation has been bought, no real trade made and no payout received.**
 
 - **Validated strategies:** none. **Frozen champions:** none.
-- **SAFETY:** 3 strategies, all checks passed.
+- **SAFETY:** 4 strategies, all checks passed.
 - **Trials so far:** 440. **Vault rounds run:** 0 of 4 allowed on this data.
 - **2023-2026 holdout:** sealed. **EXP-401:** not run.
 
@@ -11,11 +11,12 @@
 
 Protected by the owner's choice. None is proven. No ranking can remove them.
 
-| Strategy | Setting | Snapshot | Check | Experiment | Statistically validated | Independently validated |
-|---|---|---|---|---|---|---|
-| [Trend committee](SAFETY/trend_committee_original/README.md) | `{"votes": 5, "time": "9:30"}` | `f67c830b6cd2eb84` | passed, 38 files | EXP-300 | no | no, never tested |
-| [Trend committee, capped winners](SAFETY/trend_committee_capped_2r/README.md) | `{"target_r": 2.0}` | `cb46216a34ed11b8` | passed, 38 files | EXP-309 | no | no, never tested |
-| [Multi-horizon sign agreement](SAFETY/multi_horizon_original/README.md) | `{"time": "10:00", "stop_atr": 0.25}` | `e759f3ac1b3aafb0` | passed, 38 files | EXP-300 | no | no, never tested |
+| Slot | Strategy | Setting | Snapshot | Check | Experiment | Statistically validated | Independently validated |
+|--:|---|---|---|---|---|---|---|
+| 1 | [Trend committee](SAFETY/trend_committee_original/README.md) | `{"votes": 5, "time": "9:30"}` | `f67c830b6cd2eb84` | passed, 38 files | EXP-300 | no | no, never tested |
+| 2 | [Trend committee, capped winners](SAFETY/trend_committee_capped_2r/README.md) | `{"target_r": 2.0}` | `cb46216a34ed11b8` | passed, 38 files | EXP-309 | no | no, never tested |
+| 3 | [Multi-horizon sign agreement](SAFETY/multi_horizon_original/README.md) | `{"time": "10:00", "stop_atr": 0.25}` | `e759f3ac1b3aafb0` | passed, 38 files | EXP-300 | no | no, never tested |
+| 4 | [Moving-average trend 8/55](SAFETY/moving_average_8_55/README.md) | `{"fast": 8, "slow": 55, "stop_atr": 0.25}` | `d5f77c9976043cc4` | passed, 42 files | EXP-507 | no | no, never tested |
 
 | Strategy | Account | Original net | Passes evaluation | Reaches payout | Lost first |
 |---|---|--:|--:|--:|--:|
@@ -25,12 +26,15 @@ Protected by the owner's choice. None is proven. No ranking can remove them.
 | Trend committee, capped winners | LucidDirect 50K | $2,121 | n/a | 63% | 36% |
 | Multi-horizon sign agreement | LucidPro 50K | $2,216 | 64% | 39% | 61% |
 | Multi-horizon sign agreement | LucidDirect 50K | $1,122 | n/a | 56% | 41% |
+| Moving-average trend 8/55 | LucidPro 50K | $3,660 | 76% | 60% | 40% |
+| Moving-average trend 8/55 | LucidDirect 50K | $2,345 | n/a | 73% | 25% |
 
 **Gates missed, judged at 439 trials**
 
 - **Trend committee:** deflated Sharpe probability. LucidPro 50K also: P(payout); P(account lost before payout); P(payout) at adverse costs.
 - **Trend committee with capped winners:** deflated Sharpe probability; family-wise SPA p-value; P(account lost before payout). LucidPro 50K also: P(payout); P(payout) at adverse costs.
 - **Multi-horizon sign agreement:** deflated Sharpe probability; family-wise SPA p-value; mean R without the best 5% of trades; P(payout); P(account lost before payout); P(payout) at adverse costs; net per attempt, 90% interval low.
+- **Moving-average trend 8/55:** not evaluated. No gate or luck test was ever run for this exact setting. `ma_trend` in the rankings below is a sequence of other settings.
 
 ## Active research
 

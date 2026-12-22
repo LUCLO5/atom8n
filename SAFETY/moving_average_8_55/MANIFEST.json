@@ -1,0 +1,268 @@
+{
+ "id": "moving_average_8_55",
+ "slot": 4,
+ "title": "Moving-average trend 8/55",
+ "status": "PRESERVED, NOT VALIDATED",
+ "slot_reason": "Owner's preservation decision, 2026-12-22. Not a champion promotion and not a claim of independent validation",
+ "source_commit": "f23bfb17b6a387038ddcfae7ea367d2e8aa2e4e6",
+ "function": "ma_trend",
+ "frozen_params": {
+  "fast": 8,
+  "slow": 55,
+  "stop_atr": 0.25
+ },
+ "entry": "On completed 15-minute cash-session bars, trade when the 8-bar average crosses the 55-bar average, in the direction of the cross. Both averages carry over between days. Enter at the next bar's open. No signals after 14:15 CT, and at most two trades a day.",
+ "exit": "Trailing stop: 0.25 of the average daily range behind the best price since entry, starting that far from the signal price. No target. Close at 14:59 CT.",
+ "sizing": "1 MNQ a trade, at most two trades a day",
+ "risk_controls": "The stop, the strategy's exits and Lucid's own limits. No private daily stop",
+ "modules": [
+  "src/atom8n/__init__.py",
+  "src/atom8n/calendar.py",
+  "src/atom8n/config.py",
+  "src/atom8n/costs.py",
+  "src/atom8n/data.py",
+  "src/atom8n/experiments.py",
+  "src/atom8n/features.py",
+  "src/atom8n/fills.py",
+  "src/atom8n/holdout.py",
+  "src/atom8n/instruments.py",
+  "src/atom8n/kernel.py",
+  "src/atom8n/montecarlo.py",
+  "src/atom8n/payout.py",
+  "src/atom8n/rules.py",
+  "src/atom8n/stats.py",
+  "src/atom8n/strategies/__init__.py",
+  "src/atom8n/strategies/bars.py",
+  "src/atom8n/strategies/base.py",
+  "src/atom8n/strategies/library.py",
+  "src/atom8n/strategies/library2.py",
+  "src/atom8n/strategies/library3.py",
+  "src/atom8n/validation.py",
+  "src/atom8n/vault/measure.py"
+ ],
+ "configs": [
+  "costs.yaml",
+  "lucidpro50k.yaml",
+  "luciddirect50k.yaml",
+  "protocol_v3.yaml",
+  "risk.yaml",
+  "vault.yaml"
+ ],
+ "costs": {
+  "file_sha256": "753a88675863b17c50b159af89362caf80eadd3aaf60b2d2a81ac0ca1cf746d9",
+  "baseline": {
+   "slip_ticks_min": 2,
+   "slip_bps": 0.25,
+   "mnq_extra_ticks": 1,
+   "extra_fee_per_side": {
+    "NQ": 0.0,
+    "MNQ": 0.0
+   }
+  },
+  "adverse": {
+   "slip_ticks_min": 4,
+   "slip_bps": 0.6,
+   "mnq_extra_ticks": 2,
+   "extra_fee_per_side": {
+    "NQ": 1.4,
+    "MNQ": 0.37
+   }
+  },
+  "commission_per_side_mnq": 0.5,
+  "reference_index": 28000,
+  "attempt_price": {
+   "pro": 180,
+   "direct": 515
+  },
+  "resets": "none; every attempt is a new purchase"
+ },
+ "execution": "Market entry at the next bar's open. Stop before target inside one bar. NQ prices stand in for MNQ",
+ "experiment": "EXP-507",
+ "round_found": 1,
+ "original_verdict": "EXP-507 gave no verdict. The moving-average family failed its luck tests in round 1, with other settings",
+ "matched_with_exp507": {
+  "one result on record, unchanged since it was written": true,
+  "configuration": true,
+  "source commit": true,
+  "saved trades": true,
+  "trades belong to this configuration": true,
+  "dependencies at that commit": true,
+  "costs at that commit": true,
+  "account rules at that commit": true,
+  "the preserved code rebuilds the saved trades exactly": true
+ },
+ "saved_trades": {
+  "file": "data/cache/a768c105e37d17ca.npy",
+  "sha256": "ba3af91a92ad24c5f0992ca8dff25591b042159b45dd7a6d3460f70c8bcf093e",
+  "saved_by_trial": "a768c105e37d17ca",
+  "note": "Local file. The first trial logged commit 178dcc9, which predates the simulator fix it ran with. This snapshot's code rebuilds the file byte for byte"
+ },
+ "data": {
+  "source": "Databento GLBX.MDP3 ohlcv-1m, NQ",
+  "on_file": "2013-01-03 to 2022-12-30",
+  "scored": [
+   "2017-01-03",
+   "2022-12-30"
+  ],
+  "kind": "Retrospective simulation on previously used data. Not independent validation"
+ },
+ "account_rules": {
+  "pro": "LucidPro 50K / 2026-12-21 / 6ebf07a81dda",
+  "direct": "LucidDirect 50K / 2026-12-21 / b81369aad62b"
+ },
+ "historical": {
+  "trades": 756,
+  "mean_r": 0.12448732391965699,
+  "without_best_5pct_mean_r": -0.019702212487618737,
+  "by_period": {
+   "2017-2022": {
+    "trades": 756,
+    "removed": 38,
+    "mean_r": 0.12448732391965699,
+    "total_r": 94.11241688326068,
+    "usd": 28651.118295921737,
+    "left_mean_r": -0.019702212487618737,
+    "left_total_r": -14.146188566110254,
+    "left_usd": 2756.1925650273333
+   },
+   "2017-2018": {
+    "trades": 265,
+    "removed": 14,
+    "mean_r": 0.02380814738234037,
+    "total_r": 6.309159056320198,
+    "usd": 1929.835320553169,
+    "left_mean_r": -0.1260846216144725,
+    "left_total_r": -31.6472400252326,
+    "left_usd": -3594.134020047619
+   },
+   "2019-2022": {
+    "trades": 491,
+    "removed": 25,
+    "mean_r": 0.17882537235629425,
+    "total_r": 87.80325782694048,
+    "usd": 26721.282975368566,
+    "left_mean_r": 0.03312362241836946,
+    "left_total_r": 15.43560804696017,
+    "left_usd": 5689.920157853776
+   }
+  }
+ },
+ "simulated_account": {
+  "pro": {
+   "p_pass": 0.76225,
+   "p_payout": 0.5995,
+   "p_lost_before_payout": 0.39975,
+   "net_per_attempt": 3660.344834542465,
+   "net_at_adverse_costs": 2526.6093206262426,
+   "net_at_half_edge": 886.108915899061,
+   "net_with_no_edge": -29.773793817658678,
+   "median_days_to_payout": 234.0,
+   "history_range_90": {
+    "p_pass": [
+     0.6078549648683866,
+     0.9166450351316133
+    ],
+    "p_payout": [
+     0.37790356091399735,
+     0.8210964390860027
+    ],
+    "p_lost": [
+     0.17931759970400787,
+     0.6201824002959921
+    ],
+    "net": [
+     1250.567720054306,
+     6070.121949030624
+    ],
+    "average_drawdown": [
+     1919.386161208823,
+     2312.443884039596
+    ]
+   },
+   "simulation_error": {
+    "accounts": 4000,
+    "net_se": 60.45514334641919,
+    "p_payout_se": 0.007747576233894056,
+    "p_lost_se": 0.00774515877016088,
+    "p_pass_se": 0.006730990593887352,
+    "drawdown_mean_se": 7.9473826649941275,
+    "drawdown_median_90": [
+     2000.0,
+     2000.0
+    ]
+   },
+   "drawdown": {
+    "median": 2000.0,
+    "p90": 2757.0805985878565,
+    "p95": 3115.395654477981
+   },
+   "average_drawdown": 2115.9150226242095
+  },
+  "direct": {
+   "p_pass": null,
+   "p_payout": 0.727,
+   "p_lost_before_payout": 0.25125,
+   "net_per_attempt": 2344.975,
+   "net_at_adverse_costs": 1646.9125,
+   "net_at_half_edge": 522.7,
+   "net_with_no_edge": -260.3,
+   "median_days_to_payout": 223.0,
+   "history_range_90": {
+    "p_pass": null,
+    "p_payout": [
+     0.5347234557415333,
+     0.9192765442584666
+    ],
+    "p_lost": [
+     0.07852822777755813,
+     0.4239717722224418
+    ],
+    "net": [
+     411.33398786578437,
+     4278.616012134215
+    ],
+    "average_drawdown": [
+     2092.7856900890074,
+     2706.0970512429967
+    ]
+   },
+   "simulation_error": {
+    "accounts": 4000,
+    "net_se": 37.10018699203213,
+    "p_payout_se": 0.007043986797261903,
+    "p_lost_se": 0.0068579048823237555,
+    "p_pass_se": null,
+    "drawdown_mean_se": 11.186908853756524,
+    "drawdown_median_90": [
+     2127.383405112232,
+     2179.3376364756477
+    ]
+   },
+   "drawdown": {
+    "median": 2155.7213795262505,
+    "p90": 3369.318424853182,
+    "p95": 3798.9913700194948
+   },
+   "average_drawdown": 2399.441370666002
+  }
+ },
+ "statistics": {
+  "selected_using": "2019-01-01 to 2022-12-31",
+  "standalone_luck_tests": "UNAVAILABLE",
+  "deflated_sharpe": null,
+  "spa_p": null,
+  "random_direction_p": null,
+  "gates": "Not evaluated for this setting"
+ },
+ "known_weaknesses": [
+  "The 8/55 setting was selected using 2019-2022 data, four of the six years it is scored on. No walk-forward year ever used it.",
+  "It averaged +0.179R a trade in 2019-2022 and only +0.024R in 2017-2018, the years not used to select it.",
+  "Its average trade turns negative without its best 5% of trades: -0.020R, against +0.124R with them.",
+  "Its standalone luck tests are unavailable: deflated Sharpe, family-wise and random-direction. They were never calculated for this setting alone.",
+  "It has the highest 2017-2022 total of the eight settings tried, so its results are flattered.",
+  "The history ranges do not correct for that selection.",
+  "No independent test exists.",
+  "MNQ fills are assumed. There is no MNQ data."
+ ],
+ "python": "3.13.18"
+}

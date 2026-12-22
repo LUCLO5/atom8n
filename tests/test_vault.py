@@ -88,20 +88,21 @@ def quiet(_):
 
 
 # ---- SAFETY ---------------------------------------------------------------------------------------------------
-def test_all_three_snapshots_are_unchanged_and_still_run():
+def test_all_four_snapshots_are_unchanged_and_still_run():
     out = safety.verify()
     assert set(out) == set(safety.IDS)
     assert all(x["checks"]["synthetic"] for x in out.values())
 
 
+@pytest.mark.parametrize("slot", [0, 3])
 @pytest.mark.parametrize("how", ["edit code", "edit setting", "edit cost", "delete file", "delete folder", "add file", "swap lock"])
-def test_any_change_to_safety_stops_research(vault, ready, how):
-    d = vault.safe / safety.IDS[0]
+def test_any_change_to_safety_stops_research(vault, ready, how, slot):
+    d = vault.safe / safety.IDS[slot]
     if how == "edit code":
         p = d / "src/atom8n/kernel.py"
         p.write_text(p.read_text() + "\n")
     elif how == "edit setting":
-        (d / "strategy.json").write_text((d / "strategy.json").read_text().replace('"votes": 5', '"votes": 4'))
+        (d / "strategy.json").write_text((d / "strategy.json").read_text().replace('"votes": 5', '"votes": 4').replace('"slow": 55', '"slow": 34'))
     elif how == "edit cost":
         (d / "configs/costs.yaml").write_text("{}")
     elif how == "delete file":
@@ -146,7 +147,59 @@ def test_snapshot_modules_come_from_the_snapshot():
 @pytest.mark.skipif(not (ROOT / "data" / "sessions.npz").exists(), reason="needs the licensed data")
 def test_published_results_are_rebuilt_from_the_snapshots():
     out = safety.verify(data=ROOT / "data" / "sessions.npz")
-    assert all(all(x["checks"].values()) and len(x["checks"]) == 5 for x in out.values())
+    assert all(all(x["checks"].values()) for x in out.values())
+    assert [len(x["checks"]) for x in out.values()] == [5, 5, 5, 2]  # slot 4 rebuilds its trades; EXP-507 itself is not repeated
+
+
+def test_slots_1_to_3_are_the_ones_first_locked():
+    first = {"trend_committee_original": "f67c830b6cd2eb8425b2f4b9b7a134a8234a1821a6a9f2fb06cbffb3d952b427",
+             "trend_committee_capped_2r": "cb46216a34ed11b8075c7e52d7216cc76b0e0bef2370a7cfa019bf17e1e7f0a3",
+             "multi_horizon_original": "e759f3ac1b3aafb06d76ba04800e5a09008114211428cf70474e21fa551d6729"}
+    assert safety.IDS == (*first, "moving_average_8_55")
+    for i, d in first.items():
+        assert snapshot.digest(snapshot.files(safety.SAFETY / i)) == safety.DIGESTS[i] == d
+
+
+def test_a_rewritten_lock_cannot_swap_a_snapshot(vault):
+    """Even with a matching lock hash, each slot's own digest is pinned."""
+    p = vault.safe / "moving_average_8_55" / "strategy.json"
+    p.write_text(p.read_text().replace('"slow": 55', '"slow": 34'))
+    x = json.loads((vault.safe / "LOCK.json").read_text())
+    tree = snapshot.files(p.parent)
+    x["snapshots"]["moving_average_8_55"] |= {"files": tree, "digest": snapshot.digest(tree)}
+    (vault.safe / "LOCK.json").write_text(json.dumps(x))
+    with pytest.raises(IntegrityError, match="pinned"):
+        safety.verify(vault.safe, snapshot.sha((vault.safe / "LOCK.json").read_bytes()), run=False)
+
+
+def test_slot_4_is_exp_507_and_says_what_is_missing():
+    d = safety.SAFETY / "moving_average_8_55"
+    m, spec = safety.manifest("moving_average_8_55"), yaml.safe_load((d / "results/EXP-507.yaml").read_text())
+    assert (d / "results/EXP-507.json").read_bytes() == (ROOT / "research/results/EXP-507.json").read_bytes()
+    assert m["frozen_params"] == spec["setting"]["params"] == {"fast": 8, "slow": 55, "stop_atr": 0.25} and m["source_commit"].startswith("f23bfb1")
+    assert all(m["matched_with_exp507"].values()) and len(m["matched_with_exp507"]) == 9
+    for name, h in spec["simulator"]["modules_sha256"].items():
+        assert snapshot.sha((d / "src/atom8n" / name).read_bytes()) == h
+    assert snapshot.sha((d / "configs/costs.yaml").read_bytes()) == spec["costs"]["file_sha256"]
+    said = " ".join(m["known_weaknesses"])
+    assert "selected using 2019-2022" in said and "negative without its best 5%" in said and "luck tests are unavailable" in said
+    assert m["statistics"]["deflated_sharpe"] is None and m["simulated_account"]["pro"]["history_range_90"]["net"]
+    assert "moving_average_8_55" not in champions.everything(Events())
+
+
+def test_slot_4_payout_code_runs_and_matches_the_live_method(sessions, tmp_path):
+    """Synthetic bars only. EXP-507 itself is not repeated."""
+    s, f = sessions
+    s = replace(s, dates=np.busday_offset(np.datetime64("2017-01-03"), np.arange(len(s))))
+    np.savez(tmp_path / "s.npz", **{k: getattr(s, k) for k in ("dates", "symbols", "o", "h", "l", "c", "v", "prev", "tradable")})
+    got = snapshot.reproduce(safety.SAFETY / "moving_average_8_55", "--emit", "--payout", "--data", str(tmp_path / "s.npz"))
+    rows = np.flatnonzero(s.tradable)
+    b = Bench(s, Features(s), rows, rows, 20261223, 28000.0, 750, 5, load_yaml("vault.yaml")["measure"])
+    t = lineage.from_snapshot("x", safety.SAFETY / "moving_average_8_55").trades(s, f)
+    from atom8n.vault.measure import account
+
+    assert len(got["frozen_trades"]) == len(t) > 30
+    assert got["exp507_accounts"]["pro"] == json.loads(json.dumps(account(b, b.tables(t), "pro")))
 
 
 def test_vault_code_refuses_to_write_inside_safety(vault):
