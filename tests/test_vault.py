@@ -15,7 +15,20 @@ from atom8n.config import ROOT, load_yaml
 from atom8n.data import synthetic
 from atom8n.features import Features
 from atom8n.strategies import REGISTRY
-from atom8n.vault import champions, datasets, forward, lineage, mutate, oneshot, prospective, rank, safety, snapshot, trials
+from atom8n.vault import (
+    champions,
+    dashboard,
+    datasets,
+    forward,
+    lineage,
+    mutate,
+    oneshot,
+    prospective,
+    rank,
+    safety,
+    snapshot,
+    trials,
+)
 from atom8n.vault import round as rounds
 from atom8n.vault.lab import Lab
 from atom8n.vault.measure import Bench, effective_n, measure
@@ -200,6 +213,40 @@ def test_slot_4_payout_code_runs_and_matches_the_live_method(sessions, tmp_path)
 
     assert len(got["frozen_trades"]) == len(t) > 30
     assert got["exp507_accounts"]["pro"] == json.loads(json.dumps(account(b, b.tables(t), "pro")))
+
+
+def test_slot_4_gate_verdicts_follow_the_frozen_thresholds():
+    x = json.loads((ROOT / "research/results/EXP-508.json").read_text())
+    p, sid = load_yaml("protocol_v3.yaml")["gates"], "moving_average_8_55"
+    s, y = p["statistical"], p["payout"]
+    want = [(">", s["mean_net_r_ci95_low_above"]), (">=", s["profit_factor_min"]), (">", s["adverse_cost_mean_r_above"]), (">=", s["deflated_sharpe_min"]), ("<=", s["spa_p_max"]), (">=", s["positive_year_share_min"]),
+            (">", s["worst_regime_mean_r_above"]), (">=", s["neighbour_positive_share_min"]), ("<=", s["random_direction_p_max"]), (">", s["mean_r_without_best_5pct_above"]),
+            (">=", y["p_payout_min"]), ("<=", y["p_fail_before_payout_max"]), (">=", y["adverse_p_payout_min"]), (">=", y["p_payout_over_no_edge_min"]), (">", y["half_edge_expected_net_above"]), (">", 0)]
+    for prod, gs in x["gates"].items():
+        assert [(g["limit"], g["ok"]) for g in gs] == [(lim, oneshot.OPS[op](g["value"], lim)) for g, (op, lim) in zip(gs, want, strict=True)]
+        pay = json.loads((ROOT / "research/results/EXP-507.json").read_text())["accounts"][prod]
+        assert gs[10]["value"] == pay["p_payout"] and gs[11]["value"] == pay["p_lost"] and gs[15]["value"] == pay["net_90"][0]  # read, not simulated again
+    assert x["snapshot_sha256"] == safety.DIGESTS[sid] and x["trials"] == 440 and not x["promoted"] and not any(x["all_met"].values())
+
+
+def test_slot_4_cannot_be_promoted_on_its_gates(vault):
+    x = json.loads((ROOT / "research/results/EXP-508.json").read_text())
+    line = lineage.from_snapshot("moving_average_8_55", vault.safe / "moving_average_8_55")
+    for prod in ("pro", "direct"):
+        with pytest.raises(champions.NotQualified, match="deflated Sharpe"):
+            champions.freeze(vault.ev(), line, {}, {}, prod, x["gates"][prod], {}, 3, BENCH, vault.champions)
+    with pytest.raises(champions.NotQualified, match="already has a protected snapshot"):  # and not even with every gate met
+        champions.freeze(vault.ev(), line, {}, {}, "direct", GOOD, {}, 3, BENCH, vault.champions)
+
+
+def test_dashboard_keeps_slot_4_apart_from_the_ranked_family(tmp_path):
+    assert dashboard.own_gates("moving_average_8_55")["experiment"] == "EXP-508"
+    assert dashboard.own_gates("moving_average_8_55", tmp_path) is None and dashboard.own_gates("multi_horizon_original") is None
+    text = dashboard.build(check=safety.verify(run=False))
+    line = next(x for x in text.splitlines() if x.startswith("- **Moving-average trend 8/55:**"))
+    assert "deflated Sharpe" in line and "best 5%" in line and "EXP-508" in line and "sequence of other settings" in line
+    ranked = json.loads(rounds.POPULATION.read_text())["candidates"]
+    assert "moving_average_8_55" not in ranked and ranked["ma_trend"]["experiment"] == "EXP-300"
 
 
 def test_vault_code_refuses_to_write_inside_safety(vault):

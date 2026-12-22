@@ -34,7 +34,7 @@ Protected by the owner's choice. None is proven. No ranking can remove them.
 - **Trend committee:** deflated Sharpe probability. LucidPro 50K also: P(payout); P(account lost before payout); P(payout) at adverse costs.
 - **Trend committee with capped winners:** deflated Sharpe probability; family-wise SPA p-value; P(account lost before payout). LucidPro 50K also: P(payout); P(payout) at adverse costs.
 - **Multi-horizon sign agreement:** deflated Sharpe probability; family-wise SPA p-value; mean R without the best 5% of trades; P(payout); P(account lost before payout); P(payout) at adverse costs; net per attempt, 90% interval low.
-- **Moving-average trend 8/55:** not evaluated. No gate or luck test was ever run for this exact setting. `ma_trend` in the rankings below is a sequence of other settings.
+- **Moving-average trend 8/55:** deflated Sharpe probability; mean R without the best 5% of trades. LucidPro 50K also: P(payout); P(account lost before payout); P(payout) at adverse costs. From [EXP-508](research/results/EXP-508.md) at 440 trials, on data partly used to select it. `ma_trend` in the rankings below is a sequence of other settings.
 
 ## Active research
 

@@ -1,0 +1,320 @@
+{
+ "experiment": "EXP-508",
+ "label": "SELECTION-AFFECTED EVALUATION ON PREVIOUSLY USED DATA. NOT INDEPENDENT VALIDATION AND NOT A CHAMPION PROMOTION",
+ "safety_id": "moving_average_8_55",
+ "snapshot_sha256": "d5f77c9976043cc43a0c2039ffbcd466c202e2d4252211a43907424442eeb875",
+ "at": "2026-12-22T19:33:17+00:00",
+ "spec_commit": "8b0c4587d29ee249b158536587282207d8eac6f4",
+ "run_commit": "8b0c4587d29ee249b158536587282207d8eac6f4",
+ "windows": {
+  "evaluated": [
+   "2017-01-03",
+   "2022-12-30"
+  ],
+  "used_to_select_8_55": [
+   "2019-01-01",
+   "2022-12-30"
+  ],
+  "2017-2018": "Historical evaluation data. Not independent: it is registered as development data and was used in rounds 1 to 3"
+ },
+ "trades": 756,
+ "trials": 440,
+ "control": "81 of 81 saved luck-test pairs came back",
+ "sharpe_annual": 1.405333084287272,
+ "history": {
+  "trades": 756,
+  "days": 1486,
+  "mean_r": 0.12448732391965699,
+  "gross_mean_r": 0.15095117713479808,
+  "ci95": [
+   0.05137389571995694,
+   0.1943671643654871
+  ],
+  "ci90_low": 0.06485699329992022,
+  "profit_factor": 1.3804659619776363,
+  "win_rate": 0.44576719576719576,
+  "sharpe_daily": 1.405333084287272,
+  "t_stat": 3.412623718089608,
+  "max_dd_r": 12.912659587007521,
+  "total_r": 94.11241688326066,
+  "losing_streak": 10,
+  "net_points_per_contract": 14325.559147960868,
+  "net_dollars_per_mnq": 28651.118295921737,
+  "median_stop_points": 99.48528395522662,
+  "worst_trade_r": -1.0352345238095237,
+  "adverse_mean_r": 0.09410682042867499,
+  "severe_mean_r": 0.05176465528444926,
+  "original_price_mean_r": 0.0757139199307968
+ },
+ "regimes": {
+  "low_vol": {
+   "n": 163,
+   "mean_r": -0.02067956024646391
+  },
+  "mid_vol": {
+   "n": 169,
+   "mean_r": 0.11626833290998358
+  },
+  "high_vol": {
+   "n": 424,
+   "mean_r": 0.183570370145394
+  },
+  "uptrend": {
+   "n": 506,
+   "mean_r": 0.08581845311120476
+  },
+  "downtrend": {
+   "n": 250,
+   "mean_r": 0.20275311843596427
+  },
+  "long": {
+   "n": 388,
+   "mean_r": 0.13259429519884464
+  },
+  "short": {
+   "n": 368,
+   "mean_r": 0.11593975637529608
+  },
+  "years": {
+   "2017": {
+    "n": 130,
+    "mean_r": -0.040035843771393305,
+    "sum_r": -5.2046596902811295
+   },
+   "2018": {
+    "n": 135,
+    "mean_r": 0.08528754627112096,
+    "sum_r": 11.51381874660133
+   },
+   "2019": {
+    "n": 129,
+    "mean_r": 0.041746646696549296,
+    "sum_r": 5.385317423854859
+   },
+   "2020": {
+    "n": 105,
+    "mean_r": 0.19785587354937803,
+    "sum_r": 20.774866722684692
+   },
+   "2021": {
+    "n": 127,
+    "mean_r": 0.1379936002233632,
+    "sum_r": 17.525187228367127
+   },
+   "2022": {
+    "n": 130,
+    "mean_r": 0.33936835732333687,
+    "sum_r": 44.117886452033794
+   }
+  },
+  "extreme_days": {
+   "n": 26,
+   "mean_r": 0.4695200727844779,
+   "worst_r": -0.9284437919463088
+  }
+ },
+ "gates": {
+  "pro": [
+   {
+    "name": "OOS mean net R, 95% CI low",
+    "value": 0.05137389571995694,
+    "limit": 0.0,
+    "ok": true
+   },
+   {
+    "name": "OOS profit factor",
+    "value": 1.3804659619776363,
+    "limit": 1.1,
+    "ok": true
+   },
+   {
+    "name": "OOS mean R at adverse costs",
+    "value": 0.09410682042867499,
+    "limit": 0.0,
+    "ok": true
+   },
+   {
+    "name": "deflated Sharpe probability",
+    "value": 0.05974481061723951,
+    "limit": 0.95,
+    "ok": false
+   },
+   {
+    "name": "family-wise SPA p-value",
+    "value": 0.0885,
+    "limit": 0.1,
+    "ok": true
+   },
+   {
+    "name": "share of positive years",
+    "value": 0.8333333333333334,
+    "limit": 0.6,
+    "ok": true
+   },
+   {
+    "name": "worst regime mean R",
+    "value": -0.02067956024646391,
+    "limit": -0.1,
+    "ok": true
+   },
+   {
+    "name": "share of grid that is profitable",
+    "value": 1.0,
+    "limit": 0.6,
+    "ok": true
+   },
+   {
+    "name": "random-direction p-value",
+    "value": 0.004975124378109453,
+    "limit": 0.05,
+    "ok": true
+   },
+   {
+    "name": "mean R without the best 5% of trades",
+    "value": -0.019702212487618737,
+    "limit": 0.0,
+    "ok": false
+   },
+   {
+    "name": "P(payout)",
+    "value": 0.5995,
+    "limit": 0.6,
+    "ok": false
+   },
+   {
+    "name": "P(account lost before payout)",
+    "value": 0.39975,
+    "limit": 0.35,
+    "ok": false
+   },
+   {
+    "name": "P(payout) at adverse costs",
+    "value": 0.48875,
+    "limit": 0.5,
+    "ok": false
+   },
+   {
+    "name": "P(payout) above no-edge control",
+    "value": 0.5295000000000001,
+    "limit": 0.1,
+    "ok": true
+   },
+   {
+    "name": "expected net cash if half the edge is real",
+    "value": 886.108915899061,
+    "limit": 0.0,
+    "ok": true
+   },
+   {
+    "name": "net per attempt, 90% interval low",
+    "value": 1250.567720054306,
+    "limit": 0,
+    "ok": true
+   }
+  ],
+  "direct": [
+   {
+    "name": "OOS mean net R, 95% CI low",
+    "value": 0.05137389571995694,
+    "limit": 0.0,
+    "ok": true
+   },
+   {
+    "name": "OOS profit factor",
+    "value": 1.3804659619776363,
+    "limit": 1.1,
+    "ok": true
+   },
+   {
+    "name": "OOS mean R at adverse costs",
+    "value": 0.09410682042867499,
+    "limit": 0.0,
+    "ok": true
+   },
+   {
+    "name": "deflated Sharpe probability",
+    "value": 0.05974481061723951,
+    "limit": 0.95,
+    "ok": false
+   },
+   {
+    "name": "family-wise SPA p-value",
+    "value": 0.0885,
+    "limit": 0.1,
+    "ok": true
+   },
+   {
+    "name": "share of positive years",
+    "value": 0.8333333333333334,
+    "limit": 0.6,
+    "ok": true
+   },
+   {
+    "name": "worst regime mean R",
+    "value": -0.02067956024646391,
+    "limit": -0.1,
+    "ok": true
+   },
+   {
+    "name": "share of grid that is profitable",
+    "value": 1.0,
+    "limit": 0.6,
+    "ok": true
+   },
+   {
+    "name": "random-direction p-value",
+    "value": 0.004975124378109453,
+    "limit": 0.05,
+    "ok": true
+   },
+   {
+    "name": "mean R without the best 5% of trades",
+    "value": -0.019702212487618737,
+    "limit": 0.0,
+    "ok": false
+   },
+   {
+    "name": "P(payout)",
+    "value": 0.727,
+    "limit": 0.6,
+    "ok": true
+   },
+   {
+    "name": "P(account lost before payout)",
+    "value": 0.25125,
+    "limit": 0.35,
+    "ok": true
+   },
+   {
+    "name": "P(payout) at adverse costs",
+    "value": 0.6315,
+    "limit": 0.5,
+    "ok": true
+   },
+   {
+    "name": "P(payout) above no-edge control",
+    "value": 0.60225,
+    "limit": 0.1,
+    "ok": true
+   },
+   {
+    "name": "expected net cash if half the edge is real",
+    "value": 522.7,
+    "limit": 0.0,
+    "ok": true
+   },
+   {
+    "name": "net per attempt, 90% interval low",
+    "value": 411.33398786578437,
+    "limit": 0,
+    "ok": true
+   }
+  ]
+ },
+ "all_met": {
+  "pro": false,
+  "direct": false
+ },
+ "eligible_for_blind_test": false,
+ "promoted": false
+}

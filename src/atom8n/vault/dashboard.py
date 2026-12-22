@@ -3,11 +3,13 @@
 from __future__ import annotations
 
 import json
+from pathlib import Path
 from typing import Any
 
 import yaml
 
 from ..config import ROOT
+from ..experiments import RESULTS
 from . import champions, datasets, lineage, oneshot, rank, safety, trials
 from .round import ACCOUNTS, Vault
 
@@ -32,6 +34,18 @@ def row(i: str, c: dict[str, Any], prod: str, score: float | None) -> str:
     g = c["gates"][prod]
     return (f"| {c['title']} (`{i}`) | {'' if score is None else f'{score:.0f}'} | {pct(a['p_pass'])} | {pct(a['p_payout'])} ({rng(a['p_payout_90'], pct)}) | {pct(a['p_lost'])} | {usd(a['net'])} ({rng(a['net_90'])}) | "
             f"{usd(a['net_adverse'])} | {usd(a['net_half_edge'])} | {usd(a['drawdown']['median'])} / {usd(a['drawdown']['p95'])} | {sum(x['ok'] for x in g)}/{len(g)} |")
+
+
+def own_gates(sid: str, folder: Path = RESULTS) -> dict[str, Any] | None:
+    """Gates evaluated for this exact protected setting. Never borrowed from a ranked strategy with a similar name."""
+    found = [x for p in sorted(folder.glob("EXP-*.json")) for x in [json.loads(p.read_text())] if x.get("safety_id") == sid and "gates" in x]
+    return found[-1] if found else None
+
+
+def missed(gates: dict[str, list[dict[str, Any]]]) -> str:
+    miss = {p: [g["name"] for g in gates[p] if not g["ok"]] for p in ACCOUNTS}
+    both = [g for g in miss["pro"] if g in miss["direct"]]
+    return f"{'; '.join(both) or 'none in common'}." + "".join(f" {NAME[p]} also: {'; '.join(x for x in miss[p] if x not in both)}." for p in ACCOUNTS if set(miss[p]) - set(both))
 
 
 HEAD = ["| Strategy | Score | Passes evaluation | Reaches payout (90%) | Lost first | Net per attempt (90%) | Net, higher costs | Net, half edge | Drawdown, median / 95th | Gates met |", "|---|--:|--:|---|--:|---|--:|--:|---|--:|"]
@@ -66,12 +80,15 @@ def build(v: Vault | None = None, check: dict[str, Any] | None = None) -> str:
     for sid in check:
         m = safety.manifest(sid, v.safe)
         c = pop[m["function"]]
+        own = own_gates(sid)
+        if own:
+            L.append(f"- **{m['title']}:** {missed(own['gates'])} From [{own['experiment']}](research/results/{own['experiment']}.md) at {own['trials']} trials, on data partly used to select it. "
+                     f"`{m['function']}` in the rankings below is a sequence of other settings.")
+            continue
         if c["setting"] != m["frozen_params"] or m["statistics"].get("standalone_luck_tests") == "UNAVAILABLE":
             L.append(f"- **{m['title']}:** not evaluated. No gate or luck test was ever run for this exact setting. `{m['function']}` in the rankings below is a sequence of other settings.")
             continue
-        miss = {p: [g["name"] for g in c["gates"][p] if not g["ok"]] for p in ACCOUNTS}
-        both = [g for g in miss["pro"] if g in miss["direct"]]
-        L.append(f"- **{c['title']}:** {'; '.join(both) or 'none in common'}." + "".join(f" {NAME[p]} also: {'; '.join(x for x in miss[p] if x not in both)}." for p in ACCOUNTS if set(miss[p]) - set(both)))
+        L.append(f"- **{c['title']}:** {missed(c['gates'])}")
     L += ["", "## Active research", "", f"Rule: [`configs/vault.yaml`](configs/vault.yaml), hash `{P['rule']}`. The top 10% of eligible candidates, rounded up, stays active. A high rank is not evidence of an edge.", ""]
     for p in ACCOUNTS:
         t = T[p]
