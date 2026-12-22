@@ -1,0 +1,45 @@
+{
+ "id": "multi_horizon_original",
+ "function": "multi_horizon",
+ "frozen_params": {
+  "time": "10:00",
+  "stop_atr": 0.25
+ },
+ "schedule": {
+  "2017": {
+   "time": "10:00",
+   "stop_atr": 0.25
+  },
+  "2018": {
+   "time": "10:00",
+   "stop_atr": 0.25
+  },
+  "2019": {
+   "time": "10:00",
+   "stop_atr": 0.25
+  },
+  "2020": {
+   "time": "10:00",
+   "stop_atr": 0.25
+  },
+  "2021": {
+   "time": "10:00",
+   "stop_atr": 0.25
+  },
+  "2022": {
+   "time": "10:00",
+   "stop_atr": 0.25
+  }
+ },
+ "contracts": 1,
+ "root": "MNQ",
+ "years": [
+  2017,
+  2022
+ ],
+ "reference_price": 28000.0,
+ "seed": 20261223,
+ "horizon_days": 750,
+ "block_days": 5,
+ "paths": 4000
+}

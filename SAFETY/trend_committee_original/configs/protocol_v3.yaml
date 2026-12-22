@@ -1,0 +1,49 @@
+# FROZEN before any round 3 experiment. Statistical gates are the same as rounds 1 and 2.
+# The account gates keep the same numbers but now apply to being PAID, which is harder than passing an evaluation.
+version: 3
+frozen_on: "2026-12-21"
+seed: 20261223
+library: 3
+partitions:
+  train:      ["2013-01-01", "2018-12-31"]   # development
+  validation: ["2019-01-01", "2022-12-31"]   # reused: seen in rounds 1 and 2, so it is development data for anything they influenced
+  holdout:    ["2023-01-01", "2026-12-18"]   # sealed; not in the research data file
+purge_days: 1
+walk_forward: {train_years: 4, first_test_year: 2017, last_test_year: 2022, select_by: t_stat}
+budget:
+  max_configs: 60            # across all round 3 batches
+  prior_configs: 293
+  exploration_looks: 98
+  bootstrap: 2000
+  mc_paths: 4000
+  random_benchmark: 200
+pricing: {reference_price: 28000, root: MNQ}
+gates:
+  statistical:
+    min_trades: 200
+    mean_net_r_ci95_low_above: 0.0
+    profit_factor_min: 1.10
+    adverse_cost_mean_r_above: 0.0
+    deflated_sharpe_min: 0.95
+    spa_p_max: 0.10
+    positive_year_share_min: 0.60
+    worst_regime_mean_r_above: -0.10
+    neighbour_positive_share_min: 0.60
+    random_direction_p_max: 0.05
+    mean_r_without_best_5pct_above: 0.0      # new and stricter: no dependence on a few big winners
+  payout:                                    # one product with one policy must meet all of these
+    p_payout_min: 0.60
+    p_fail_before_payout_max: 0.35
+    adverse_p_payout_min: 0.50
+    p_payout_over_no_edge_min: 0.10
+    half_edge_expected_net_above: 0.0
+  holdout: {min_trades: 100, mean_net_r_ci90_low_above: 0.0, profit_factor_min: 1.05, adverse_cost_mean_r_above: 0.0}
+payout:
+  products: [direct, pro]
+  policies: ["1 MNQ", "2 MNQ", "3 MNQ"]      # fixed size on every signal; research choices, not Lucid rules
+  horizon_days: 750
+  block_days: 5
+stopping:
+  - 60 configurations
+  - a candidate becomes eligible for blind testing
+  - two batches in a row with no strategy inside half of the deflated-Sharpe hurdle and none meeting the payout gates

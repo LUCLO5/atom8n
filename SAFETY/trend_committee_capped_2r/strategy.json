@@ -1,0 +1,38 @@
+{
+ "id": "trend_committee_capped_2r",
+ "function": "vote_bounded",
+ "frozen_params": {
+  "target_r": 2.0
+ },
+ "schedule": {
+  "2017": {
+   "target_r": 1.5
+  },
+  "2018": {
+   "target_r": 2.0
+  },
+  "2019": {
+   "target_r": 2.0
+  },
+  "2020": {
+   "target_r": 2.0
+  },
+  "2021": {
+   "target_r": 2.0
+  },
+  "2022": {
+   "target_r": 2.0
+  }
+ },
+ "contracts": 1,
+ "root": "MNQ",
+ "years": [
+  2017,
+  2022
+ ],
+ "reference_price": 28000.0,
+ "seed": 20261223,
+ "horizon_days": 750,
+ "block_days": 5,
+ "paths": 4000
+}

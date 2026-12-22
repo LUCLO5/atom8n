@@ -1,0 +1,45 @@
+{
+ "id": "trend_committee_original",
+ "function": "trend_vote",
+ "frozen_params": {
+  "votes": 5,
+  "time": "9:30"
+ },
+ "schedule": {
+  "2017": {
+   "votes": 5,
+   "time": "9:30"
+  },
+  "2018": {
+   "votes": 5,
+   "time": "9:30"
+  },
+  "2019": {
+   "votes": 5,
+   "time": "9:30"
+  },
+  "2020": {
+   "votes": 5,
+   "time": "9:30"
+  },
+  "2021": {
+   "votes": 5,
+   "time": "9:30"
+  },
+  "2022": {
+   "votes": 5,
+   "time": "9:30"
+  }
+ },
+ "contracts": 1,
+ "root": "MNQ",
+ "years": [
+  2017,
+  2022
+ ],
+ "reference_price": 28000.0,
+ "seed": 20261223,
+ "horizon_days": 750,
+ "block_days": 5,
+ "paths": 4000
+}

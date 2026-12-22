@@ -1,0 +1,16 @@
+max_risk_per_trade: 250        # dollars, hard cap
+risk_fraction_of_buffer: 0.10  # of remaining distance to the max loss floor
+max_daily_loss: 500            # internal stop, tighter than Lucid's 1,200
+min_buffer: 250                # stop opening trades when this close to the floor
+max_micros_total: 40
+max_net_micros: 20             # joint NQ+MNQ exposure in micro equivalents, below Lucid's 40
+max_concurrent_positions: 1
+max_trades_per_session: 4
+max_consecutive_losses: 3      # per session
+vol_scale: {enabled: true, reference_atr_pct: 0.015, floor: 0.5}
+max_slippage_points: 15
+max_data_age_seconds: 90
+min_hold_seconds: 60           # far above the 5-second microscalping line
+no_new_entries_after_ct: "15:30"
+flatten_time_ct: "15:40"       # 5 minutes before Lucid's own cut-off
+blackouts_ct: []               # e.g. ["2027-01-13 07:25/07:40"]

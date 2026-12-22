@@ -1,0 +1,258 @@
+{
+ "id": "trend_committee_capped_2r",
+ "title": "Trend committee, capped winners",
+ "slot_reason": "docs/VAULT_PLAN.md",
+ "status": "PRESERVED, NOT VALIDATED",
+ "source_commit": "7731590753eb02b78554c847d0b9e1c5ba4bea38",
+ "function": "vote_bounded",
+ "frozen_params": {
+  "target_r": 2.0
+ },
+ "tested_schedule": {
+  "2017": {
+   "target_r": 1.5
+  },
+  "2018": {
+   "target_r": 2.0
+  },
+  "2019": {
+   "target_r": 2.0
+  },
+  "2020": {
+   "target_r": 2.0
+  },
+  "2021": {
+   "target_r": 2.0
+  },
+  "2022": {
+   "target_r": 2.0
+  }
+ },
+ "entry": "Same entry as the trend committee: all five readings agree at 9:30 CT, enter at the next bar's open.",
+ "exit": "Stop 0.25 of the average daily range. Target at twice the risk. Close at 14:59 CT.",
+ "sizing": "1 MNQ on every signal, one trade a day at most",
+ "risk_controls": "The stop, the time exit and Lucid's own limits. No private daily stop in the published figures",
+ "modules": [
+  "src/atom8n/__init__.py",
+  "src/atom8n/calendar.py",
+  "src/atom8n/config.py",
+  "src/atom8n/costs.py",
+  "src/atom8n/data.py",
+  "src/atom8n/experiments.py",
+  "src/atom8n/features.py",
+  "src/atom8n/fills.py",
+  "src/atom8n/holdout.py",
+  "src/atom8n/instruments.py",
+  "src/atom8n/kernel.py",
+  "src/atom8n/montecarlo.py",
+  "src/atom8n/payout.py",
+  "src/atom8n/rules.py",
+  "src/atom8n/stats.py",
+  "src/atom8n/strategies/__init__.py",
+  "src/atom8n/strategies/bars.py",
+  "src/atom8n/strategies/base.py",
+  "src/atom8n/strategies/library.py",
+  "src/atom8n/strategies/library2.py",
+  "src/atom8n/strategies/library3.py",
+  "src/atom8n/validation.py"
+ ],
+ "configs": [
+  "costs.yaml",
+  "lucidpro50k.yaml",
+  "luciddirect50k.yaml",
+  "protocol_v3.yaml",
+  "risk.yaml"
+ ],
+ "costs": {
+  "baseline": {
+   "slip_ticks_min": 2,
+   "slip_bps": 0.25,
+   "mnq_extra_ticks": 1,
+   "extra_fee_per_side": {
+    "NQ": 0.0,
+    "MNQ": 0.0
+   }
+  },
+  "adverse": {
+   "slip_ticks_min": 4,
+   "slip_bps": 0.6,
+   "mnq_extra_ticks": 2,
+   "extra_fee_per_side": {
+    "NQ": 1.4,
+    "MNQ": 0.37
+   }
+  },
+  "severe": {
+   "slip_ticks_min": 8,
+   "slip_bps": 1.2,
+   "mnq_extra_ticks": 3,
+   "extra_fee_per_side": {
+    "NQ": 1.4,
+    "MNQ": 0.37
+   }
+  }
+ },
+ "commission_per_side_mnq": 0.5,
+ "execution": "Market entry at the next bar's open. Stop before target inside one bar. Targets need a trade through. NQ prices stand in for MNQ",
+ "experiment": "EXP-309",
+ "round_found": 3,
+ "original_verdict": "FAIL",
+ "data": {
+  "id": "2da58d389fa56004",
+  "file_sha256": "d8c276ed6995cacb7eb3590e12ad344411595e54e673e57fd726a5a769194eda",
+  "source": "Databento GLBX.MDP3 ohlcv-1m, NQ",
+  "on_file": "2013-01-03 to 2022-12-30",
+  "scored": [
+   "2017-01-03",
+   "2022-12-30"
+  ],
+  "kind": "walk-forward on reused data. Not independent"
+ },
+ "account_rules": {
+  "pro": {
+   "name": "LucidPro 50K",
+   "read_on": "2026-12-21",
+   "sha256": "6ebf07a81ddaac9081b87d2cc4db87762ca69117eefc38d5d446595cf0550079",
+   "unverified": [
+    "mll_counts_unrealized",
+    "dll_counts_unrealized",
+    "payout_caps",
+    "max_payouts",
+    "commission_includes_exchange_fees",
+    "purchase_price",
+    "reset_price",
+    "api_access"
+   ]
+  },
+  "direct": {
+   "name": "LucidDirect 50K",
+   "read_on": "2026-12-21",
+   "sha256": "b81369aad62bcbb1461ceb6c67b411f49f2d7b6ae9d280bd64fb928cbb13c34a",
+   "unverified": [
+    "mll_counts_unrealized",
+    "dll_counts_unrealized",
+    "consistency_strict",
+    "payout_caps",
+    "max_payouts",
+    "min_trading_days",
+    "purchase_price",
+    "reset_price"
+   ]
+  }
+ },
+ "historical": {
+  "trades": 516,
+  "mean_r": 0.17909100467575764,
+  "ci95": [
+   0.07154756607657851,
+   0.2867600425106029
+  ],
+  "profit_factor": 1.3621832134060459,
+  "win_rate": 0.4844961240310077,
+  "sharpe_daily": 1.3174595635071364,
+  "max_dd_r": 11.095406124794383,
+  "losing_streak": 9,
+  "median_stop_points": 100.69944593695641,
+  "worst_trade_r": -1.085795693277311,
+  "adverse_mean_r": 0.15206259084444054,
+  "severe_mean_r": 0.11514927291712312
+ },
+ "simulated_account": {
+  "direct": {
+   "p_pass": null,
+   "p_payout": 0.6315,
+   "p_payout_ci_simulation_only": [
+    0.616430803243669,
+    0.646316853906404
+   ],
+   "p_lost_before_payout": 0.36075,
+   "net_per_attempt": 2120.9875,
+   "net_at_adverse_costs": 1682.575,
+   "net_at_half_edge": 587.1625,
+   "net_with_no_edge": -151.85,
+   "median_days_to_payout": 186.0
+  },
+  "pro": {
+   "p_pass": 0.6675,
+   "p_payout": 0.465,
+   "p_payout_ci_simulation_only": [
+    0.4495838116605185,
+    0.48048335183565977
+   ],
+   "p_lost_before_payout": 0.5345,
+   "net_per_attempt": 2312.90093364965,
+   "net_at_adverse_costs": 1833.086445791479,
+   "net_at_half_edge": 568.7022612503752,
+   "net_with_no_edge": -42.755400640319394,
+   "median_days_to_payout": 228.0
+  }
+ },
+ "simulated_account_frozen_setting": {
+  "direct": {
+   "p_pass": null,
+   "p_payout": 0.6385,
+   "p_payout_ci_simulation_only": [
+    0.6234848297529875,
+    0.6532493946978498
+   ],
+   "p_lost_before_payout": 0.3555,
+   "net_per_attempt": 2209.8625,
+   "net_at_adverse_costs": 1756.7125,
+   "net_at_half_edge": 591.1,
+   "net_with_no_edge": -153.2,
+   "median_days_to_payout": 184.0
+  },
+  "pro": {
+   "p_pass": 0.6715,
+   "p_payout": 0.46925,
+   "p_payout_ci_simulation_only": [
+    0.4538210676661458,
+    0.4847379402626392
+   ],
+   "p_lost_before_payout": 0.53075,
+   "net_per_attempt": 2370.0765015462516,
+   "net_at_adverse_costs": 1891.2221144529194,
+   "net_at_half_edge": 580.1649652996497,
+   "net_with_no_edge": -44.679387535831225,
+   "median_days_to_payout": 226.0
+  }
+ },
+ "account_drawdown": "Not recorded by the original experiment. See research/vault/population.json for the later analysis",
+ "statistics": {
+  "deflated_sharpe": 0.040364815608360416,
+  "spa_p": 0.151,
+  "stages": {
+   "single_strategy": true,
+   "multiple_testing": false,
+   "payout": false
+  },
+  "failed_gates": [
+   "deflated Sharpe probability = 0.040 (limit 0.95)",
+   "family-wise SPA p-value = 0.151 (limit 0.1)",
+   "direct | 1 MNQ: P(account lost before payout) = 0.361 (limit 0.35)"
+  ],
+  "passed_gates": [
+   "OOS mean net R, 95% CI low",
+   "OOS profit factor",
+   "OOS mean R at adverse costs",
+   "share of positive years",
+   "worst regime mean R",
+   "share of grid that is profitable",
+   "random-direction p-value",
+   "mean R without the best 5% of trades",
+   "direct | 1 MNQ: P(payout)",
+   "direct | 1 MNQ: P(payout) at adverse costs",
+   "direct | 1 MNQ: P(payout) above no-edge control",
+   "direct | 1 MNQ: expected net cash if half the edge is real"
+  ]
+ },
+ "known_weaknesses": [
+  "The cap was added after seeing the original's results on the same data.",
+  "Its published results used a 1.5R target in 2017 and 2R after. The frozen setting is 2R. Both are stored.",
+  "It fails both luck tests.",
+  "It is a version of the original, not a second discovery.",
+  "No independent test exists.",
+  "MNQ fills are assumed. There is no MNQ data."
+ ],
+ "python": "3.13.18"
+}

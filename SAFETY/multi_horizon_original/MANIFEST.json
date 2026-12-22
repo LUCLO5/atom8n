@@ -1,0 +1,257 @@
+{
+ "id": "multi_horizon_original",
+ "title": "Multi-horizon sign agreement",
+ "slot_reason": "docs/VAULT_PLAN.md",
+ "status": "PRESERVED, NOT VALIDATED",
+ "source_commit": "7731590753eb02b78554c847d0b9e1c5ba4bea38",
+ "function": "multi_horizon",
+ "frozen_params": {
+  "time": "10:00",
+  "stop_atr": 0.25
+ },
+ "tested_schedule": {
+  "2017": {
+   "time": "10:00",
+   "stop_atr": 0.25
+  },
+  "2018": {
+   "time": "10:00",
+   "stop_atr": 0.25
+  },
+  "2019": {
+   "time": "10:00",
+   "stop_atr": 0.25
+  },
+  "2020": {
+   "time": "10:00",
+   "stop_atr": 0.25
+  },
+  "2021": {
+   "time": "10:00",
+   "stop_atr": 0.25
+  },
+  "2022": {
+   "time": "10:00",
+   "stop_atr": 0.25
+  }
+ },
+ "entry": "At 10:00 CT, check three signs: the overnight gap, the move since the cash open, and price against VWAP. If all three agree, enter that way at the next bar's open.",
+ "exit": "Stop 0.25 of the average daily range. No target. Close at 14:59 CT.",
+ "sizing": "1 MNQ on every signal, one trade a day at most",
+ "risk_controls": "The stop, the time exit and Lucid's own limits. No private daily stop in the published figures",
+ "modules": [
+  "src/atom8n/__init__.py",
+  "src/atom8n/calendar.py",
+  "src/atom8n/config.py",
+  "src/atom8n/costs.py",
+  "src/atom8n/data.py",
+  "src/atom8n/experiments.py",
+  "src/atom8n/features.py",
+  "src/atom8n/fills.py",
+  "src/atom8n/holdout.py",
+  "src/atom8n/instruments.py",
+  "src/atom8n/kernel.py",
+  "src/atom8n/montecarlo.py",
+  "src/atom8n/payout.py",
+  "src/atom8n/rules.py",
+  "src/atom8n/stats.py",
+  "src/atom8n/strategies/__init__.py",
+  "src/atom8n/strategies/bars.py",
+  "src/atom8n/strategies/base.py",
+  "src/atom8n/strategies/library.py",
+  "src/atom8n/strategies/library2.py",
+  "src/atom8n/strategies/library3.py",
+  "src/atom8n/validation.py"
+ ],
+ "configs": [
+  "costs.yaml",
+  "lucidpro50k.yaml",
+  "luciddirect50k.yaml",
+  "protocol_v3.yaml",
+  "risk.yaml"
+ ],
+ "costs": {
+  "baseline": {
+   "slip_ticks_min": 2,
+   "slip_bps": 0.25,
+   "mnq_extra_ticks": 1,
+   "extra_fee_per_side": {
+    "NQ": 0.0,
+    "MNQ": 0.0
+   }
+  },
+  "adverse": {
+   "slip_ticks_min": 4,
+   "slip_bps": 0.6,
+   "mnq_extra_ticks": 2,
+   "extra_fee_per_side": {
+    "NQ": 1.4,
+    "MNQ": 0.37
+   }
+  },
+  "severe": {
+   "slip_ticks_min": 8,
+   "slip_bps": 1.2,
+   "mnq_extra_ticks": 3,
+   "extra_fee_per_side": {
+    "NQ": 1.4,
+    "MNQ": 0.37
+   }
+  }
+ },
+ "commission_per_side_mnq": 0.5,
+ "execution": "Market entry at the next bar's open. Stop before target inside one bar. Targets need a trade through. NQ prices stand in for MNQ",
+ "experiment": "EXP-300",
+ "round_found": 1,
+ "original_verdict": "FAIL",
+ "data": {
+  "id": "2da58d389fa56004",
+  "file_sha256": "d8c276ed6995cacb7eb3590e12ad344411595e54e673e57fd726a5a769194eda",
+  "source": "Databento GLBX.MDP3 ohlcv-1m, NQ",
+  "on_file": "2013-01-03 to 2022-12-30",
+  "scored": [
+   "2017-01-03",
+   "2022-12-30"
+  ],
+  "kind": "walk-forward on reused data. Not independent"
+ },
+ "account_rules": {
+  "pro": {
+   "name": "LucidPro 50K",
+   "read_on": "2026-12-21",
+   "sha256": "6ebf07a81ddaac9081b87d2cc4db87762ca69117eefc38d5d446595cf0550079",
+   "unverified": [
+    "mll_counts_unrealized",
+    "dll_counts_unrealized",
+    "payout_caps",
+    "max_payouts",
+    "commission_includes_exchange_fees",
+    "purchase_price",
+    "reset_price",
+    "api_access"
+   ]
+  },
+  "direct": {
+   "name": "LucidDirect 50K",
+   "read_on": "2026-12-21",
+   "sha256": "b81369aad62bcbb1461ceb6c67b411f49f2d7b6ae9d280bd64fb928cbb13c34a",
+   "unverified": [
+    "mll_counts_unrealized",
+    "dll_counts_unrealized",
+    "consistency_strict",
+    "payout_caps",
+    "max_payouts",
+    "min_trading_days",
+    "purchase_price",
+    "reset_price"
+   ]
+  }
+ },
+ "historical": {
+  "trades": 598,
+  "mean_r": 0.14812490417970875,
+  "ci95": [
+   0.036326847775056514,
+   0.2584496516823659
+  ],
+  "profit_factor": 1.3045367644670143,
+  "win_rate": 0.47491638795986624,
+  "sharpe_daily": 1.0660513810721144,
+  "max_dd_r": 20.67495355047892,
+  "losing_streak": 6,
+  "median_stop_points": 107.17033950972576,
+  "worst_trade_r": -1.0949107142857142,
+  "adverse_mean_r": 0.11848144724855492,
+  "severe_mean_r": 0.07716652469642421
+ },
+ "simulated_account": {
+  "direct": {
+   "p_pass": null,
+   "p_payout": 0.56325,
+   "p_payout_ci_simulation_only": [
+    0.5478258869873718,
+    0.578552738980249
+   ],
+   "p_lost_before_payout": 0.406,
+   "net_per_attempt": 1121.5375,
+   "net_at_adverse_costs": 810.1375,
+   "net_at_half_edge": 154.15,
+   "net_with_no_edge": -317.9,
+   "median_days_to_payout": 295.0
+  },
+  "pro": {
+   "p_pass": 0.63575,
+   "p_payout": 0.3915,
+   "p_payout_ci_simulation_only": [
+    0.3764850675450468,
+    0.4067231392931058
+   ],
+   "p_lost_before_payout": 0.60825,
+   "net_per_attempt": 2216.359788496002,
+   "net_at_adverse_costs": 1623.0144700850421,
+   "net_at_half_edge": 551.5771858614575,
+   "net_with_no_edge": -8.202105707612397,
+   "median_days_to_payout": 203.0
+  }
+ },
+ "simulated_account_frozen_setting": {
+  "direct": {
+   "p_pass": null,
+   "p_payout": 0.56325,
+   "p_payout_ci_simulation_only": [
+    0.5478258869873718,
+    0.578552738980249
+   ],
+   "p_lost_before_payout": 0.406,
+   "net_per_attempt": 1121.5375,
+   "net_at_adverse_costs": 810.1375,
+   "net_at_half_edge": 154.15,
+   "net_with_no_edge": -317.9,
+   "median_days_to_payout": 295.0
+  },
+  "pro": {
+   "p_pass": 0.63575,
+   "p_payout": 0.3915,
+   "p_payout_ci_simulation_only": [
+    0.3764850675450468,
+    0.4067231392931058
+   ],
+   "p_lost_before_payout": 0.60825,
+   "net_per_attempt": 2216.359788496002,
+   "net_at_adverse_costs": 1623.0144700850421,
+   "net_at_half_edge": 551.5771858614575,
+   "net_with_no_edge": -8.202105707612397,
+   "median_days_to_payout": 203.0
+  }
+ },
+ "account_drawdown": "Not recorded by the original experiment. See research/vault/population.json for the later analysis",
+ "statistics": {
+  "deflated_sharpe": 0.022759868464049208,
+  "spa_p": 0.225,
+  "stages": {
+   "statistical": true,
+   "multiple_testing": false
+  },
+  "failed_gates": [
+   "deflated Sharpe probability = 0.023 (limit 0.95)",
+   "family-wise SPA p-value = 0.225 (limit 0.1)"
+  ],
+  "passed_gates": [
+   "OOS mean net R, 95% CI low",
+   "OOS profit factor",
+   "OOS mean R at adverse costs",
+   "share of positive years",
+   "worst regime mean R",
+   "share of grid that is profitable",
+   "random-direction p-value"
+  ]
+ },
+ "known_weaknesses": [
+  "It fails both luck tests.",
+  "Its worst losing stretch was 20.7R, about $4,400 with one MNQ, against a $2,000 loss limit.",
+  "It is also an intraday trend bet, so it tends to win and lose with the trend committee.",
+  "No independent test exists.",
+  "MNQ fills are assumed. There is no MNQ data."
+ ],
+ "python": "3.13.18"
+}

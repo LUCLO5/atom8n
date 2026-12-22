@@ -1,0 +1,24 @@
+experiment: EXP-300
+batch: baseline
+kind: account analysis; no new strategies or settings
+question: Under Lucid's own rules, without our internal limits, how likely is each of the 69 existing strategies
+  to be paid, on LucidDirect and on LucidPro? How strong would an edge have to be?
+inputs: walk-forward trades already recorded in rounds 1 and 2, 2017-2022
+scenarios:
+- baseline
+- adverse
+- half_edge
+- no_edge
+products:
+- direct
+- pro
+policies:
+- 1 MNQ
+- 2 MNQ
+- 3 MNQ
+part_two: scale the measured edge of trend_vote from 0 to 2 times and report the chance of payout; report the Sharpe
+  ratio the deflated-Sharpe gate requires
+success_criteria: none. This describes; it cannot make any strategy eligible, because these trades were already
+  judged and failed
+data:
+  holdout: sealed, not accessed

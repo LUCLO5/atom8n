@@ -1,0 +1,7 @@
+# Per-side execution costs. Slippage applies to market and stop fills, never to limit fills
+# (limit fills instead require the market to trade through the limit by at least one tick).
+# slip_bps scales with price: 1 bp of a 28,000 index is 2.8 points.
+# MNQ slippage is a PROXY: there is no MNQ data in the archive.
+baseline: {slip_ticks_min: 2, slip_bps: 0.25, mnq_extra_ticks: 1, extra_fee_per_side: {NQ: 0.0, MNQ: 0.0}}
+adverse:  {slip_ticks_min: 4, slip_bps: 0.60, mnq_extra_ticks: 2, extra_fee_per_side: {NQ: 1.40, MNQ: 0.37}}
+severe:   {slip_ticks_min: 8, slip_bps: 1.20, mnq_extra_ticks: 3, extra_fee_per_side: {NQ: 1.40, MNQ: 0.37}}
