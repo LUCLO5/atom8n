@@ -48,9 +48,9 @@ Chance that six years of data would show the edge, before any luck correction:
 
 A small real edge could easily be missed, and a missed gate is not proof of no edge. Too few trades is reported as inconclusive, never as a pass.
 
-## Trial count: 439, and its gaps
+## Trial count: 440, and its gaps
 
-It covers 341 settings and 98 exploratory looks, failures included. Three things are missing:
+It covers 341 settings, 98 exploratory looks and the [EXP-507](../research/results/EXP-507.md) payout look, failures included. Three things are missing:
 
 - The 98 looks were summaries, so they count in the deflated Sharpe ratio but cannot enter the SPA test.
 - Each strategy was viewed on six account and size combinations. Those views are not counted.

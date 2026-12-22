@@ -4,7 +4,7 @@
 
 - **Validated strategies:** none. **Frozen champions:** none.
 - **SAFETY:** 3 strategies, all checks passed.
-- **Trials so far:** 439. **Vault rounds run:** 0 of 4 allowed on this data.
+- **Trials so far:** 440. **Vault rounds run:** 0 of 4 allowed on this data.
 - **2023-2026 holdout:** sealed. **EXP-401:** not run.
 
 ## SAFETY
@@ -26,7 +26,7 @@ Protected by the owner's choice. None is proven. No ranking can remove them.
 | Multi-horizon sign agreement | LucidPro 50K | $2,216 | 64% | 39% | 61% |
 | Multi-horizon sign agreement | LucidDirect 50K | $1,122 | n/a | 56% | 41% |
 
-**Gates missed at today's trial count**
+**Gates missed, judged at 439 trials**
 
 - **Trend committee:** deflated Sharpe probability. LucidPro 50K also: P(payout); P(account lost before payout); P(payout) at adverse costs.
 - **Trend committee with capped winners:** deflated Sharpe probability; family-wise SPA p-value; P(account lost before payout). LucidPro 50K also: P(payout); P(payout) at adverse costs.
@@ -127,7 +127,7 @@ One-shot tests registered here: none. EXP-401 is registered in [`research/experi
 
 ## Trials
 
-- 439 counted, across every round and descendant. The count cannot go down.
+- 440 counted, across every round and descendant. The count cannot go down.
 - This round: 0 settings.
 - Each strategy was also viewed on 6 account and size combinations. Those views are not in the count, so payout figures are somewhat flattering.
 

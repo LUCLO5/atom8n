@@ -62,7 +62,7 @@ def build(v: Vault | None = None, check: dict[str, Any] | None = None) -> str:
         for p in ACCOUNTS:
             a = m["simulated_account"][p]
             L.append(f"| {m['title']} | {NAME[p]} | {usd(a['net_per_attempt'])} | {pct(a['p_pass'])} | {pct(a['p_payout'])} | {pct(a['p_lost_before_payout'])} |")
-    L += ["", "**Gates missed at today's trial count**", ""]
+    L += ["", f"**Gates missed, judged at {P['trials']} trials**", ""]
     for sid in check:
         c = pop[safety.manifest(sid, v.safe)["function"]]
         miss = {p: [g["name"] for g in c["gates"][p] if not g["ok"]] for p in ACCOUNTS}

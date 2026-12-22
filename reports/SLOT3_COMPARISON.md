@@ -121,4 +121,4 @@ Kept apart, because they do not describe 8/55. The walk-forward moving average u
 - Evaluation pass rate, payout rate and net per attempt.
 - Deflated Sharpe, family-wise and random-direction tests of that one setting.
 
-They were never calculated for 8/55 alone, so they are not estimated here.
+They had not been calculated for 8/55 alone when this was written. The payout figures came later, in [EXP-507](../research/results/EXP-507.md). The luck tests are still missing.

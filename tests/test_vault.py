@@ -334,7 +334,7 @@ def test_real_history_is_all_there():
     ev = Events()
     assert trials.count(ev) >= 439
     if not ev.of("ROUND_FINISHED"):
-        assert trials.count(ev) == 439
+        assert trials.count(ev) == 440  # 341 settings, 98 looks and EXP-507
 
 
 def test_event_log_cannot_be_edited(tmp_path):
