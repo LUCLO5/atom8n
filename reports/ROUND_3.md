@@ -74,6 +74,8 @@ Baseline payout odds for all 69 earlier strategies: [EXP-300](../research/result
 
 The luck penalty grows with every trial and never resets. After 439 trials on six scored years, a strategy needs a Sharpe ratio near 2.7. The best of 82 reached 1.5. More variations raise the bar without adding information. Fresh data does the opposite: one frozen rule tested once on unseen days carries no such penalty.
 
+**This was my judgement, not a clean trigger.** The written rule was to stop after two batches with nothing "inside half of the deflated-Sharpe hurdle", and I worded it loosely. If the hurdle is the 2.65 needed to pass, half is 1.326. Batch B's best was 1.317, so I should have stopped before batch C. If it is the 1.97 expected from the best trial, the rule never triggered. Batch C added 7 settings to the count and changed no verdict.
+
 ## Next test, frozen and waiting
 
 [EXP-401](../research/experiments/EXP-401.yaml): the capped trend committee, exactly as it stands, once, on NQ bars from June 2010 to December 2012. It needs data we do not have.

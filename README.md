@@ -69,6 +69,7 @@ About 15 minutes on two cores. Seeds are fixed, so numbers match. This covers ro
 | | |
 |---|---|
 | [Rules audit](docs/RULES_AUDIT.md) | Official rules against our assumptions and preferences |
+| [Leakage audit](docs/LEAKAGE_AUDIT.md) | Ten risks and what guards each |
 | [Blind-testing protocol](docs/BLIND_TESTING_PROTOCOL.md) | Data periods, the seal, and registration |
 | [LucidPro rules](docs/RULES.md) | Every rule, its official source, and what is unverified |
 | [Method](docs/METHOD.md) | Data, fills, gates, holdout, and known weak points |

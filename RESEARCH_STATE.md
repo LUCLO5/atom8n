@@ -23,6 +23,7 @@ Without it, two other routes add information: paper-trade the frozen rule forwar
 | [Round 3](reports/ROUND_3.md) | Payout odds, batches, best candidate |
 | [Experiments](research/experiments) and [results](research/results) | One specification and one result each |
 | [Blind-testing protocol](docs/BLIND_TESTING_PROTOCOL.md) | Periods, seal, bar for a blind test |
+| [Leakage audit](docs/LEAKAGE_AUDIT.md) | Ten risks and what guards each |
 | [Rules audit](docs/RULES_AUDIT.md) | Official rules, assumptions, our preferences |
 | [Ledger](research/ledger.jsonl) | 744 rows, superseded ones included |
 | [Verdicts](research/verdicts.jsonl) | Append-only |

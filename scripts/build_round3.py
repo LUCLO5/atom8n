@@ -134,6 +134,9 @@ for e in [*E[:11], "EXP-312", "EXP-313"]:
 L += ["", "Baseline payout odds for all 69 earlier strategies: [EXP-300](../research/results/EXP-300.md).", "", "## Why stop here", "",
       f"The luck penalty grows with every trial and never resets. After {trials} trials on six scored years, a strategy needs a Sharpe ratio near {sh['needed_to_clear_deflated_sharpe']:.1f}. The best of {strategies} reached {sh['trend_vote']:.1f}. "
       "More variations raise the bar without adding information. Fresh data does the opposite: one frozen rule tested once on unseen days carries no such penalty.", "",
+      "**This was my judgement, not a clean trigger.** The written rule was to stop after two batches with nothing \"inside half of the deflated-Sharpe hurdle\", and I worded it loosely. "
+      f"If the hurdle is the {sh['needed_to_clear_deflated_sharpe']:.2f} needed to pass, half is {sh['needed_to_clear_deflated_sharpe'] / 2:.3f}. Batch B's best was {S:.3f}, so I should have stopped before batch C. "
+      f"If it is the {sh['expected_best_of_all_trials']:.2f} expected from the best trial, the rule never triggered. Batch C added 7 settings to the count and changed no verdict.", "",
       "## Next test, frozen and waiting", "", "[EXP-401](../research/experiments/EXP-401.yaml): the capped trend committee, exactly as it stands, once, on NQ bars from June 2010 to December 2012. It needs data we do not have.", "",
       "| If the true edge is | Chance of passing on 2010-2012 | Chance of passing on the 2023-2026 holdout |", "|---|--:|--:|",
       *[f"| {n} | {pc(power(S, 2.55, k))} | {pc(power(S, 3.95, k))} |" for n, k in (("As measured", 1), ("Half", 0.5), ("Zero", 0))], "",
@@ -155,7 +158,7 @@ unv = {n: RuleSet.load(f).unverified() for n, f in (("LucidPro", "lucidpro50k.ya
     "Run [EXP-401](research/experiments/EXP-401.yaml), already frozen, once NQ bars for June 2010 to December 2012 are available. That needs the owner to buy the data.", "",
     "Without it, two other routes add information: paper-trade the frozen rule forward, or have the owner approve spending the holdout. EXP-401's rule does not qualify for the holdout under the protocol.", "",
     "## Records", "", "| | |", "|---|---|", "| [Round 3](reports/ROUND_3.md) | Payout odds, batches, best candidate |", "| [Experiments](research/experiments) and [results](research/results) | One specification and one result each |",
-    "| [Blind-testing protocol](docs/BLIND_TESTING_PROTOCOL.md) | Periods, seal, bar for a blind test |", "| [Rules audit](docs/RULES_AUDIT.md) | Official rules, assumptions, our preferences |",
+    "| [Blind-testing protocol](docs/BLIND_TESTING_PROTOCOL.md) | Periods, seal, bar for a blind test |", "| [Leakage audit](docs/LEAKAGE_AUDIT.md) | Ten risks and what guards each |", "| [Rules audit](docs/RULES_AUDIT.md) | Official rules, assumptions, our preferences |",
     f"| [Ledger](research/ledger.jsonl) | {len(led)} rows, superseded ones included |", "| [Verdicts](research/verdicts.jsonl) | Append-only |", "| [Holdout log](research/holdout_log.jsonl) | What has been seen, and any use |",
     "| [Round 2](reports/NEW_STRATEGY_RESEARCH.md), [round 1](reports/REPORT.md) | Earlier rounds |", "", "## To verify with Lucid before any live use", "",
     *[f"- {n}: {', '.join(f'`{k}`' for k in v)}" for n, v in unv.items()], "", "## Resume", "", "```bash", "atom8n ingest --archive /path/to/GLBX-20261220-GWAL7SGEEV.zip   # drops 2023 onward",
