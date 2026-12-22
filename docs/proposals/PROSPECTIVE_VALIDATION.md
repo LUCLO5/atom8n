@@ -1,6 +1,6 @@
 # Proposal: a prospective validation route
 
-**DRAFT 2, 2026-12-22. Not adopted, not registered, not implemented.** It replaces the draft at commit `56acfca`, after its [audit](PROSPECTIVE_VALIDATION_AUDIT.md). It changes no code, criterion, score, verdict, snapshot, ranking or trial count. Every "must" below applies only if the owner adopts it. Decisions A, B, C and the three-registration cap are all **pending** (section 9).
+**DRAFT 2, 2026-12-22. Not adopted, not registered, not implemented.** It replaces the draft at commit `56acfca`, after its [audit](PROSPECTIVE_VALIDATION_AUDIT.md). Corrected the same day after a [mathematical review](PROSPECTIVE_VALIDATION_MATH_REVIEW.md), which also lists rule changes not made here. The guarantee in section 2 needs three of them. It changes no code, criterion, score, verdict, snapshot, ranking or trial count. Every "must" below applies only if the owner adopts it. Decision A is **approved in principle, with a narrow scope**. Decisions B, C and the three-registration cap are **pending** (section 9).
 
 ## 1. What this route would test
 
@@ -18,14 +18,14 @@ A pass would earn the label **"average trade confirmed, period watched"**. It wo
 4. It meets the ranking minimums in `configs/vault.yaml`: trades, effective trades, Sharpe, net, net at adverse costs, account loss and drawdown.
 5. The registration was pushed to GitHub before the first scored day.
 
-Whether a strategy that the ranking leaves out as a near-duplicate may register is **decision A**. Today only slot 1 on LucidDirect meets items 1 to 4, and it is left out that way. If A is rejected, no strategy can register.
+Whether a strategy that the ranking leaves out as a near-duplicate may register is **decision A**, approved in principle on 2026-12-22 for registration only. Today only slot 1 on LucidDirect meets items 1 to 4, and it is left out that way. It is not registered.
 
 ## 2. The null hypothesis and the guarantee
 
 ### Terms
 
 - `r_i`: result of scored day `i`, in units of planned risk (R), at adverse costs. A scored day is one with at least one trade; its trades are added together.
-- `m_i`: the expected value of `r_i`, given everything known when the trade was decided.
+- `m_i`: the expected value of `r_i`, given everything known at the first entry decision of day `i`: all market data to that moment, earlier results and project records. It is assumed to be finite.
 - `A_n`: the average of `m_1` to `m_n`.
 - `E_n`: the score. For each stake `s` in 0.02, 0.04, 0.08, 0.12, 0.16 and 0.20, multiply `(1 + s r_i)` over all scored days, then average the six products. It starts at 1.
 - `T`: the threshold.
@@ -49,7 +49,7 @@ A stronger statement also holds, whatever the pattern of `m_i`: the chance that 
 4. So at any such moment, `E_n` is no larger than the average of the six martingales, which is itself a nonnegative martingale starting at 1.
 5. Ville's inequality says such a martingale ever reaches T with probability at most 1/T. Under the null, `A_n` is always zero or less, so the first statement follows too.
 
-**Checked for this draft** by listing every possible outcome of short trees, 8 to 12 trades, in exact fractions. No random numbers or market data were used. The martingale averaged exactly 1 in every case, and the limit held with no edge, with edges that depended on earlier results, and with losses of exactly 4R.
+The proof above is what supports the guarantee. Listing every outcome of a few short examples, 8 to 12 trades, agreed with it. That is an illustration, not evidence for the general result.
 
 ### Assumptions
 
@@ -58,7 +58,7 @@ A stronger statement also holds, whatever the pattern of `m_i`: the chance that 
 | Each trade-or-skip decision uses only earlier information | The guarantee is lost |
 | Results are scored in order, each closed before the next is decided | The guarantee is lost |
 | No recorded result is better than the true result at adverse costs | A pass may describe the records, not the trades |
-| Results are -4R or better, or the test ends (section 5) | A small correction applies |
+| Results are -4R or better, or the test ends (section 5) | A correction applies. Its size is not known |
 | Strategy, stakes, costs and threshold were fixed before the first scored day | The guarantee is lost |
 
 Independent trades are **not** required. Neither is a steady number of trades: days without a trade leave the score unchanged. Checking often, or stopping early, cannot raise the limit.
@@ -67,8 +67,8 @@ Independent trades are **not** required. Neither is a steady number of trades: d
 
 A **long-run null** says the unconditional average is zero, but allows long good and bad spells. The guarantee does not cover it.
 
-- **Two trades:** if each averages zero but they move together, the expected product is `1 + s^2 x their covariance`. That is above 1, so step 2 of the proof fails for that null.
-- **A hidden spell:** suppose a strategy earns +0.26R a trade for the whole test half the time, and -0.26R otherwise. Its long-run average is zero. At a stake of 0.10, the expected product after 400 trades is about 14,000, not 1. As the test gets longer, its chance of passing approaches one half.
+- **Two trades:** if each averages zero but they move together, the expected product is `1 + s^2 x their covariance`. That is above 1. Step 2 still holds, but step 3 does not apply: after a good first trade, `A_n` can be above zero.
+- **A hidden spell:** suppose a strategy earns +0.26R a trade for the whole test half the time, and -0.26R otherwise. Its long-run average is zero. At a stake of 0.10, the expected product after 400 trades is about 14,000, not 1. As the test gets longer, the chance that its score reaches the threshold approaches at least one half, if the score tends to grow in the good spell. The 15R stop and the 400-day limit lower the chance of passing by an amount not worked out.
 
 In the good spell the pass is correct for the period watched: trades did have a positive expected result. **It says nothing about the next period.** No fixed-length test can rule this out without assuming how long spells last, and this draft makes no such claim.
 
@@ -117,7 +117,7 @@ A pass is also not the probability that an edge is real. It only limits how ofte
 
 - **Checks:** at 100, 125, 150 and so on to 400 scored days. A score that reaches the threshold between checks does not count unless it is still there at the check.
 - **The end:** 400 scored days, or the last scheduled day of the fifth year, whichever comes first. There is no extra pass check at year five.
-- **Average floor:** half the frozen historical average at adverse costs, written as a number in the registration. For slot 1 that is 0.114R.
+- **Average floor:** half the frozen historical average at adverse costs, written as a number in the registration. For slot 1 that is 0.114R. It limits the observed average only. A pass gives no error limit for the claim that the expected average is that high.
 - **A fail is a stopping decision,** not proof that there is no edge.
 
 ### Order for each scheduled day
@@ -177,7 +177,7 @@ The first line that applies decides the outcome.
 ### Losses beyond 4R
 
 - **A day worse than -4R ends the test as a fail.** The true figure is recorded. Exactly -4R does not end it.
-- **Effect on the guarantee:** it is exact for results capped at -4R. For uncapped results, the limit is multiplied by at most `exp(0.2 x D)`, where `D` is the expected loss beyond 5R, added up over the test. If `D` were 0.5R, 2.5% would become about 2.8%. This refines the figure in the audit.
+- **Effect on the guarantee:** losses between -4R and -5R need no correction. For losses beyond 5R, let `D` be a fixed cap on the running sum, over scored days, of the expected loss beyond 5R given what was known at that day's first entry decision. The limit is then multiplied by at most `exp(0.2 x D)`. If the sum could exceed `D`, the chance of that must be added. If `D` were 0.5R, 2.5% would become about 2.8%. This replaces the figure in the audit.
 - **`D` cannot be measured from this data.** The worst day in 2017-2022 was -1.1R, which says little about rare gaps.
 
 ## 6. The record
@@ -289,7 +289,7 @@ These come from the earlier synthetic run at threshold 40. **They are not estima
 
 **Time:** about 86 trades a year, so 14 months to the first check and 4.7 years to 400 trades.
 
-## 9. Decisions: all pending
+## 9. Decisions
 
 ### The ranking rule today
 
@@ -302,15 +302,15 @@ This is an existing rule and this document does not change it.
 
 ### What decision A would change
 
-**The existing precondition is that only ranked strategies are considered.** Decision A would make one exception: being left out of the ranking **only** as a near-duplicate would not prevent registration on this route.
+**The existing precondition is that only ranked strategies are considered.** Decision A, approved in principle on 2026-12-22, makes one exception: being left out of the ranking **only** as a near-duplicate does not prevent registration on this route, if every other registration requirement is met. It is not approval to register, build, run, buy data or promote anything.
 
-- **Unchanged under A:** the 0.80 limit, the scores, the ranking, the leaderboard, the seven ranking minimums and champion selection.
-- **No code enforces this for registration today,** because the route does not exist. A would settle how the existing precondition applies to it.
+- **Unchanged under A:** the 0.80 limit, the scores, the ranking, the leaderboard, the seven ranking minimums and champion selection, all historical gate results and the trial count.
+- **No code enforces this for registration today,** because the route does not exist. A settles only how the existing precondition applies to it.
 - **A does not allow promotion.** That is decision C.
 
 ### Proposed registration policy, separate from the ranking
 
-It would apply equally to every strategy, and only if A is approved.
+It would apply equally to every strategy. Apart from decision A, it is not yet approved.
 
 1. Only a strategy that meets every item in section 1 may register. One that does not cannot block another.
 2. Look-alikes are strategies whose saved daily results, for the exact settings over the same dates, correlate at 0.80 or more. If the figure is not on record, it must be computed with approval first.
@@ -321,7 +321,7 @@ It would apply equally to every strategy, and only if A is approved.
 
 | Decision | Existing rule affected | If approved | If rejected | Status |
 |---|---|---|---|---|
-| **A.** A strategy left out only as a near-duplicate may register | Only ranked strategies are considered (`vault.round.run`, `configs/vault.yaml`) | Slot 1 on Direct could register, once every condition below is met | No strategy can register today | **Pending** |
+| **A.** A strategy left out only as a near-duplicate may register | Only ranked strategies are considered (`vault.round.run`, `configs/vault.yaml`) | Slot 1 on Direct could register, once every condition below is met | No strategy could register today | **Approved in principle**, 2026-12-22, registration exception only |
 | **B.** A pass may stand in for the deflated Sharpe gate | Every gate must pass (`vault.lab.gates`, `champions.freeze`) | That one gate could be met by a pass, shown as such. Payout eligibility would still need section 7 | A pass is recorded as information only | **Pending** |
 | **C.** A strategy that passes may enter a champion list | Champions must be ranked and pass all 16 gates | A new rule and code would be needed. Slot 1 on Direct would also need B, and an exception to the ranking rule | No champion comes from this route | **Pending** |
 | **Cap.** Three registrations, ever | None. New rule | Total false-pass limit 4.375% | Needs another allocation before any registration | **Pending** |
@@ -333,7 +333,7 @@ The decisions are separate. Approving one does not imply another.
 | # | Condition | Status |
 |--:|---|---|
 | 1 | Owner accepts the narrow claim in section 2 and the label in section 7 | **Pending** |
-| 2 | A, B, C and the cap decided in writing | **Pending** |
+| 2 | A, B, C and the cap decided in writing | **A approved in principle. B, C and the cap pending** |
 | 3 | Scorer built to sections 3 to 6, with the audit's tests passing | **Not started, needs approval** |
 | 4 | Full-protocol simulation of false passes and pass odds, on synthetic numbers | **Not started, needs approval** |
 | 5 | Warm-up check: 25 sessions give the same signals as full history on 2013-2022 bars | **Not started, needs approval** |
