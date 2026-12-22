@@ -78,29 +78,52 @@ def spread(per_history: np.ndarray, noise_var: float) -> tuple[float, float]:
     return float(per_history.mean()), float(np.sqrt(max(0.0, per_history.var(ddof=1) - noise_var)))
 
 
-def net_by_history(b: Bench, tb: DayTable, prod: str) -> tuple[np.ndarray, np.ndarray]:
-    """Net cash and whether paid, shaped (histories, accounts)."""
+def by_history(b: Bench, tb: DayTable, prod: str) -> dict[str, np.ndarray]:
+    """Outcome of every account, shaped (resampled histories, accounts)."""
     rules = RuleSet.load(PRODUCTS[prod])
     r = simulate(tb, b.history_draws, rules, b.policy(), "MNQ")
-    shape = (b.cfg["history_draws"], b.cfg["paths_per_history"])
-    return (r["cash"] - float(rules["purchase_price"])).reshape(shape), (r["first_pay"] > 0).reshape(shape)
+    paid = r["first_pay"] > 0
+    out = {"net": r["cash"] - float(rules["purchase_price"]), "paid": paid, "lost": (r["breached"] | r["lapsed"]) & ~paid, "passed": r["pass_day"] > 0, "drawdown": r["dd"]}
+    return {k: v.reshape(b.cfg["history_draws"], b.cfg["paths_per_history"]) for k, v in out.items()}
+
+
+def net_by_history(b: Bench, tb: DayTable, prod: str) -> tuple[np.ndarray, np.ndarray]:
+    h = by_history(b, tb, prod)
+    return h["net"], h["paid"]
+
+
+def history_sd(x: np.ndarray) -> float:
+    """How far the average moves when the trade history changes, with simulation noise removed."""
+    x = x.astype(float)
+    return spread(x.mean(1), float(x.var(1, ddof=1).mean() / x.shape[1]))[1]
 
 
 def account(b: Bench, tbs: dict[str, DayTable], prod: str) -> dict[str, Any]:
+    """Point figures, with two separate errors: `*_90` for the trade history, `sim_error` for the number of accounts simulated."""
     rules = RuleSet.load(PRODUCTS[prod])
-    s = {k: summary(simulate(tbs[k], b.draws, rules, b.policy(), "MNQ"), rules) for k in SCENARIOS}
-    net, paid = net_by_history(b, tbs["baseline"], prod)
-    m = net.shape[1]
-    _, sd = spread(net.mean(1), float(net.var(1, ddof=1).mean() / m))
-    pm = paid.mean(1)
+    raw = simulate(tbs["baseline"], b.draws, rules, b.policy(), "MNQ")
+    s = {"baseline": summary(raw, rules)} | {k: summary(simulate(tbs[k], b.draws, rules, b.policy(), "MNQ"), rules) for k in SCENARIOS[1:]}
+    h = by_history(b, tbs["baseline"], prod)
+    m = h["net"].shape[1]
+    _, sd = spread(h["net"].mean(1), float(h["net"].var(1, ddof=1).mean() / m))
+    pm = h["paid"].mean(1)
     _, psd = spread(pm, float((pm * (1 - pm)).mean() / m))
     x = s["baseline"]
+    n, dd = len(raw["dd"]), np.sort(raw["dd"])
+    share = lambda p, w: [max(0.0, p - 1.645 * w), min(1.0, p + 1.645 * w)]  # noqa: E731
+    noise = lambda p: float(np.sqrt(p * (1 - p) / n))  # noqa: E731
+    mid = 1.645 * np.sqrt(n) / 2
     return {
-        "p_pass": x.get("p_pass"), "p_payout": x["p_payout"], "p_payout_90": [max(0.0, x["p_payout"] - 1.645 * psd), min(1.0, x["p_payout"] + 1.645 * psd)],
+        "p_pass": x.get("p_pass"), "p_payout": x["p_payout"], "p_payout_90": share(x["p_payout"], psd),
         "p_lost": x["p_fail_before_payout"], "p_open": x["p_open"], "net": x["expected_net"], "net_90": [x["expected_net"] - 1.645 * sd, x["expected_net"] + 1.645 * sd],
         "net_sd_history": sd, "p_net_loss": x["p_net_loss"], "net_adverse": s["adverse"]["expected_net"], "p_payout_adverse": s["adverse"]["p_payout"],
         "net_half_edge": s["half_edge"]["expected_net"], "p_payout_half_edge": s["half_edge"]["p_payout"], "net_no_edge": s["no_edge"]["expected_net"], "p_payout_no_edge": s["no_edge"]["p_payout"],
         "drawdown": x["drawdown"], "days_to_payout": x["days_to_payout"], "rules": rules_version(prod),
+        "p_pass_90": share(x["p_pass"], history_sd(h["passed"])) if x.get("p_pass") is not None else None, "p_lost_90": share(x["p_fail_before_payout"], history_sd(h["lost"])),
+        "drawdown_mean": float(dd.mean()), "drawdown_mean_90": [float(dd.mean() + k * 1.645 * history_sd(h["drawdown"])) for k in (-1, 1)],
+        "sim_error": {"accounts": n, "net_se": x["expected_net_se"], "p_payout_se": noise(x["p_payout"]), "p_lost_se": noise(x["p_fail_before_payout"]),
+                      "p_pass_se": noise(x["p_pass"]) if x.get("p_pass") is not None else None, "drawdown_mean_se": float(dd.std(ddof=1) / np.sqrt(n)),
+                      "drawdown_median_90": [float(dd[int(n / 2 - mid)]), float(dd[int(np.ceil(n / 2 + mid)) - 1])]},
     }
 
 
