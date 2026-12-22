@@ -6,10 +6,11 @@ from typing import Any
 
 import numpy as np
 
-from ..calendar import RTH_OPEN, slot
+from ..calendar import MINUTES, RTH_OPEN, slot
 from ..data import Sessions
-from ..features import Features, ffill_rows, lagged_mean
+from ..features import N_RTH, Features, ffill_rows, lagged_mean
 from ..fills import TICK, Kind
+from .bars import bars
 from .base import Signals, Strategy, directional, dn, intents, up
 
 P = dict[str, Any]
@@ -118,6 +119,99 @@ def asia_reversion(s: Sessions, f: Features, p: P) -> Signals:
     return Signals(intents(r, q, side, c, st, target=tick(n["vwap"][r, q]), exit_slot=slot(2, 0)))
 
 
+# ---- batch B: combine many weak signals; cap the winners ---------------------------------------------------
+CONTINUATION = (
+    "orb", "orb_candle", "orb_vol", "noise_area", "vwap_trend", "ma_trend", "donchian", "atr_momentum", "squeeze", "prior_day_break",
+    "overnight_break", "opening_drive", "pullback", "trend_aligned_orb", "multi_horizon", "lunch_break", "mtf_align", "kama_trend",
+    "vol_momentum", "trend_accel", "orb_retest", "consolidation", "adx_trend", "regression_pullback", "stoch_pullback", "trend_vote",
+    "keltner_squeeze", "multiday_break", "compression_day", "vol_shift", "close_anchor_break", "vol_burst", "vol_cluster_orb", "acceptance",
+    "ib_extension", "swing_structure", "morning_persistence", "quiet_open",
+)
+CHECKS = (59, 119, 179)  # cash minutes: 9:30, 10:30 and 11:30 CT
+
+
+def _book(s: Sessions, f: Features) -> np.ndarray:
+    """Net position of all 38 earlier continuation rules at each check, first setting of each. None is picked for its results."""
+    b = f.__dict__.get("_rule_book")
+    if b is None:
+        from ..kernel import simulate
+        from .library import LIBRARY
+        from .library2 import LIBRARY2
+
+        rules = {x.name: x for x in [*LIBRARY, *LIBRARY2]}
+        b = np.zeros((len(s), len(CHECKS)))
+        for name in CONTINUATION:
+            x = rules[name]
+            tr = simulate(s, x.generate(s, f, x.configs()[0]), x.max_trades)
+            for k, q in enumerate(CHECKS):
+                on = (tr["in_slot"] <= RTH_OPEN + q) & (tr["out_slot"] > RTH_OPEN + q)
+                np.add.at(b[:, k], tr["row"][on], tr["side"][on])
+        f.__dict__["_rule_book"] = b
+    return b
+
+
+def rule_consensus(s: Sessions, f: Features, p: P) -> Signals:
+    share = _book(s, f) / len(CONTINUATION)
+    out = [_at(f, RTH_OPEN + q, np.where(np.abs(share[:, k]) >= p["net_share"], np.sign(share[:, k]), 0), p["stop_atr"], slot(14, 59))
+           for k, q in enumerate(CHECKS)]
+    return Signals(np.concatenate(out))
+
+
+def ewmac_blend(s: Sessions, f: Features, p: P) -> Signals:
+    """Average of four moving-average crossovers scaled by volatility, as one continuous forecast."""
+    b = bars(f, 5)
+    d = np.diff(b.c, prepend=b.c[0])
+    vol = np.sqrt(np.maximum(bars_ema(d**2, 78), 1e-9))
+    fc = np.zeros(len(b.c))
+    for fast in (4, 8, 16, 32):
+        fc += np.clip((b.ema(fast) - b.ema(4 * fast)) / (vol * np.sqrt(4 * fast)), -2, 2) / 4
+    x = b.mat(fc)
+    prev = b.mat(np.r_[0.0, fc[:-1]])
+    lg, sh = (x > p["threshold"]) & (prev <= p["threshold"]), (x < -p["threshold"]) & (prev >= -p["threshold"])
+    r, j = np.nonzero((lg | sh) & b.done & (b.end >= 29) & (b.end < N_RTH - 90))
+    side, q = np.where(lg[r, j], 1, -1), b.end[j]
+    c = f.rth_c[r, q]
+    el, es = np.zeros((len(s), MINUTES), bool), np.zeros((len(s), MINUTES), bool)
+    el[:, RTH_OPEN + b.end], es[:, RTH_OPEN + b.end] = x < 0, x > 0
+    return Signals(intents(r, RTH_OPEN + q, side, c, directional(side, c - side * p["stop_atr"] * f.atr[r])), el, es)
+
+
+def bars_ema(x: np.ndarray, n: int) -> np.ndarray:
+    from scipy.signal import lfilter
+
+    a = 2 / (n + 1)
+    return np.asarray(lfilter([a], [1, a - 1], x, zi=[x[0] * (1 - a)])[0])
+
+
+def _votes(f: Features, q: int) -> np.ndarray:
+    """The five readings of trend_vote, at any cash minute that ends a 15-minute bar."""
+    b = bars(f, 15)
+    c = f.rth_c[:, q]
+    return (np.sign(c - f.rth_open) + np.sign(c - f.vwap[:, q]) + np.sign(c - f.prev_close)
+            + np.sign(c - b.px(b.ema(26))[:, (q + 1) // 15 - 1]) + np.sign(c - f.daily_ma(20)))
+
+
+def vote_bounded(s: Sessions, f: Features, p: P) -> Signals:
+    v = _votes(f, 59)
+    return Signals(_at(f, RTH_OPEN + 59, np.where(np.abs(v) == 5, np.sign(v), 0), 0.25, slot(14, 59), p["target_r"]))
+
+
+def vote_hourly(s: Sessions, f: Features, p: P) -> Signals:
+    out = []
+    for q in (59, 119, 179, 239):
+        v = _votes(f, q)
+        out.append(_at(f, RTH_OPEN + q, np.where(np.abs(v) == 5, np.sign(v), 0), p["stop_atr"], slot(14, 59), 1.5))
+    return Signals(np.concatenate(out))
+
+
+def afternoon_extreme(s: Sessions, f: Features, p: P) -> Signals:
+    q = {"11:30": 179, "12:30": 239}[p["time"]]
+    hi, lo, c = f.cummax[:, q], f.cummin[:, q], f.rth_c[:, q]
+    loc = (c - lo) / np.maximum(hi - lo, TICK)
+    side = np.where(loc > 0.85, 1, np.where(loc < 0.15, -1, 0)) * (hi - lo > 0.5 * f.atr)
+    return Signals(_at(f, RTH_OPEN + q, side, 0.15, slot(14, 59), p["target_r"]))
+
+
 N = "session diversification"
 
 
@@ -145,4 +239,23 @@ BATCH_A = [
        "Fades failed in cash hours, where information arrives. In Asian hours little arrives, so stretches should be liquidity noise.",
        "From 19:00 to 1:00 CT, fade a close 2 or 2.5 deviations from session VWAP.", "Target VWAP; ATR stop; flat 2:00 CT.", "Quiet nights", mx=2),
 ]
-LIBRARY3: list[Strategy] = [*BATCH_A]
+C, B = "forecast combination", "bounded winners"
+BATCH_B = [
+    _s("rule_consensus", "Consensus of 38 continuation rules", C, rule_consensus, dict(net_share=[0.2, 0.35], stop_atr=[0.2, 0.3]),
+       "Many weak, partly independent signals beat any one of them, and using all of them avoids choosing winners after the fact.",
+       "At 9:30, 10:30 and 11:30 CT, count the positions all 38 earlier continuation rules would hold, first setting of each. Trade the first check where the net is 20% or 35% of them.",
+       "ATR stop. Exit 14:59 CT.", "Trend days", history=400),
+    _s("ewmac_blend", "Blended crossover forecast", C, ewmac_blend, dict(threshold=[0.5, 1.0], stop_atr=[0.15, 0.25]),
+       "Averaging trend speeds removes the choice of a single lookback.", "On 5-minute bars, the mean of four volatility-scaled crossovers (4/16 to 32/128) passes 0.5 or 1.0.",
+       "Exit when the forecast changes sign; ATR stop; 14:59 CT.", "Trends of any speed", source="Method: Carver, Systematic Trading (2015)", mx=2),
+    _s("vote_bounded", "Trend committee with capped winners", B, vote_bounded, dict(target_r=[1.0, 1.5, 2.0]),
+       "If the committee has a real directional edge, it should show in ordinary wins and not only in rare large ones.",
+       "Same entry as trend_vote: all five readings agree at 9:30 CT.", "0.25 ATR stop. Target 1R, 1.5R or 2R. Exit 14:59 CT.", "Trend days"),
+    _s("vote_hourly", "Hourly trend committee", B, vote_hourly, dict(stop_atr=[0.12, 0.2]),
+       "More, smaller, capped trades spread profit across days, which LucidDirect's 20% rule needs.",
+       "Unanimous vote at 9:30, 10:30, 11:30 or 12:30 CT, up to three trades a day, one at a time.", "ATR stop. Target 1.5R. Exit 14:59 CT.", "Trend days", mx=3),
+    _s("afternoon_extreme", "Afternoon continuation at the extreme", B, afternoon_extreme, dict(time=["11:30", "12:30"], target_r=[0.0, 1.5]),
+       "A market that holds its extreme into midday has not found opposing interest.", "Price in the top or bottom 15% of a range over 0.5 ATR at 11:30 or 12:30 CT.",
+       "0.15 ATR stop. None or 1.5R target. Exit 14:59 CT.", "Trend days", source="Original; the midday observation came from the counted 2013-2018 exploration"),
+]
+LIBRARY3: list[Strategy] = [*BATCH_A, *BATCH_B]

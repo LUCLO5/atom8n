@@ -1,0 +1,56 @@
+experiment: EXP-311
+batch: B
+strategy: afternoon_extreme
+title: Afternoon continuation at the extreme
+hypothesis: A market that holds its extreme into midday has not found opposing interest.
+why_now: Adds trades at a time of day the earlier library barely covers, with a cheap stop.
+entry: Price in the top or bottom 15% of a range over 0.5 ATR at 11:30 or 12:30 CT.
+exit: 0.15 ATR stop. None or 1.5R target. Exit 14:59 CT.
+conditions: Trend days
+proxies: none
+source: Original; the midday observation came from the counted 2013-2018 exploration
+data:
+  development:
+  - '2013-01-01'
+  - '2018-12-31'
+  validation_reused:
+  - '2019-01-01'
+  - '2022-12-31'
+  holdout: sealed, not accessed
+parameters:
+  time:
+  - '11:30'
+  - '12:30'
+  target_r:
+  - 0.0
+  - 1.5
+max_configurations: 4
+search: exhaustive over the grid above; nothing else
+max_trades_per_day: 1
+position_sizing:
+- 1 MNQ
+- 2 MNQ
+- 3 MNQ
+costs: configs/costs.yaml baseline; adverse and severe reported
+execution: next bar open for market orders; stop before target; NQ prices used for MNQ
+statistics:
+  min_trades: 200
+  mean_net_r_ci95_low_above: 0.0
+  profit_factor_min: 1.1
+  adverse_cost_mean_r_above: 0.0
+  deflated_sharpe_min: 0.95
+  spa_p_max: 0.1
+  positive_year_share_min: 0.6
+  worst_regime_mean_r_above: -0.1
+  neighbour_positive_share_min: 0.6
+  random_direction_p_max: 0.05
+  mean_r_without_best_5pct_above: 0.0
+account_success:
+  p_payout_min: 0.6
+  p_fail_before_payout_max: 0.35
+  adverse_p_payout_min: 0.5
+  p_payout_over_no_edge_min: 0.1
+  half_edge_expected_net_above: 0.0
+reject_if: any statistical or payout gate is missed
+stop_after: 4 configurations, one judgement
+source_hash: 1be76ac339922581

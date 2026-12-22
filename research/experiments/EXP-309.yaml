@@ -1,0 +1,56 @@
+experiment: EXP-309
+batch: B
+strategy: vote_bounded
+title: Trend committee with capped winners
+hypothesis: If the committee has a real directional edge, it should show in ordinary wins and not only in rare large
+  ones.
+why_now: 'Documented reason to revisit a failed idea: ten trades made 47% of trend_vote''s profit, and LucidDirect''s
+  20% rule penalises large days. The target is the change under test.'
+entry: 'Same entry as trend_vote: all five readings agree at 9:30 CT.'
+exit: 0.25 ATR stop. Target 1R, 1.5R or 2R. Exit 14:59 CT.
+conditions: Trend days
+proxies: none
+source: Original
+data:
+  development:
+  - '2013-01-01'
+  - '2018-12-31'
+  validation_reused:
+  - '2019-01-01'
+  - '2022-12-31'
+  holdout: sealed, not accessed
+parameters:
+  target_r:
+  - 1.0
+  - 1.5
+  - 2.0
+max_configurations: 3
+search: exhaustive over the grid above; nothing else
+max_trades_per_day: 1
+position_sizing:
+- 1 MNQ
+- 2 MNQ
+- 3 MNQ
+costs: configs/costs.yaml baseline; adverse and severe reported
+execution: next bar open for market orders; stop before target; NQ prices used for MNQ
+statistics:
+  min_trades: 200
+  mean_net_r_ci95_low_above: 0.0
+  profit_factor_min: 1.1
+  adverse_cost_mean_r_above: 0.0
+  deflated_sharpe_min: 0.95
+  spa_p_max: 0.1
+  positive_year_share_min: 0.6
+  worst_regime_mean_r_above: -0.1
+  neighbour_positive_share_min: 0.6
+  random_direction_p_max: 0.05
+  mean_r_without_best_5pct_above: 0.0
+account_success:
+  p_payout_min: 0.6
+  p_fail_before_payout_max: 0.35
+  adverse_p_payout_min: 0.5
+  p_payout_over_no_edge_min: 0.1
+  half_edge_expected_net_above: 0.0
+reject_if: any statistical or payout gate is missed
+stop_after: 3 configurations, one judgement
+source_hash: ae6d06590d4471f5
