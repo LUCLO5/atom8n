@@ -55,3 +55,10 @@ It covers 341 settings, 98 exploratory looks and the [EXP-507](../research/resul
 - The 98 looks were summaries, so they count in the deflated Sharpe ratio but cannot enter the SPA test.
 - Each strategy was viewed on six account and size combinations. Those views are not counted.
 - Ideas read about and never coded are not recorded.
+
+**The count stays at 440, by the owner's decision on 2026-12-22.** The method is unchanged.
+
+- **The rule:** `vault.trials.count` adds the distinct settings in the ledger to 98 logged looks. Judging a setting does not add a trial.
+- **The ambiguity:** EXP-507 logged its payout simulation as one more look, although 8/55 was already counted. That choice was stricter than the rule and is why the count is 440, not 439.
+- **The alternative:** treating EXP-508's gate evaluation the same way would give 441. It was not adopted.
+- **The effect:** a higher count can only lower the deflated Sharpe probability. No verdict depends on the choice.

@@ -249,6 +249,31 @@ def test_dashboard_keeps_slot_4_apart_from_the_ranked_family(tmp_path):
     assert "moving_average_8_55" not in ranked and ranked["ma_trend"]["experiment"] == "EXP-300"
 
 
+def test_eligibility_report_matches_the_implementation():
+    from atom8n.vault.lab import gates as judge
+
+    x = json.loads((ROOT / "reports/eligibility.json").read_text())
+    pop = json.loads(rounds.POPULATION.read_text())["candidates"]
+    c = pop["trend_vote"]
+    code = [g["name"] for g in judge(c, load_yaml("protocol_v3.yaml"), 0.0, 1.0, 1.0, 1.0, 0.0)["pro"]]  # the gate list the code really applies
+    assert len(code) == x["gates_per_account"] == 16
+    saved = [pop[k]["gates"] for k in ("trend_vote", "vote_bounded", "multi_horizon")] + [json.loads((ROOT / "research/results/EXP-508.json").read_text())["gates"]]
+    for slot, gs, sid in zip(x["slots"], saved, safety.IDS, strict=True):
+        assert slot["id"] == sid and slot["digest"] == safety.DIGESTS[sid] and slot["gates"] == gs and not slot["independent"]
+        for p in ("pro", "direct"):
+            assert [g["name"] for g in gs[p]] == code and slot["missed"][p] == [g["name"] for g in gs[p] if not g["ok"]] and slot["missed"][p]
+    assert [(len(s["missed"]["pro"]), len(s["missed"]["direct"])) for s in x["slots"]] == [(4, 1), (5, 3), (7, 7), (5, 2)]
+    assert x["eligible"] == 0 == len(champions.current(Events())) and x["missed"] == 34 and x["trials_now"] == trials.count(Events()) == 440
+
+
+def test_the_safety_index_is_outside_every_snapshot(vault):
+    listed = {f"{s}/{f}" for s, e in json.loads((safety.SAFETY / "LOCK.json").read_text())["snapshots"].items() for f in e["files"]}
+    assert "README.md" not in listed and all("/" in f for f in listed)
+    (vault.safe / "README.md").write_text("changed")
+    assert set(safety.verify(vault.safe, run=False)) == set(safety.IDS)
+    assert "EXP-508" in (safety.SAFETY / "README.md").read_text()
+
+
 def test_vault_code_refuses_to_write_inside_safety(vault):
     with pytest.raises(IntegrityError):
         safety.guard(safety.SAFETY / "trend_committee_original" / "strategy.json")

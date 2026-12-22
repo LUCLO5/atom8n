@@ -9,7 +9,7 @@ The owner's protected strategies. **Protected does not mean proven.** None has p
 | 3 | [Multi-horizon](multi_horizon_original/README.md) | Three signs agree at 10:00 CT, no target | 2026-12-22 |
 | 4 | [Moving-average trend 8/55](moving_average_8_55/README.md) | 8 and 55 bars, 0.25 ATR trailing stop | 2026-12-22 |
 
-Slot 4 was selected using 2019-2022 data, and its luck tests were never run for that setting alone.
+Slot 4 was selected using 2019-2022 data. Its luck tests had not been run when it was locked; they were completed later in [EXP-508](../research/results/EXP-508.md), and it failed eligibility.
 
 Each folder carries its own copy of the code, account rules and costs, so changes elsewhere cannot reach it.
 
