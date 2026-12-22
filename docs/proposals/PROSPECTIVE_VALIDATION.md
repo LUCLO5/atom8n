@@ -201,7 +201,7 @@ A pass is also not the probability that an edge is real. It only limits how ofte
 Days are handled in market order. The first line that applies decides.
 
 1. **Outcome already written:** stop. Nothing more is scored.
-2. **An earlier scheduled day, or the indicator state this day needs, is unresolved:** wait. No later day is scored, and no pass, fail or end check is made.
+2. **An earlier scheduled day is unresolved, or this day needs indicator state that is unresolved:** wait. The one exception is a day that a captured record already settles as no entry because of its state; once every earlier day is resolved, it is recorded as barred. No later day is scored, and no pass, fail or end check is made.
 3. **Bad input:** refuse a sealed or unregistered date, a wrong hash, or a duplicate or out-of-order day. The day stays unresolved until corrected.
 4. **Resolve the day** (section 5). If a fail is proved by surviving evidence: **fail**. If the day cannot be resolved in time: **terminated**.
 5. **Record the day.** No entry decision, or a day barred from entry: go to step 9.
@@ -304,7 +304,7 @@ One interval can be in more than one of these.
 | **After entry** | Anything between the entry decision and a certain exit. It starts at the **decision**, not the fill | From 9:30 CT until the stop, or 14:59 CT |
 | **Indicator state** | An input that later days' decisions need | Cash highs and lows for 14 sessions, closes for 20 sessions, the last bar of each 15-minute block, the prices used at a contract change, and the previous day's volume by contract |
 
-A gap that touches **only** indicator state does not stop its own day from being scored, because that day's result is certain. It blocks every later day until the state is settled. A gap that touches none of the three is logged and blocks nothing. Each registration must list its strategy's inputs this way.
+A gap that touches **only** indicator state does not stop its own day from being scored, because that day's result is certain. Until the state is settled, no later day can have an entry: with a captured record those days are recorded as barred, and with a reconstructed one they wait. A gap that touches none of the three is logged and blocks nothing. Each registration must list its strategy's inputs this way.
 
 ### What was known at the decision, and what came later
 
