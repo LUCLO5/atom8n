@@ -73,9 +73,10 @@ def intents(
 ) -> np.ndarray:
     row = np.atleast_1d(np.asarray(row))
     out = np.zeros(len(row), INTENT)
-    for k, v in dict(row=row, slot=slot, side=side, kind=kind, price=price, stop=stop, target=target,
-                     expiry=expiry, exit_slot=exit_slot, trail=trail, oco=oco).items():
-        out[k] = v
+    with np.errstate(invalid="ignore"):  # NaN sides belong to NaN prices, which Strategy.generate drops
+        for k, v in dict(row=row, slot=slot, side=side, kind=kind, price=price, stop=stop, target=target,
+                         expiry=expiry, exit_slot=exit_slot, trail=trail, oco=oco).items():
+            out[k] = v
     return out
 
 

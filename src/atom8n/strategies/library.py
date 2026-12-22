@@ -177,7 +177,8 @@ def bollinger_reversion(s: Sessions, f: Features, p: P) -> Signals:
     k = p["bar"]
     c = f.bars(k)[3]
     roll = f.rolling(k, 20)
-    z = (c - roll["mean"]) / roll["sd"]
+    with np.errstate(all="ignore"):
+        z = (c - roll["mean"]) / roll["sd"]
     j_all = np.arange(c.shape[1])
     use = (j_all * k >= 15) & (j_all * k < N_RTH - 60)
     r, j = np.nonzero((np.abs(z) >= p["z"]) & use & f.complete(k))
