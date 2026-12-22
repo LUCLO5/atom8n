@@ -1,6 +1,6 @@
 # Proposal: a prospective validation route
 
-**DRAFT 3, 2026-12-22. Not adopted, not registered, not implemented.** It changes no code, criterion, score, verdict, snapshot, ranking or trial count. Every "must" below applies only if the owner adopts it.
+**DRAFT 4, 2026-12-22. Not adopted, not registered, not implemented.** It changes no code, criterion, score, verdict, snapshot, ranking or trial count. Every "must" below applies only if the owner adopts it.
 
 - **Decision A:** approved in principle, for a narrow registration exception only.
 - **Decisions B, C and the three-registration cap:** pending (section 9).
@@ -8,16 +8,18 @@
 
 ## Status of every claim
 
-**This document does not establish the complete false-pass guarantee.** The proofs were written by the assistant that wrote the proposal, and nobody independent has checked them. They also rest on assumptions, some of which cannot be enforced. **Independent review of the information set, daily aggregation, loss correction and terminal-outcome rules is required before any registration.**
+**This document does not establish the complete false-pass guarantee.** The proofs were written by the assistant that wrote the proposal, and nobody independent has checked them. They also rest on assumptions, some of which cannot be enforced. **Independent review of the information set, daily aggregation, loss correction, terminal-outcome rules and data rules is required before any registration.**
 
 ### Proved, given the assumptions, and awaiting independent review
 
 | Result | Where |
 |---|---|
-| With no loss beyond 5R, the chance that the score reaches T while the average expected result so far is zero or less is at most 1/T | Section 2 |
+| With no scored day losing more than 5R, the chance that the score reaches T while the average expected result so far is zero or less is at most 1/T | Section 2 |
 | With the fail rule, larger losses multiply that limit by at most `exp(0.2 x D)` | Section 5; proof in the review, section 2 |
 | If no trade has a positive expected result when decided, neither does the day's total | Section 2 |
-| Fail, inconclusive, void, terminated and withdrawn outcomes can only remove passes, whatever caused them | Section 4 |
+| Ending a test before a pass, for any reason, cannot add a false pass | Section 4 |
+| Withdrawing a pass does not undo a false pass that was already declared. The limit on declared passes needs records no better than the truth **at that time** | Section 4 |
+| Skipping an entry because of something known at its decision time leaves the guarantee intact | Section 5 |
 | A recorded result that is lower than the true one, and still at least -4R, cannot create a false pass | Review, section 5 |
 | Three registrations at 40, 80 and 160 total at most 4.375%, before the correction for losses beyond 5R, even with adaptive selection and retests | Section 3 |
 
@@ -27,27 +29,27 @@ The assumptions are listed in section 2. Those that cannot be enforced are in se
 
 ### Proposed operational rules
 
-Sections 3 to 6: the budget, the order of checks, the recovery procedure, corrections, the record and the overdue limits. They are design choices. None is a mathematical result, and none is in force.
+Sections 3 to 6: the budget, the order of checks, the evidence classes, the recovery procedure, corrections, the record and the overdue limits. They are design choices. None is a mathematical result, and none is in force. Section 5 ends with a table that labels every data rule.
 
-### Unresolved
+### Unresolved, for independent review or later decision
 
 **Mathematical**
 
-1. The size of `D`, the cap on expected losses beyond 5R.
-2. Whether gaps before 9:30 CT are unrelated to what happened later that day.
+1. The size of `D`, the cap on expected daily losses beyond 5R.
+2. The chance that a recorded result is better than the truth when a pass is declared. It adds to the false-pass limit and has no estimate.
 3. A valid range for the size of the edge at a pass.
 4. Pass odds under the full protocol, including terminated tests.
-5. Whether the -4R limit should apply per day or per trade, for strategies with several trades a day.
 
 **Implementation**
 
-1. **What counts as missing.** The bar file has no row for a minute without a trade, so a quiet minute, an exchange halt and lost data can look the same. The saved quality report counts 56 absent cash minutes on 2,474 tradable days in 2013-2022, and today's simulator trades through them. Without a precise definition, one quiet minute could end a test, or a real gap could be ignored.
-2. **Partial evidence of a fail.** If the surviving bars show a loss that would have failed the test but the exact result is unknown, this draft ends the test as terminated. Whether it should be a fail is open.
-3. **A correction that reveals a fail.** This draft treats it as void or withdrawn. Whether it should be a fail is open.
-4. **Gaps and later signals.** Lost bars on one day can change the indicators on later days. How to treat those days is open.
-5. **Rounding** when a score is very close to its threshold.
-6. **The 0.114R floor** comes from prices rescaled to 28,000, while new trades use actual prices.
-7. **An outside timestamp** for the log, and a lock against two programs writing at once.
+1. **Evidence.** The bar file alone cannot confirm a quiet minute, an interruption or a gap. The extra records needed, their price and their coverage are unknown.
+2. **Decision record.** Captured or reconstructed (section 5). The owner must choose one before registration.
+3. **How often a test would be terminated.** Unknown. The saved report's 56 absent cash minutes in 2013-2022 are a description only. They have not been classified, and no rate should be read from them.
+4. **Overnight gaps and the contract choice.** The contract traded depends on the previous day's total volume. How much overnight absence can be tolerated there is open.
+5. **Whether a pass should be provisional** for a fixed period, so that errors can surface before it is announced.
+6. **Rounding** when a score is very close to its threshold.
+7. **The 0.114R floor** comes from prices rescaled to 28,000, while new trades use actual prices.
+8. **An outside timestamp** for the log, and a lock against two programs writing at once.
 
 ## 1. What this route would test
 
@@ -71,7 +73,7 @@ Whether a strategy that the ranking leaves out as a near-duplicate may register 
 
 ### Terms
 
-- `r_i`: result of scored day `i`, in units of planned risk (R), at adverse costs. A scored day is one with at least one trade; its trades are added together. Days are numbered by market date, not by when their files arrive.
+- `r_i`: result of scored day `i`, in units of planned risk (R), at adverse costs. A scored day is one with at least one entry **decision**. Its trades are added together. An entry that was decided but genuinely never filled counts as 0. Days are numbered by market date, not by when their files arrive.
 - `G_i`: the information set of day `i`, defined below.
 - `m_i`: the expected value of `r_i` given `G_i`. It is assumed to be finite.
 - `A_n`: the average of `m_1` to `m_n`.
@@ -91,6 +93,8 @@ Whether a strategy that the ranking leaves out as a near-duplicate may register 
 | Anything else known by then to whoever chose, registered or runs the test | |
 
 **Trade decisions.** Each entry must depend only on what was known when it was decided. If a day has several entries, let `G_ij` be the information at entry `j`. The first is `G_i`, and later ones add what happened in between, including results of earlier trades that day.
+
+**One unit throughout: the scored day.** The score, the -4R limit, the -15R total, the 5R correction and the proof all use the day's total. No limit applies to a single trade. So a day of -4.5R and +1R totals -3.5R and does not fail.
 
 **Daily scoring.** The score uses one number a day, `r_i`, the sum of that day's trades. Its expected value `m_i` is taken at the **first** entry, not at the end of the day and not trade by trade. If every trade has an expected result of zero or less given its own `G_ij`, then `m_i` is zero or less too. The reverse does not hold: a day can average zero or less while one of its trades is favourable.
 
@@ -127,7 +131,8 @@ Section 5 covers larger losses. The proof above is what supports the guarantee, 
 | Everything used to choose or register the strategy is in `G_1` | The guarantee is lost |
 | Results are scored in market order, with no earlier day unresolved | The guarantee is lost |
 | No recorded result is better than the true result at adverse costs. Real costs are no higher than assumed, on average given `G_i` | A pass may describe the records, not the trades |
-| Results are -4R or better, or the test ends (section 5) | A correction applies. Its size is not known |
+| Each scored day's total is -4R or better, or the test ends (section 5) | A correction applies. Its size is not known |
+| Every absent interval treated as a quiet minute or an interruption really was one | A recorded result may be better than the truth |
 | Strategy, stakes, costs and threshold were fixed before the first scored day | The guarantee is lost |
 
 Independent trades are **not** required. Neither is a steady number of trades: days without a trade leave the score unchanged. Checking often, or stopping early, cannot raise the limit.
@@ -164,10 +169,10 @@ A pass is also not the probability that an edge is real. It only limits how ofte
 | Retest after inconclusive | 1 more, on the same terms |
 | Changed, renamed or lapsed strategy | 1 more |
 | Cancelled after registration, even before the first scored day | 1. No refund |
-| Pass, fail, inconclusive, void or terminated | The share stays used |
+| Pass, fail, inconclusive, void or terminated | The share stays used, permanently |
 | Correction, withdrawal, missing data or recovery failure | No refund. The share stays used |
 
-- **One further attempt per strategy at most,** whether the first ended void, terminated, withdrawn or inconclusive. None after a fail.
+- **One further attempt per strategy at most,** whether the first ended void, terminated, withdrawn or inconclusive. It needs a fresh share. None after a fail, including a corrected fail.
 - **No reset.** Not after a loss, a fail, a new version of this document, a new name for the route or a new owner decision.
 - **Raising the cap later** would be a new decision. It must be published with the new total, which stays within 5% only if later thresholds are 320, 640 and so on.
 - **Position** comes from the log, in the order registrations were pushed. Nobody types a threshold.
@@ -181,10 +186,10 @@ A pass is also not the probability that an edge is real. It only limits how ofte
 | Outcome | Condition, at adverse costs |
 |---|---|
 | **Pass** | At a check, all of these: score at or above the threshold that day; at least 100 scored days over at least 12 months; average at or above the frozen floor; average at severe costs above zero; no more than 5% of scheduled days unusable |
-| **Fail** | A scored day worse than -4R; or total at or below -15R; or an average of zero or less at the end |
+| **Fail** | A scored day's total worse than -4R; or the running total at or below -15R; or an average of zero or less at the end. Also when surviving evidence proves one of these without giving an exact result (section 5) |
 | **Inconclusive** | The end is reached without a pass or a fail |
 | **Void** | The strategy, scorer or protocol changed, sealed data was opened, the record is broken, or a correction lowers a recorded result before any outcome |
-| **Terminated** | Data after an entry could not be recovered under section 5. Ends without a pass |
+| **Terminated** | Required data could not be recovered or classified under section 5, and no fail is proved. Ends without a pass |
 
 - **Checks:** at 100, 125, 150 and so on to 400 scored days. A score that reaches the threshold between checks does not count unless it is still there at the check.
 - **The end:** 400 scored days, or the last scheduled day of the fifth year, whichever comes first. There is no extra pass check at year five.
@@ -196,12 +201,12 @@ A pass is also not the probability that an edge is real. It only limits how ofte
 Days are handled in market order. The first line that applies decides.
 
 1. **Outcome already written:** stop. Nothing more is scored.
-2. **An earlier scheduled day is unresolved:** wait. No later day is scored, and no pass, fail or end check is made.
+2. **An earlier scheduled day, or the indicator state this day needs, is unresolved:** wait. No later day is scored, and no pass, fail or end check is made.
 3. **Bad input:** refuse a sealed or unregistered date, a wrong hash, or a duplicate or out-of-order day. The day stays unresolved until corrected.
-4. **Resolve the day** (section 5). If data after an entry cannot be recovered: **terminated**.
-5. **Record the day.** No signal, or an unusable day: go to step 9.
-6. **Day worse than -4R:** fail.
-7. **Total at or below -15R:** fail.
+4. **Resolve the day** (section 5). If a fail is proved by surviving evidence: **fail**. If the day cannot be resolved in time: **terminated**.
+5. **Record the day.** No entry decision, or a day barred from entry: go to step 9.
+6. **Day's total worse than -4R:** fail.
+7. **Running total at or below -15R:** fail.
 8. **Check day:** pass if every condition holds.
 9. **End reached:** fail if the average is zero or less, otherwise inconclusive.
 
@@ -228,16 +233,33 @@ Days are handled in market order. The first line that applies decides.
 
 ### Corrections
 
-A correction is any later finding that a recorded result was wrong, including one from a revised vendor file. It is a new row that names the old row, both figures and the reason. The original row stays.
+A correction is any later finding that a recorded result was wrong, including one from a revised vendor file or a changed classification of an absent interval. It is a new row that names the old row, both figures and the reason. The original row stays.
 
-| The correction | No outcome yet | Pass already written | Fail, inconclusive, void or terminated already written |
-|---|---|---|---|
-| **Lowers** a recorded result, at adverse or severe costs | **Void** | **Withdrawn** | Noted. The outcome stands |
-| **Raises** a recorded result, or changes nothing | Noted. The score is not changed | Noted. The pass stands | Noted. The outcome stands |
+**First, replay.** Put the corrected figure in place and go through the recorded days again, in order, up to the day of the original outcome. If a fail condition was reached on or before that day, the test has a **corrected fail**.
 
-- **A missed losing trade** lowers the record, because the day was recorded as zero.
-- **A fail already reached by the recorded days** is never replaced by a void.
-- **Withdrawn** means a new row is added to a pass. The pass row stays visible, the label is lost, the share stays used, and it counts as void for further attempts. A pass later found to rest on a broken rule is withdrawn the same way.
+| The correction | No outcome yet | Pass already written | Inconclusive, void or terminated already written | Fail already written |
+|---|---|---|---|---|
+| **Shows a fail condition was reached** | **Corrected fail** | **Withdrawn, then corrected fail** | **Corrected fail** added | Noted. The fail stands |
+| **Lowers** a result, at adverse or severe costs, but no fail | **Void** | **Withdrawn** | Noted. The outcome stands | Noted |
+| **Raises** a result, or changes nothing | Noted. The score is not changed | Noted. The pass stands | Noted | Noted. The fail stands |
+
+- **A corrected fail** is an added row. Every original row stays visible. It counts as a fail, so no further attempt is allowed. If a further attempt is already running, it ends as void and its share stays used.
+- **A missed losing trade** lowers the record, because the day was recorded without it.
+- **Withdrawn** means a new row is added to a pass. The label is lost, the share stays used, and it counts as void for further attempts. A pass later found to rest on a broken rule is withdrawn the same way.
+
+### Preventing a pass is not the same as withdrawing one
+
+| | Test ended before a pass | Pass declared, then withdrawn |
+|---|---|---|
+| **Was a pass ever announced?** | No | Yes. Someone may have acted on it |
+| **Effect on the chance of a declared false pass** | Can only lower it | None. It has already happened |
+| **Effect on the chance of a false pass still standing** | Can only lower it | Lowers it, but only for errors that are found |
+
+**Proved, pending review.** A false pass can be declared only if the true results crossed the threshold while the average expected result was zero or less, or if some recorded result was better than the truth. So:
+
+`P(false pass declared) <= limit from sections 2 and 5 + P(a recorded result was better than the truth by then)`
+
+The second term is **not known**. Withdrawal does not reduce it. A false pass that still stands has the same first term, plus the chance of such an error that nobody has found.
 
 **The current code does not do this.** A stopped test can turn into a pass, a pass can appear after 400 trades, any error rate is accepted, results are typed in, and a loss beyond 4R breaks the file. None of it may be used as it stands.
 
@@ -251,44 +273,140 @@ A correction is any later finding that a recorded result was wrong, including on
 - **Batches are allowed,** because the rule is already frozen. Each bar file's hash is pushed before that file is scored.
 - **Prices:** as they were on the day, not rescaled.
 
-### Missing data
+### Absent bars are not missing data
 
-**Every scheduled day must be resolved before any later day is scored.** A resolved day is one of: traded and scored, no signal, unusable, or terminated.
+The vendor prints a one-minute bar only if a trade happened ([Databento](https://databento.com/docs/schemas/ohlcv)). So an absent bar has several possible meanings, and the bar file cannot tell them apart. **An absent bar is unresolved until evidence says otherwise.**
 
-| Situation | Treatment |
-|---|---|
-| Holiday or early close on the published calendar | Not a scheduled day |
-| Any gap found in the day's file | The day is **unresolved**. Start the recovery procedure |
-| Recovered in time | Score the day as normal |
-| Not recovered: an input at or before 9:30 CT is missing | No trade. Recorded as unusable |
-| Not recovered: data between an entry and its exit is missing | **Terminated.** No result is assumed, not even -4R |
-| Not recovered: the gap comes after the exit is certain | Score the day as normal |
-| Day later marked poor by the vendor | Scored as normal |
-| Revised file obtained for a scored day | The recorded result stays. If the revised one is lower, it is a correction (section 4) |
+An **absent interval** is one or more expected minutes in a row without a bar. Expected minutes come from the published calendar and trading hours.
 
-**Recovery procedure**
+| Class | Evidence required | Not enough |
+|---|---|---|
+| **Confirmed no-trade** | Proof that the feed was working and nothing traded: either unbroken exchange sequence numbers across the interval with no trade, or an exchange volume count that is the same before and after. The market must also have been open | An absent bar. An absent trade record from the same vendor, because its bars are [built from its trades](https://databento.com/docs/examples/basics-historical/custom-ohlcv), so both share one gap. A day marked "available" |
+| **Confirmed interruption** | An exchange status message or notice with start and end times that cover the interval. The vendor publishes [status records](https://databento.com/blog/status-schema-cme) for CME | News reports. Large price moves. Other markets halting |
+| **Confirmed vendor gap** | Proof that trades happened in the interval, or a vendor notice that names it | A day-level "degraded" flag, which does not say which minutes |
+| **Unresolved** | None. This is the starting class, and the class whenever evidence conflicts or covers only part of the interval | |
 
-1. Log the gap, with its date, minutes and file hash, before any result for that day is computed.
-2. Ask the same vendor for the same dataset, contract and date.
+- A second source may be used **to classify** an interval. It may never supply a price.
+- Each classification is logged with its evidence, source, time and file hash.
+- The needed records are extra data. Any purchase needs separate approval.
+
+**Treatment once confirmed.** In a no-trade minute the last price stands and volume is zero. In an interruption nothing can fill, and an exit waits for the first trade after it. Both match the frozen simulator. A vendor gap or an unresolved interval goes to recovery.
+
+**The simulator must not run on unclassified data.** It fills absent bars without warning. In particular, if the five minutes after a signal are all absent, it records no trade, and it can close a trade at the last price it saw. Both would turn lost data into a result.
+
+### Three places a gap can matter
+
+One interval can be in more than one of these.
+
+| Place | Meaning | For slot 1 |
+|---|---|---|
+| **Before entry** | An input the day's decision needs | Today's cash bars from 8:30 to 9:29 CT, and the prior cash close of the same contract |
+| **After entry** | Anything between the entry decision and a certain exit. It starts at the **decision**, not the fill | From 9:30 CT until the stop, or 14:59 CT |
+| **Indicator state** | An input that later days' decisions need | Cash highs and lows for 14 sessions, closes for 20 sessions, the last bar of each 15-minute block, the prices used at a contract change, and the previous day's volume by contract |
+
+A gap that touches **only** indicator state does not stop its own day from being scored, because that day's result is certain. It blocks every later day until the state is settled. A gap that touches none of the three is logged and blocks nothing. Each registration must list its strategy's inputs this way.
+
+### What was known at the decision, and what came later
+
+| Record | Contents | Use |
+|---|---|---|
+| **Decision record** | What the strategy could see at its decision time | Decides whether an entry was made |
+| **Later files** | Vendor files, notices, revisions and evidence received afterwards | Classify intervals, recover data and score results. Never used to add or remove an entry that the decision record settles |
+
+**The registration must choose one kind of decision record, and cannot change it:**
+
+- **Captured.** A live feed saved before each decision, with its own timestamps and hash. This needs a feed and software that do not exist yet.
+- **Reconstructed.** No live capture. The decision is what the frozen code gives on the market's own bars up to 9:29 CT, taken from later files. With this kind, nobody can show that an input was unavailable at the time.
+
+### No-entry rule
+
+**An entry may be skipped only because of something known at its decision time.** Everything else is recovered, or ends the test.
+
+| Condition at the decision time | Captured | Reconstructed |
+|---|---|---|
+| Holiday or early close on the published calendar | Not a scheduled day | Not a scheduled day |
+| A required input is absent from the capture and is not known by then to be a quiet minute or an interruption | **No entry.** Final, even if the data arrives later | Cannot be shown. Go to recovery |
+| Indicator state is unresolved | **No entry** until restored | Go to recovery. No later day is scored meanwhile |
+| Quiet minutes or an interruption, confirmed | Decide as the frozen code does | Decide as the frozen code does |
+
+- **An entry decision is never undone.** Missing outcome data cannot turn it into a no-trade day.
+- **An unfilled entry** counts as 0 only if the minutes in which it could have filled are all present or confirmed as quiet or interrupted.
+- **Days barred from entry** count toward the 5% limit on unusable days.
+
+### Recovery procedure
+
+It applies to every absent interval that touches one of the three places, unless the captured record already settled it as no entry.
+
+1. Log the interval, with its date, minutes and file hash, before any result for that day is computed.
+2. Ask the same vendor for the same dataset, contract and date. Gather classification evidence at the same time.
 3. Allow 30 calendar days from the logged gap. Log each request and the hash of each file received.
-4. Use the first file without the gap. Do not use another vendor, a typed price, an estimate or an assumed loss.
-5. If the time runs out, apply the table above. Nobody may shorten or extend the period.
+4. Use the first file without the gap. Do not use another vendor's prices, a typed price, an estimate or an assumed loss.
+5. Nobody may shorten or extend the period.
 
-**Why no assumed loss:** the unseen loss might have been worse than any figure chosen. Ending without a pass needs no guess about it. The earlier -4R rule is removed.
+| After recovery | Treatment |
+|---|---|
+| Recovered, or confirmed as quiet or interrupted | Score the day as normal |
+| Not resolved, before entry | Captured: already no entry. Reconstructed: **terminated**, because whether a trade was due is unknown |
+| Not resolved, after entry | **Fail** if surviving evidence proves it. Otherwise **terminated** |
+| Not resolved, indicator state only | The gap's own day stays scored. Captured: rebuild (below). Reconstructed: **terminated** before any later day is scored |
+| Day later marked poor by the vendor | Scored as normal, unless the notice names an interval that touches one of the three places. Then it is a possible correction |
+| Revised file obtained for a scored day | The recorded result stays. If the revised one differs, follow the correction rules (section 4) |
 
-**What this does not fix:** a day dropped for a gap before 9:30 CT still rests on the assumption that the gap had nothing to do with what followed.
+A termination uses its share permanently. Any retry follows section 3.
 
-**Why gaps cannot remove a trade:** today's data filter drops a day with more than 15 missing cash minutes, or one the vendor flags later, even if a trade had started. That uses information from after the decision.
+### When surviving evidence proves a fail
+
+Work out the **best result still possible** for the day, using only the surviving bars and the frozen exit rules, and assuming nothing about the lost minutes.
+
+- **Proved:** if even that best result breaks the -4R day limit or the -15R total, or leaves the average at zero or less at the end, record a **fail**. The row says "result unknown, at most X", and never gives X as the result.
+- **Not proved:** if any possible path avoids the fail, record what is known, say that the result is unknown, and end as **terminated**.
+
+*Example.* The running total is -14.5R. After a gap, the surviving bars show the price reaching the stop. The trade was stopped either inside the gap or then, so the best possible result is a full stop, about -1.05R. The total is at most -15.55R: a fail. At a running total of -10R, the same evidence proves nothing, so the test is terminated.
+
+### Restoring indicator state
+
+State is never typed in or estimated. There are two ways to restore it:
+
+1. **Recompute** it from complete bars, in order, after recovery. The hash of the restored state is logged.
+2. **Rebuild** it from 25 new complete sessions after the gap, as in the first warm-up. The history before the gap is dropped. No entry is allowed until it is done.
+
+- **No entry is allowed while required state is unresolved,** under either kind of decision record.
+- **Rebuilding is only for the captured kind,** where the gap is known at the time and the pause is fixed in advance. In the reconstructed kind the pause would depend on whether later files arrive, after the market has moved, so the test is terminated instead.
+- **A rebuild is costly.** Its 25 days are barred from entry. That is 5% of 500 scheduled days, so one rebuild delays any pass until about two years into the test.
+
+### What kind of rule each one is
+
+| Rule | Kind | What supports it, or what is missing |
+|---|---|---|
+| An absent bar is unresolved until shown otherwise | Operational policy | |
+| The evidence listed really does confirm a class | **Assumption** | A classification error can make a recorded result better than the truth. Sequence numbers and volume counts come from the same exchange feed and could be wrong together |
+| Skipping an entry on information known at the decision | **Proved, pending review** | The skip is in the information set, so the day's factor is 1 |
+| Captured records were not altered or started late | **Assumption** | Cannot be fully enforced |
+| Reconstructed decisions equal what a live user would have seen | **Not claimed** | A pass describes the rule on the vendor's bars, not live use |
+| Terminating instead of skipping, in the reconstructed kind | Operational policy | Removes the earlier assumption that gaps before 9:30 are unrelated to what followed |
+| Termination cannot add a false pass | **Proved, pending review** | It happens before any pass |
+| Termination alone gives the false-pass limit | **False** | The limit comes from section 2 and its assumptions |
+| No result is imputed | Operational policy | |
+| Best-possible-result test for a fail | Operational policy | It can only remove passes, so an error there costs power, not validity |
+| 30-day period, 25-session rebuild | Operational policy | The numbers are choices |
+| A rebuild pause fixed at the time of the gap | **Proved, pending review**, for the captured kind | Same reason as skipping |
+| Corrected fail and withdrawal | Operational policy | They do not undo a declared pass (section 4) |
+| Limits apply to the scored day | Policy that **the proof requires** | Score and proof use the same unit |
+| Best evidence sources, their cost and coverage | **Unresolved** | Needs a priced sample and approval |
+| Whether the whole scheme preserves the guarantee | **Unresolved** | Needs the independent review |
 
 ### Losses beyond 4R
 
-- **A day worse than -4R ends the test as a fail.** The true figure is recorded. Exactly -4R does not end it.
-- **Effect on the guarantee (proved, pending independent review):** losses between -4R and -5R need no correction. For losses beyond 5R, let `D` be a fixed cap on the running sum, over scored days, of the expected loss beyond 5R given `G_i`. The limit is then multiplied by at most `exp(0.2 x D)`. If the sum could exceed `D`, the chance of that must be added. If `D` were 0.5R, 2.5% would become about 2.8%. This replaces the figure in the audit.
+**Every limit here is on the scored day's total, the same unit as the score and the proof.**
+
+- **A day's total worse than -4R ends the test as a fail.** The true figure is recorded, if known. Exactly -4R does not end it.
+- **Effect on the guarantee (proved, pending independent review):** daily totals between -4R and -5R need no correction. For totals below -5R, let `D` be a fixed cap on the running sum, over scored days, of the expected daily loss beyond 5R given `G_i`. The limit is then multiplied by at most `exp(0.2 x D)`. If the sum could exceed `D`, the chance of that must be added. If `D` were 0.5R, 2.5% would become about 2.8%.
 - **`D` cannot be measured from this data.** The worst day in 2017-2022 was -1.1R, which says little about rare gaps.
+- **For a strategy with several trades a day,** ordinary losses can add up to -4R. That makes a fail more likely, but does not affect the proof.
 
 ## 6. The record
 
-Each scheduled day gets one row, traded or not. Gaps, recovery requests, corrections, withdrawals and outcomes get rows of their own. A day's row holds position, date, status, bar-file hash, strategy hash, scorer hash, side, entry, stop, exit, gross result, costs, result at adverse and severe costs, running total, score, outcome and the previous row's hash.
+Each scheduled day gets one row, traded or not. Absent intervals, classifications with their evidence, recovery requests, state restorations, corrections, withdrawals and outcomes get rows of their own. A day's row holds position, date, status, bar-file hash, strategy hash, scorer hash, side, entry, stop, exit, gross result, costs, result at adverse and severe costs, running total, score, outcome and the previous row's hash.
 
 ### Detecting a shortened log
 
@@ -311,7 +429,8 @@ A hash chain catches edits and gaps, but not rows cut from the end. Today `vault
 | Nobody rewrites the log, the closing records and GitHub history together | The owner controls all three. Only an outside timestamp would expose it |
 | No parallel tests are run in private and only the best registered or published | Nothing can detect them |
 | Sealed data was never opened elsewhere | The project's loader can refuse it. Another program could read it |
-| Vendor gaps before 9:30 CT do not depend on what happened later that day | The files arrive afterwards |
+| Absent intervals are classified correctly | The evidence may be wrong or incomplete |
+| A captured decision record was really saved before the decision | Its clock and files belong to the owner. An outside timestamp would help |
 | Real MNQ costs average no more than the assumed adverse costs | There is no MNQ data |
 | Every gap and every correction is reported | A gap nobody logs, or an error nobody reports, leaves no trace |
 | `D` is small | Rare losses cannot be measured in advance |
@@ -377,9 +496,9 @@ These come from the earlier synthetic run at threshold 40. **They are not estima
 | Condition | Direction |
 |---|---|
 | Days worse than -4R | Fewer passes, more fails |
-| Tests terminated for lost data | Fewer passes |
-| Voids and withdrawals after a correction | Fewer passes |
-| Over 5% unusable days | Fewer passes |
+| Tests terminated for unresolved data | Fewer passes. The size could be large |
+| Voids, withdrawals and corrected fails | Fewer passes |
+| Over 5% unusable days, including rebuilds | Fewer passes |
 | Voids for any other reason | Fewer passes |
 | Thresholds 80 and 160 | Fewer passes than at 40 |
 
@@ -444,13 +563,14 @@ The decisions are separate. Approving one does not imply another.
 |--:|---|---|
 | 1 | Owner accepts the narrow claim in section 2 and the label in section 7 | **Pending** |
 | 2 | A, B, C and the cap decided in writing | **A approved in principle. B, C and the cap pending** |
-| 3 | **Independent review** of the information set, daily aggregation, loss correction and terminal-outcome rules, by someone other than the assistant that wrote them | **Not started** |
+| 3 | **Independent review** of the information set, daily aggregation, loss correction, terminal-outcome rules and data rules, by someone other than the assistant that wrote them | **Not started** |
 | 4 | The unresolved questions near the top settled in writing, or accepted as limits | **Open** |
 | 5 | Scorer built to sections 3 to 6, with the audit's tests passing, updated for this draft | **Not started, needs approval** |
 | 6 | Full-protocol simulation of false passes and pass odds, on synthetic numbers | **Not started, needs approval** |
 | 7 | Warm-up check: 25 sessions give the same signals as full history on 2013-2022 bars | **Not started, needs approval** |
-| 8 | Data source, price and a sample proving the format matches | **Not started, needs approval** |
+| 8 | Data source and classification evidence: price, coverage and a sample proving the format matches | **Not started, needs approval** |
 | 9 | Look-alike correlations on record for the exact settings | **Incomplete** |
-| 10 | Registration text approved, then pushed before the first scored day | **Not started, needs approval** |
+| 10 | Decision record chosen: captured or reconstructed | **Pending** |
+| 11 | Registration text approved, then pushed before the first scored day | **Not started, needs approval** |
 
 **Stopping is a valid choice at every line.**
