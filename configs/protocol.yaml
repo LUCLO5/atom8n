@@ -1,0 +1,50 @@
+# FROZEN before any strategy was run on real data. Changing this file changes its hash, which
+# starts a new ledger generation; it never rewrites an old result.
+version: 1
+frozen_on: "2026-12-21"
+seed: 20261221
+partitions:
+  train:      ["2013-01-01", "2018-12-31"]
+  validation: ["2019-01-01", "2022-12-31"]
+  holdout:    ["2023-01-01", "2026-12-18"]   # opened once, only for candidates that clear every pre-holdout gate
+purge_days: 1          # all trades are intraday and flat by the close, so labels never overlap a split; one extra day is dropped
+walk_forward:
+  train_years: 4
+  first_test_year: 2017
+  last_test_year: 2022
+  select_by: t_stat    # mean net R per day divided by its standard error, on the training window only
+budget:
+  max_configs: 150     # hard ceiling on trials. No additions after results are seen
+  bootstrap: 2000
+  mc_paths: 4000
+  random_benchmark: 200
+pricing:
+  reference_price: 28000   # trades are rescaled to today's index level so costs and contract size are what you would face now
+  root: MNQ
+gates:
+  pre_holdout:                       # judged on walk-forward out-of-sample trades, 2017-2022
+    min_trades: 200
+    mean_net_r_ci95_low_above: 0.0
+    profit_factor_min: 1.10
+    adverse_cost_mean_r_above: 0.0
+    deflated_sharpe_min: 0.95        # N = every configuration ever tried
+    spa_p_max: 0.10                  # family-wise test across the whole library
+    positive_year_share_min: 0.60
+    worst_regime_mean_r_above: -0.10
+    neighbour_positive_share_min: 0.60
+    random_direction_p_max: 0.05
+  holdout:
+    min_trades: 100
+    mean_net_r_ci90_low_above: 0.0
+    profit_factor_min: 1.05
+    adverse_cost_mean_r_above: 0.0
+  account:                           # judged on out-of-sample trades with the frozen size
+    pass_probability_min: 0.60
+    failure_probability_max: 0.35
+    adverse_pass_probability_min: 0.50
+    pass_edge_over_no_edge_min: 0.10
+account_simulation:
+  eval_horizon_days: 250
+  funded_horizon_days: 250
+  block_days: 5
+  risk_grid: [100, 150, 200, 250, 300, 400]   # dollars per trade; chosen on walk-forward data, never on the holdout

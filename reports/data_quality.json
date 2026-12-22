@@ -1,0 +1,351 @@
+{
+ "rows_raw": 6512647,
+ "spread_rows_excluded": 536352,
+ "out_of_order_rows": 0,
+ "duplicate_rows": 0,
+ "invalid_rows": 0,
+ "rows_in_maintenance_hour": 9871,
+ "rows_clean": 5966424,
+ "dataset": "GLBX.MDP3",
+ "schema": "ohlcv-1m",
+ "symbols": [
+  "NQ.FUT"
+ ],
+ "archive_sha256": "842ca545e64a0b64eb3ca69084bb2e04bc66cd5cb3d79df912c8dc3367b71165",
+ "degraded_dates": [
+  "2014-06-11",
+  "2014-06-12",
+  "2014-06-13",
+  "2014-06-15",
+  "2014-09-22",
+  "2014-09-23",
+  "2014-09-24",
+  "2014-09-25",
+  "2017-11-13",
+  "2018-10-21",
+  "2019-01-15",
+  "2019-02-22",
+  "2019-03-13",
+  "2019-03-26",
+  "2020-02-27",
+  "2020-02-28",
+  "2020-05-05",
+  "2020-06-30",
+  "2020-07-01",
+  "2021-12-05",
+  "2022-01-02",
+  "2022-11-06",
+  "2024-09-18",
+  "2025-09-17",
+  "2025-09-24",
+  "2025-11-28",
+  "2026-01-31",
+  "2026-03-15",
+  "2026-03-16",
+  "2026-03-21",
+  "2026-04-10",
+  "2026-05-24",
+  "2026-11-01",
+  "2026-11-08",
+  "2026-11-15",
+  "2026-11-22"
+ ],
+ "first_date": "2013-01-03",
+ "last_date": "2026-12-18",
+ "sessions": 3593,
+ "tradable_sessions": 3452,
+ "excluded": {
+  "holiday_or_early_close": 115,
+  "vendor_degraded": 17,
+  "over_15_missing_cash_minutes": 2
+ },
+ "missing_cash_minutes_on_tradable_days": 56,
+ "rolls": [
+  {
+   "date": "2013-03-11",
+   "from": "NQH3",
+   "to": "NQM3"
+  },
+  {
+   "date": "2013-06-17",
+   "from": "NQM3",
+   "to": "NQU3"
+  },
+  {
+   "date": "2013-09-16",
+   "from": "NQU3",
+   "to": "NQZ3"
+  },
+  {
+   "date": "2013-12-16",
+   "from": "NQZ3",
+   "to": "NQH4"
+  },
+  {
+   "date": "2014-03-17",
+   "from": "NQH4",
+   "to": "NQM4"
+  },
+  {
+   "date": "2014-06-17",
+   "from": "NQM4",
+   "to": "NQU4"
+  },
+  {
+   "date": "2014-09-15",
+   "from": "NQU4",
+   "to": "NQZ4"
+  },
+  {
+   "date": "2014-12-15",
+   "from": "NQZ4",
+   "to": "NQH5"
+  },
+  {
+   "date": "2015-03-16",
+   "from": "NQH5",
+   "to": "NQM5"
+  },
+  {
+   "date": "2015-06-15",
+   "from": "NQM5",
+   "to": "NQU5"
+  },
+  {
+   "date": "2015-09-14",
+   "from": "NQU5",
+   "to": "NQZ5"
+  },
+  {
+   "date": "2015-12-14",
+   "from": "NQZ5",
+   "to": "NQH6"
+  },
+  {
+   "date": "2016-03-14",
+   "from": "NQH6",
+   "to": "NQM6"
+  },
+  {
+   "date": "2016-06-13",
+   "from": "NQM6",
+   "to": "NQU6"
+  },
+  {
+   "date": "2016-09-12",
+   "from": "NQU6",
+   "to": "NQZ6"
+  },
+  {
+   "date": "2016-12-12",
+   "from": "NQZ6",
+   "to": "NQH7"
+  },
+  {
+   "date": "2017-03-13",
+   "from": "NQH7",
+   "to": "NQM7"
+  },
+  {
+   "date": "2017-06-12",
+   "from": "NQM7",
+   "to": "NQU7"
+  },
+  {
+   "date": "2017-09-11",
+   "from": "NQU7",
+   "to": "NQZ7"
+  },
+  {
+   "date": "2017-12-11",
+   "from": "NQZ7",
+   "to": "NQH8"
+  },
+  {
+   "date": "2018-03-12",
+   "from": "NQH8",
+   "to": "NQM8"
+  },
+  {
+   "date": "2018-06-11",
+   "from": "NQM8",
+   "to": "NQU8"
+  },
+  {
+   "date": "2018-09-17",
+   "from": "NQU8",
+   "to": "NQZ8"
+  },
+  {
+   "date": "2018-12-17",
+   "from": "NQZ8",
+   "to": "NQH9"
+  },
+  {
+   "date": "2019-03-11",
+   "from": "NQH9",
+   "to": "NQM9"
+  },
+  {
+   "date": "2019-06-17",
+   "from": "NQM9",
+   "to": "NQU9"
+  },
+  {
+   "date": "2019-09-16",
+   "from": "NQU9",
+   "to": "NQZ9"
+  },
+  {
+   "date": "2019-12-16",
+   "from": "NQZ9",
+   "to": "NQH0"
+  },
+  {
+   "date": "2020-03-17",
+   "from": "NQH0",
+   "to": "NQM0"
+  },
+  {
+   "date": "2020-06-16",
+   "from": "NQM0",
+   "to": "NQU0"
+  },
+  {
+   "date": "2020-09-15",
+   "from": "NQU0",
+   "to": "NQZ0"
+  },
+  {
+   "date": "2020-12-15",
+   "from": "NQZ0",
+   "to": "NQH1"
+  },
+  {
+   "date": "2021-03-16",
+   "from": "NQH1",
+   "to": "NQM1"
+  },
+  {
+   "date": "2021-06-15",
+   "from": "NQM1",
+   "to": "NQU1"
+  },
+  {
+   "date": "2021-09-14",
+   "from": "NQU1",
+   "to": "NQZ1"
+  },
+  {
+   "date": "2021-12-13",
+   "from": "NQZ1",
+   "to": "NQH2"
+  },
+  {
+   "date": "2022-03-15",
+   "from": "NQH2",
+   "to": "NQM2"
+  },
+  {
+   "date": "2022-06-14",
+   "from": "NQM2",
+   "to": "NQU2"
+  },
+  {
+   "date": "2022-09-13",
+   "from": "NQU2",
+   "to": "NQZ2"
+  },
+  {
+   "date": "2022-12-13",
+   "from": "NQZ2",
+   "to": "NQH3"
+  },
+  {
+   "date": "2023-03-14",
+   "from": "NQH3",
+   "to": "NQM3"
+  },
+  {
+   "date": "2023-06-13",
+   "from": "NQM3",
+   "to": "NQU3"
+  },
+  {
+   "date": "2023-09-12",
+   "from": "NQU3",
+   "to": "NQZ3"
+  },
+  {
+   "date": "2023-12-12",
+   "from": "NQZ3",
+   "to": "NQH4"
+  },
+  {
+   "date": "2024-03-12",
+   "from": "NQH4",
+   "to": "NQM4"
+  },
+  {
+   "date": "2024-06-18",
+   "from": "NQM4",
+   "to": "NQU4"
+  },
+  {
+   "date": "2024-09-17",
+   "from": "NQU4",
+   "to": "NQZ4"
+  },
+  {
+   "date": "2024-12-18",
+   "from": "NQZ4",
+   "to": "NQH5"
+  },
+  {
+   "date": "2025-03-19",
+   "from": "NQH5",
+   "to": "NQM5"
+  },
+  {
+   "date": "2025-06-17",
+   "from": "NQM5",
+   "to": "NQU5"
+  },
+  {
+   "date": "2025-09-17",
+   "from": "NQU5",
+   "to": "NQZ5"
+  },
+  {
+   "date": "2025-12-16",
+   "from": "NQZ5",
+   "to": "NQH6"
+  },
+  {
+   "date": "2026-03-17",
+   "from": "NQH6",
+   "to": "NQM6"
+  },
+  {
+   "date": "2026-06-16",
+   "from": "NQM6",
+   "to": "NQU6"
+  },
+  {
+   "date": "2026-09-15",
+   "from": "NQU6",
+   "to": "NQZ6"
+  },
+  {
+   "date": "2026-12-15",
+   "from": "NQZ6",
+   "to": "NQH7"
+  }
+ ],
+ "instruments_present": [
+  "NQ"
+ ],
+ "mnq_present": false,
+ "data_type": "OHLCV bars only: no trades, quotes or order book",
+ "sessions_sha256": "2da58d389fa560046cecbacb7432bf776e48ce9f11efad466f1d53668afd06fa"
+}

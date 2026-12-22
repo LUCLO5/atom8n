@@ -1,0 +1,77 @@
+# LucidPro 50K rules. Every rule carries a source and a verification status.
+# status: VERIFIED   = stated on an official Lucid page
+#         UNVERIFIED = official text missing or ambiguous; the value is a conservative assumption.
+# Any UNVERIFIED rule blocks live deployment (see atom8n.live.live_gate).
+name: LucidPro 50K
+retrieved: "2026-12-21"
+start_balance: 50000
+rules:
+  profit_target: {value: 3000, status: VERIFIED, source: eval}
+  max_loss_limit: {value: 2000, status: VERIFIED, source: eval}
+  drawdown_type: {value: eod_trailing, status: VERIFIED, source: drawdown}
+  initial_trail_balance: {value: 52100, status: VERIFIED, source: drawdown}
+  locked_floor: {value: 50100, status: VERIFIED, source: drawdown}
+  mll_counts_unrealized:
+    value: true
+    status: UNVERIFIED
+    source: drawdown
+    note: Page says a breach occurs when the account balance reaches the MLL. It does not say whether open losses count. We assume they do (worst case).
+  daily_loss_limit_enabled:
+    value: true
+    status: VERIFIED
+    source: customization
+    note: Chosen at checkout and fixed for the life of the account. ON is cheaper. Set false if you buy without it.
+  daily_loss_limit: {value: 1200, status: VERIFIED, source: dll}
+  daily_loss_limit_is_soft: {value: true, status: VERIFIED, source: dll}
+  scaling_dll_fraction: {value: 0.60, status: VERIFIED, source: dll, note: "After an EOD close above 52,100 the DLL becomes 60% of peak EOD profit and only rises."}
+  dll_counts_unrealized: {value: true, status: UNVERIFIED, source: dll, note: Page is silent. Conservative assumption.}
+  min_trading_days_eval: {value: 0, status: VERIFIED, source: eval, note: The page lists passing in one day as a feature.}
+  consistency_eval: {value: null, status: VERIFIED, source: consistency, note: Requirement applies only during the funded stage.}
+  consistency_funded: {value: 0.40, status: VERIFIED, source: consistency}
+  max_minis: {value: 4, status: VERIFIED, source: eval}
+  max_micros: {value: 40, status: VERIFIED, source: eval}
+  micros_per_mini: {value: 10, status: VERIFIED, source: eval}
+  news_trading_allowed: {value: true, status: VERIFIED, source: permitted, note: Prohibition applies to LucidDaily only.}
+  flatten_time_ct: {value: "15:45", status: VERIFIED, source: times, note: 4:45 PM Eastern; open positions are auto-closed and that is not a breach.}
+  session_open_ct: {value: "17:00", status: VERIFIED, source: times}
+  automation_allowed: {value: true, status: VERIFIED, source: permitted}
+  hft_prohibited: {value: true, status: VERIFIED, source: hft}
+  microscalp_seconds: {value: 5, status: VERIFIED, source: microscalping, note: Flagged when over 50% of profit comes from trades held 5 seconds or less.}
+  inactivity_days: {value: 30, status: VERIFIED, source: inactivity}
+  hedging_prohibited: {value: true, status: VERIFIED, source: hedging, note: Long NQ and short MNQ in one account is permitted by the page; this system forbids it anyway.}
+  payout_buffer_balance: {value: 52100, status: VERIFIED, source: payouts}
+  payout_min_cycle_profit: {value: 500, status: VERIFIED, source: payouts}
+  payout_min_request: {value: 500, status: VERIFIED, source: payouts}
+  payout_caps:
+    value: [2000, 2500]
+    status: UNVERIFIED
+    source: payouts
+    note: The payouts page lists caps of 2,000 then 2,500, but the funded-account page advertises no simulated payout caps. We use the caps.
+  payout_split: {value: 0.90, status: VERIFIED, source: payouts}
+  commission_per_side: {value: {NQ: 1.75, MNQ: 0.50}, status: VERIFIED, source: commissions}
+  commission_includes_exchange_fees:
+    value: true
+    status: UNVERIFIED
+    source: commissions
+    note: The page does not say. The adverse and severe cost scenarios add exchange fees on top.
+  evaluation_price: {value: null, status: UNVERIFIED, source: fees, note: No dollar price in the official pages we could read.}
+  reset_price: {value: null, status: UNVERIFIED, source: fees}
+  api_access: {value: null, status: UNVERIFIED, source: platforms, note: "The platforms page lists NinjaTrader, Tradovate, TradingView (CQG) and several Rithmic front ends. It says nothing about direct API access."}
+sources:
+  eval: https://support.lucidtrading.com/en/articles/12890029-lucidpro-evaluation-account
+  drawdown: https://support.lucidtrading.com/en/articles/12890136-lucidpro-drawdown
+  dll: https://support.lucidtrading.com/en/articles/12890122-lucidpro-daily-loss-limit
+  customization: https://support.lucidtrading.com/en/articles/16226068-lucidpro-customization
+  funded: https://support.lucidtrading.com/en/articles/12890069-lucidpro-funded-account
+  payouts: https://support.lucidtrading.com/en/articles/12890092-lucidpro-payouts
+  consistency: https://support.lucidtrading.com/en/articles/12890109-lucidpro-consistency-percentage
+  permitted: https://support.lucidtrading.com/en/articles/11404728-permitted-activities
+  times: https://support.lucidtrading.com/en/articles/11404729-allowed-trading-times
+  hft: https://support.lucidtrading.com/en/articles/11404736-prohibited-high-frequency-trading
+  microscalping: https://support.lucidtrading.com/en/articles/11404742-prohibited-microscalping
+  hedging: https://support.lucidtrading.com/en/articles/11404734-prohibited-hedging
+  inactivity: https://support.lucidtrading.com/en/articles/11404632-inactivity-policy
+  commissions: https://support.lucidtrading.com/en/articles/11508978-approved-products-and-commissions
+  fees: https://support.lucidtrading.com/en/articles/11404620-simulated-account-fees
+  platforms: https://support.lucidtrading.com/en/articles/11404614-supported-platforms
+  integrity: https://support.lucidtrading.com/en/articles/11404732-trade-with-integrity
