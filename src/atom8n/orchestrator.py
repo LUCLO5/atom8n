@@ -25,7 +25,7 @@ from .strategies import LIBRARIES, REGISTRY, Strategy
 RESEARCH = ROOT / "research"
 RESULTS = {1: ROOT / "reports" / "results", 2: ROOT / "reports" / "results_v2"}
 PROTOCOLS = {1: "protocol.yaml", 2: "protocol_v2.yaml"}
-SIM_VERSION = 2  # bump when trade generation changes; old ledger rows stay. See docs/AMENDMENTS.md
+SIM_VERSION = 3  # bump when trade generation changes; old ledger rows stay. See docs/AMENDMENTS.md
 
 
 def now() -> str:

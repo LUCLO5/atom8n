@@ -95,8 +95,10 @@ def _run(a: argparse.Namespace) -> int:
 
         R = Research(version=a.protocol)
         if a.cmd == "report":
-            from .reporting import build
-
+            if a.protocol == 1:
+                from .reporting import build
+            else:
+                from .reporting_v2 import build
             print(json.dumps(build(R), indent=1))
         elif a.action == "run":
             print(f"{R.run_trials()} new trials, {R.run_judgements(a.limit, a.rejudge, a.jobs)} new verdicts. Finished; nothing is left running.")
@@ -110,7 +112,7 @@ def _run(a: argparse.Namespace) -> int:
     if a.cmd == "live":
         from .live import live_gate
 
-        p = ROOT / "reports" / "results" / f"{a.strategy}.json"
+        p = ROOT / "reports" / ("results" if st in LIBRARIES[1] else "results_v2") / f"{a.strategy}.json"
         print("Live trading refused:")
         for b in live_gate(json.loads(p.read_text()) if p.exists() else None, RuleSet.load()):
             print(f"  - {b}")

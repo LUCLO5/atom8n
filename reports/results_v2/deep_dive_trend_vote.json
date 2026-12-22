@@ -1,0 +1,212 @@
+{
+ "strategy": "trend_vote",
+ "trades": 516,
+ "mean_r": 0.2594865793865038,
+ "t_stat": 3.6723063344695412,
+ "sharpe": 1.5122714995243594,
+ "mean_r_without_best": {
+  "5": 0.1928120996080734,
+  "10": 0.14085752351112676,
+  "20": 0.07087405035062386
+ },
+ "share_of_profit_from_best_10": 0.4676883603366772,
+ "latency_minutes": {
+  "0": 0.2594865793865038,
+  "1": 0.24045323241197702,
+  "2": 0.24212061488518039,
+  "5": 0.2292344841364834,
+  "10": 0.24206734988072431
+ },
+ "2013_2016_in_sample_mean_r": 0.02518294575416015,
+ "most_similar_v1": [
+  {
+   "correlation": 0.5400066873359143,
+   "shared_days": 435,
+   "strategy": "trend_aligned_orb",
+   "params": {
+    "ma": 20,
+    "long_only": false
+   }
+  },
+  {
+   "correlation": 0.5211199059804038,
+   "shared_days": 322,
+   "strategy": "opening_drive",
+   "params": {
+    "minutes": 60,
+    "drive_atr": 0.15,
+    "stop_atr": 0.35
+   }
+  },
+  {
+   "correlation": 0.49693079408660984,
+   "shared_days": 406,
+   "strategy": "trend_aligned_orb",
+   "params": {
+    "ma": 50,
+    "long_only": false
+   }
+  }
+ ],
+ "deflated_sharpe_registered": 0.12675779133370407,
+ "deflated_sharpe_if_trials_were_pure_noise": 0.7868232825380019,
+ "spa_p": 0.029,
+ "one_mnq_stop_dollars": {
+  "10": 113.11397830535361,
+  "50": 201.39889187391282,
+  "90": 403.0844337975988,
+  "100": 1103.847038338973
+ },
+ "one_mnq": {
+  "125d_baseline": {
+   "p_pass": 0.32575,
+   "p_fail_effective": 0.075,
+   "p_unresolved": 0.59925,
+   "days_to_pass": {
+    "p10": 39.20000000000002,
+    "median": 82.0,
+    "p90": 116.0
+   }
+  },
+  "125d_adverse": {
+   "p_pass": 0.281,
+   "p_fail_effective": 0.0995,
+   "p_unresolved": 0.6195,
+   "days_to_pass": {
+    "p10": 39.0,
+    "median": 82.0,
+    "p90": 116.0
+   }
+  },
+  "125d_severe": {
+   "p_pass": 0.234,
+   "p_fail_effective": 0.1475,
+   "p_unresolved": 0.6185,
+   "days_to_pass": {
+    "p10": 39.0,
+    "median": 82.0,
+    "p90": 117.0
+   }
+  },
+  "125d_no_edge": {
+   "p_pass": 0.11625,
+   "p_fail_effective": 0.40725,
+   "p_unresolved": 0.4765,
+   "days_to_pass": {
+    "p10": 36.0,
+    "median": 78.0,
+    "p90": 117.0
+   }
+  },
+  "125d_half_edge": {
+   "p_pass": 0.205,
+   "p_fail_effective": 0.20825,
+   "p_unresolved": 0.58675,
+   "days_to_pass": {
+    "p10": 39.0,
+    "median": 82.0,
+    "p90": 115.0
+   }
+  },
+  "250d_baseline": {
+   "p_pass": 0.66875,
+   "p_fail_effective": 0.155,
+   "p_unresolved": 0.17625,
+   "days_to_pass": {
+    "p10": 55.0,
+    "median": 129.0,
+    "p90": 215.0
+   }
+  },
+  "250d_adverse": {
+   "p_pass": 0.58,
+   "p_fail_effective": 0.2125,
+   "p_unresolved": 0.2075,
+   "days_to_pass": {
+    "p10": 56.0,
+    "median": 132.5,
+    "p90": 217.0
+   }
+  },
+  "250d_severe": {
+   "p_pass": 0.486,
+   "p_fail_effective": 0.29575,
+   "p_unresolved": 0.21825,
+   "days_to_pass": {
+    "p10": 56.0,
+    "median": 133.0,
+    "p90": 222.0
+   }
+  },
+  "250d_no_edge": {
+   "p_pass": 0.21275,
+   "p_fail_effective": 0.65775,
+   "p_unresolved": 0.1295,
+   "days_to_pass": {
+    "p10": 50.0,
+    "median": 123.0,
+    "p90": 217.0
+   }
+  },
+  "250d_half_edge": {
+   "p_pass": 0.414,
+   "p_fail_effective": 0.3915,
+   "p_unresolved": 0.1945,
+   "days_to_pass": {
+    "p10": 55.0,
+    "median": 132.0,
+    "p90": 218.0
+   }
+  },
+  "500d_baseline": {
+   "p_pass": 0.81875,
+   "p_fail_effective": 0.175,
+   "p_unresolved": 0.00625,
+   "days_to_pass": {
+    "p10": 58.0,
+    "median": 146.0,
+    "p90": 301.0
+   }
+  },
+  "500d_adverse": {
+   "p_pass": 0.744,
+   "p_fail_effective": 0.243,
+   "p_unresolved": 0.013,
+   "days_to_pass": {
+    "p10": 60.5,
+    "median": 155.0,
+    "p90": 316.5
+   }
+  },
+  "500d_severe": {
+   "p_pass": 0.63175,
+   "p_fail_effective": 0.35425,
+   "p_unresolved": 0.014,
+   "days_to_pass": {
+    "p10": 62.60000000000002,
+    "median": 157.0,
+    "p90": 318.4000000000001
+   }
+  },
+  "500d_no_edge": {
+   "p_pass": 0.25275,
+   "p_fail_effective": 0.74025,
+   "p_unresolved": 0.007,
+   "days_to_pass": {
+    "p10": 57.0,
+    "median": 141.0,
+    "p90": 304.0
+   }
+  },
+  "500d_half_edge": {
+   "p_pass": 0.52775,
+   "p_fail_effective": 0.45625,
+   "p_unresolved": 0.016,
+   "days_to_pass": {
+    "p10": 60.0,
+    "median": 156.0,
+    "p90": 315.0
+   }
+  }
+ }
+}

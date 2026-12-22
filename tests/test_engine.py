@@ -202,3 +202,17 @@ def test_no_signal_while_the_market_is_halted():
     for a in (s.o, s.h, s.l, s.c):
         a[r, RTH_OPEN + 10 : RTH_OPEN + 20] = np.nan
     assert r not in st.generate(s, Features(s), p).intents["row"]
+
+
+def test_exit_during_a_halt_waits_for_the_next_print():
+    """Regression: the 15:15-15:30 CT halt. Both simulators must exit at the reopening price."""
+    s = synthetic(3, seed=6)
+    a, z = slot(15, 15), slot(15, 30)
+    for x in (s.o, s.h, s.l, s.c):
+        x[1, a:z] = np.nan
+    s.o[1, z] += 5
+    s.h[1, z] = max(s.h[1, z], s.o[1, z])
+    c = s.c[1, slot(14, 59)]
+    x = intents([1], slot(14, 59), 1, c, c - 5000, exit_slot=slot(15, 20))
+    t = simulate(s, Signals(x))[0]
+    assert t["exit"] == s.o[1, z] and t["out_slot"] == z
