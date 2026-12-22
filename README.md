@@ -6,6 +6,8 @@ A research, backtesting and paper-trading system for NQ and MNQ futures under th
 
 | | |
 |---|---|
+| [Dashboard](DASHBOARD.md) | Protected strategies, leaders, champions, data and trial counts |
+| [SAFETY](SAFETY/README.md) | The three protected strategies, with their own code |
 | [Round 3](reports/ROUND_3.md) | LucidDirect against LucidPro, payout odds, and why the search stopped |
 | [Round 2](reports/NEW_STRATEGY_RESEARCH.md) | 46 strategies and the trend committee |
 | [Strategy comparison](reports/STRATEGY_COMPARISON.md) | Rounds 1 and 2 side by side |
@@ -69,6 +71,9 @@ About 15 minutes on two cores. Seeds are fixed, so numbers match. This covers ro
 | | |
 |---|---|
 | [Rules audit](docs/RULES_AUDIT.md) | Official rules against our assumptions and preferences |
+| [The research vault](docs/VAULT.md) | How bounded rounds, ranking and champions work |
+| [Statistics audit](docs/STATISTICS_AUDIT.md) | What each test assumes, and one defect corrected |
+| [Trend Committee versions](research/prospective/TREND_COMMITTEE.md) | Every version on record, and an [evaluation plan](research/prospective/EVALUATION_PLAN.md) |
 | [Leakage audit](docs/LEAKAGE_AUDIT.md) | Ten risks and what guards each |
 | [Blind-testing protocol](docs/BLIND_TESTING_PROTOCOL.md) | Data periods, the seal, and registration |
 | [LucidPro rules](docs/RULES.md) | Every rule, its official source, and what is unverified |

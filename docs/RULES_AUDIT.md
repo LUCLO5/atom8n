@@ -61,3 +61,17 @@ Each blocks live trading until Lucid confirms it.
 - Payout caps. Lucid's payout and account pages disagree. We apply the caps.
 - Prices. Taken from reviewers who read Lucid's pricing cards, because the pages we could read show none. We use undiscounted prices.
 - Whether commissions include exchange fees. Adverse costs add them.
+
+## Added on 2026-12-22
+
+| Item | Finding |
+|---|---|
+| Activation fee | None from evaluation to funded, by [Lucid's fees page](https://support.lucidtrading.com/en/articles/11404620-simulated-account-fees) |
+| Resets | Not used. Every attempt is a new full-price purchase, which is the dearer assumption on Pro |
+| Rule version | Every new result carries the account name, reading date and a hash of the rule file |
+| Account drawdown | Now recorded: the largest fall from an account's peak, payouts not counted as losses |
+| Uncertainty | Published intervals covered simulation noise only. See the [statistics audit](STATISTICS_AUDIT.md) |
+| Inactivity | Modelled as 21 trading days without a trade, for Lucid's 30 calendar days |
+| Left out | Taxes, platform fees and data fees |
+
+No rule value was changed. The simulator still gives every earlier payout figure exactly.

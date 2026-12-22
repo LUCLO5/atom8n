@@ -1,0 +1,26 @@
+id: trend_committee_capped_child_001
+parent: safety:trend_committee_capped_2r
+root: trend_committee_capped_2r
+experiment: EXP-503
+hypothesis: A smaller stop means smaller dollar losses with one contract, which cannot be cut in half.
+expected_effect: Smaller account drawdowns; a lower win rate.
+change: Cut the stop distance to 75%. The 2R target is rebuilt from the new stop.
+search_space:
+  stop_scale:
+  - 0.75
+  target_r:
+  - 2.0
+settings: 1
+trial_budget: 1
+seed: 20261223
+parent_params: null
+inherits:
+  function: vote_bounded
+  base_params:
+    target_r: 2.0
+  earlier_changes: []
+hashes:
+  signature: caaecec5b210b84e
+  parent: cb46216a34ed11b8075c7e52d7216cc76b0e0bef2370a7cfa019bf17e1e7f0a3
+  config: 2f9c2f19af233815
+  changes_code: ca9f809380e2e7c91e9fd660dc6fb2df7d7c48e2cc0a0ce267457bfab4b2e1f7

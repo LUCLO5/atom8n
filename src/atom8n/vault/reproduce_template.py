@@ -35,7 +35,14 @@ NUM = ("side", "in_slot", "out_slot", "entry", "exit", "risk", "gross", "mae")
 
 
 def trades(s, f, p):
-    return simulate(s, ST.generate(s, f, p), ST.max_trades)
+    if "base_params" not in SPEC:
+        return simulate(s, ST.generate(s, f, p), ST.max_trades)
+    from atom8n.vault import mutate  # a descendant: the base strategy, then each recorded change in order
+
+    sig = ST.generate(s, f, SPEC["base_params"])
+    for step in [*SPEC["chain"], p]:
+        sig = mutate.apply(sig, s, f, step)
+    return simulate(s, sig, ST.max_trades)
 
 
 def synthetic():

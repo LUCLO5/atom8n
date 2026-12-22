@@ -1,0 +1,758 @@
+{
+ "status": "READ-ONLY LIST. No version has been chosen",
+ "all_results": "SIMULATED",
+ "versions": [
+  {
+   "version": "TC-1 original",
+   "description": "All five readings agree at 9:30 CT. No target",
+   "function": "trend_vote",
+   "setting": {
+    "votes": 5,
+    "time": "9:30"
+   },
+   "settings_behind_the_results": {
+    "2017": {
+     "votes": 5,
+     "time": "9:30"
+    },
+    "2018": {
+     "votes": 5,
+     "time": "9:30"
+    },
+    "2019": {
+     "votes": 5,
+     "time": "9:30"
+    },
+    "2020": {
+     "votes": 5,
+     "time": "9:30"
+    },
+    "2021": {
+     "votes": 5,
+     "time": "9:30"
+    },
+    "2022": {
+     "votes": 5,
+     "time": "9:30"
+    }
+   },
+   "protected": "SAFETY/trend_committee_original",
+   "hash": "f67c830b6cd2eb8425b2f4b9b7a134a8234a1821a6a9f2fb06cbffb3d952b427",
+   "function_hash": "0b7a69dc54dd7847",
+   "source_commit": "7731590753eb02b78554c847d0b9e1c5ba4bea38",
+   "experiment": "EXP-300",
+   "historical": {
+    "trades": 516,
+    "mean_r": 0.2594865793865038,
+    "ci95": [
+     0.1344906524331756,
+     0.3961468380538404
+    ],
+    "profit_factor": 1.5083623333711598,
+    "sharpe_daily": 1.5122714995243594,
+    "max_dd_r": 16.451945499313645,
+    "max_dd_dollars": 3467.092450187019
+   },
+   "accounts": {
+    "direct": {
+     "p_pass": null,
+     "p_payout": 0.6635,
+     "p_payout_90": [
+      0.4411208867409397,
+      0.8858791132590602
+     ],
+     "p_lost": 0.3175,
+     "net": 1492.0,
+     "net_90": [
+      25.587216329660123,
+      2958.41278367034
+     ],
+     "net_adverse": 1183.975,
+     "net_half_edge": 143.35,
+     "drawdown": {
+      "median": 2531.445339813705,
+      "p90": 4159.9863733961465,
+      "p95": 4816.163669209457
+     },
+     "days_to_payout": {
+      "p10": 137.0,
+      "median": 295.0,
+      "p90": 548.7000000000003
+     }
+    },
+    "pro": {
+     "p_pass": 0.7095,
+     "p_payout": 0.5035,
+     "p_payout_90": [
+      0.27646184853789424,
+      0.7305381514621057
+     ],
+     "p_lost": 0.496,
+     "net": 3148.4459620670896,
+     "net_90": [
+      556.1955100191403,
+      5740.696414115038
+     ],
+     "net_adverse": 2560.1686947396142,
+     "net_half_edge": 665.0137221772709,
+     "drawdown": {
+      "median": 2000.0,
+      "p90": 3385.9688840634108,
+      "p95": 3959.3802673218893
+     },
+     "days_to_payout": {
+      "p10": 105.0,
+      "median": 206.0,
+      "p90": 361.0
+     }
+    }
+   },
+   "gates_missed": {
+    "direct": [
+     "deflated Sharpe probability: 0.087, needs 0.95"
+    ],
+    "pro": [
+     "deflated Sharpe probability: 0.087, needs 0.95",
+     "P(payout): 0.503, needs 0.6",
+     "P(account lost before payout): 0.496, needs 0.35",
+     "P(payout) at adverse costs: 0.452, needs 0.5"
+    ]
+   },
+   "trials_counted": 439,
+   "execution": "Market entry at the next bar's open, stop before target inside a bar, targets need a trade through, flat by 14:59 CT",
+   "costs": "MNQ $0.50 a side plus about 1 point of slippage a side at an index of 28,000. Assumed: there is no MNQ data",
+   "size": "1 MNQ",
+   "account_rules": {
+    "pro": "LucidPro 50K / 2026-12-21 / 6ebf07a81dda",
+    "direct": "LucidDirect 50K / 2026-12-21 / b81369aad62b"
+   },
+   "scored": "2017-01-03 to 2022-12-30, reused development data",
+   "weaknesses": [
+    "Ten trades made 47% of its profit.",
+    "It made only +0.03R a trade in 2013-2016, against +0.26R in 2017-2022.",
+    "It was picked as the best of many trials on the same data.",
+    "It trades on about one day in three, so results arrive slowly.",
+    "No independent test exists.",
+    "MNQ fills are assumed. There is no MNQ data."
+   ],
+   "fixed_setting_all_years": {
+    "trades": 516,
+    "mean_r": 0.25948659302325583,
+    "accounts": {
+     "direct": {
+      "p_pass": null,
+      "p_payout": 0.6635,
+      "p_payout_ci_simulation_only": [
+       0.6487060074003713,
+       0.6779802431246243
+      ],
+      "p_lost_before_payout": 0.3175,
+      "net_per_attempt": 1492.0,
+      "net_at_adverse_costs": 1183.975,
+      "net_at_half_edge": 143.35,
+      "net_with_no_edge": -398.45,
+      "median_days_to_payout": 295.0
+     },
+     "pro": {
+      "p_pass": 0.7095,
+      "p_payout": 0.5035,
+      "p_payout_ci_simulation_only": [
+       0.48800929580098096,
+       0.5189839878494011
+      ],
+      "p_lost_before_payout": 0.496,
+      "net_per_attempt": 3148.4459620670896,
+      "net_at_adverse_costs": 2560.1686947396142,
+      "net_at_half_edge": 665.0137221772709,
+      "net_with_no_edge": -66.40109960674762,
+      "median_days_to_payout": 206.0
+     }
+    }
+   },
+   "trades_needed_to_confirm": {
+    "as_measured": {
+     "median": 183.0,
+     "within_100": 0.2425,
+     "within_250": 0.66,
+     "within_500": 0.91
+    },
+    "half_the_edge": {
+     "median": 824.0,
+     "within_100": 0.0705,
+     "within_250": 0.187,
+     "within_500": 0.3265
+    },
+    "no_edge": {
+     "median": null,
+     "within_100": 0.018,
+     "within_250": 0.0295,
+     "within_500": 0.0325
+    }
+   },
+   "trades_per_year": 87.45762711864407
+  },
+  {
+   "version": "TC-2 capped winners",
+   "description": "Same entry. Profit target at 2R",
+   "function": "vote_bounded",
+   "setting": {
+    "target_r": 2.0
+   },
+   "settings_behind_the_results": {
+    "2017": {
+     "target_r": 1.5
+    },
+    "2018": {
+     "target_r": 2.0
+    },
+    "2019": {
+     "target_r": 2.0
+    },
+    "2020": {
+     "target_r": 2.0
+    },
+    "2021": {
+     "target_r": 2.0
+    },
+    "2022": {
+     "target_r": 2.0
+    }
+   },
+   "protected": "SAFETY/trend_committee_capped_2r",
+   "hash": "cb46216a34ed11b8075c7e52d7216cc76b0e0bef2370a7cfa019bf17e1e7f0a3",
+   "function_hash": "ae6d06590d4471f5",
+   "source_commit": "7731590753eb02b78554c847d0b9e1c5ba4bea38",
+   "experiment": "EXP-309",
+   "historical": {
+    "trades": 516,
+    "mean_r": 0.17909100467575764,
+    "ci95": [
+     0.07154756607657851,
+     0.2867600425106029
+    ],
+    "profit_factor": 1.3621832134060459,
+    "sharpe_daily": 1.3174595635071364,
+    "max_dd_r": 11.095406124794383,
+    "max_dd_dollars": 3015.910939210291
+   },
+   "accounts": {
+    "direct": {
+     "p_pass": null,
+     "p_payout": 0.6315,
+     "p_payout_90": [
+      0.4077776241692844,
+      0.8552223758307155
+     ],
+     "p_lost": 0.36075,
+     "net": 2120.9875,
+     "net_90": [
+      15.157175793330225,
+      4226.81782420667
+     ],
+     "net_adverse": 1682.575,
+     "net_half_edge": 587.1625,
+     "drawdown": {
+      "median": 2300.3436111024093,
+      "p90": 3833.8832366044517,
+      "p95": 4397.6937890842
+     },
+     "days_to_payout": {
+      "p10": 79.0,
+      "median": 186.0,
+      "p90": 403.0
+     }
+    },
+    "pro": {
+     "p_pass": 0.6675,
+     "p_payout": 0.465,
+     "p_payout_90": [
+      0.21568309261969892,
+      0.7143169073803011
+     ],
+     "p_lost": 0.5345,
+     "net": 2312.90093364965,
+     "net_90": [
+      115.39777838609325,
+      4510.404088913207
+     ],
+     "net_adverse": 1833.086445791479,
+     "net_half_edge": 568.7022612503752,
+     "drawdown": {
+      "median": 2000.0,
+      "p90": 2737.744518588708,
+      "p95": 3134.980722448816
+     },
+     "days_to_payout": {
+      "p10": 127.0,
+      "median": 228.0,
+      "p90": 384.0
+     }
+    }
+   },
+   "gates_missed": {
+    "direct": [
+     "deflated Sharpe probability: 0.042, needs 0.95",
+     "family-wise SPA p-value: 0.154, needs 0.1",
+     "P(account lost before payout): 0.361, needs 0.35"
+    ],
+    "pro": [
+     "deflated Sharpe probability: 0.042, needs 0.95",
+     "family-wise SPA p-value: 0.154, needs 0.1",
+     "P(payout): 0.465, needs 0.6",
+     "P(account lost before payout): 0.534, needs 0.35",
+     "P(payout) at adverse costs: 0.403, needs 0.5"
+    ]
+   },
+   "trials_counted": 439,
+   "execution": "Market entry at the next bar's open, stop before target inside a bar, targets need a trade through, flat by 14:59 CT",
+   "costs": "MNQ $0.50 a side plus about 1 point of slippage a side at an index of 28,000. Assumed: there is no MNQ data",
+   "size": "1 MNQ",
+   "account_rules": {
+    "pro": "LucidPro 50K / 2026-12-21 / 6ebf07a81dda",
+    "direct": "LucidDirect 50K / 2026-12-21 / b81369aad62b"
+   },
+   "scored": "2017-01-03 to 2022-12-30, reused development data",
+   "weaknesses": [
+    "The cap was added after seeing the original's results on the same data.",
+    "Its published results used a 1.5R target in 2017 and 2R after. The frozen setting is 2R. Both are stored.",
+    "It fails both luck tests.",
+    "It is a version of the original, not a second discovery.",
+    "No independent test exists.",
+    "MNQ fills are assumed. There is no MNQ data."
+   ],
+   "fixed_setting_all_years": {
+    "trades": 516,
+    "mean_r": 0.1853385620155039,
+    "accounts": {
+     "direct": {
+      "p_pass": null,
+      "p_payout": 0.6385,
+      "p_payout_ci_simulation_only": [
+       0.6234848297529875,
+       0.6532493946978498
+      ],
+      "p_lost_before_payout": 0.3555,
+      "net_per_attempt": 2209.8625,
+      "net_at_adverse_costs": 1756.7125,
+      "net_at_half_edge": 591.1,
+      "net_with_no_edge": -153.2,
+      "median_days_to_payout": 184.0
+     },
+     "pro": {
+      "p_pass": 0.6715,
+      "p_payout": 0.46925,
+      "p_payout_ci_simulation_only": [
+       0.4538210676661458,
+       0.4847379402626392
+      ],
+      "p_lost_before_payout": 0.53075,
+      "net_per_attempt": 2370.0765015462516,
+      "net_at_adverse_costs": 1891.2221144529194,
+      "net_at_half_edge": 580.1649652996497,
+      "net_with_no_edge": -44.679387535831225,
+      "median_days_to_payout": 226.0
+     }
+    }
+   },
+   "trades_needed_to_confirm": {
+    "as_measured": {
+     "median": 252.0,
+     "within_100": 0.1505,
+     "within_250": 0.4945,
+     "within_500": 0.803
+    },
+    "half_the_edge": {
+     "median": 1165.0,
+     "within_100": 0.039,
+     "within_250": 0.133,
+     "within_500": 0.25
+    },
+    "no_edge": {
+     "median": null,
+     "within_100": 0.0095,
+     "within_250": 0.021,
+     "within_500": 0.026
+    }
+   },
+   "trades_per_year": 87.45762711864407
+  },
+  {
+   "version": "TC-3 hourly",
+   "description": "Same vote at 9:30, 10:30, 11:30 and 12:30 CT, up to three trades a day. Target 1.5R",
+   "function": "vote_hourly",
+   "setting": {
+    "stop_atr": 0.2
+   },
+   "settings_behind_the_results": {
+    "2017": {
+     "stop_atr": 0.12
+    },
+    "2018": {
+     "stop_atr": 0.12
+    },
+    "2019": {
+     "stop_atr": 0.12
+    },
+    "2020": {
+     "stop_atr": 0.2
+    },
+    "2021": {
+     "stop_atr": 0.2
+    },
+    "2022": {
+     "stop_atr": 0.2
+    }
+   },
+   "protected": null,
+   "hash": "86623fd1cbde0eb3",
+   "function_hash": "d25a8bd37cbeab38",
+   "source_commit": "a46fc4f3428156a8115621acf349b2839fc4db8b",
+   "experiment": "EXP-310",
+   "historical": {
+    "trades": 1509,
+    "mean_r": 0.08809991757488046,
+    "ci95": [
+     0.03168985110228106,
+     0.14749761005770012
+    ],
+    "profit_factor": 1.1638430262885247,
+    "sharpe_daily": 1.1546405873387529,
+    "max_dd_r": 17.4195982290294,
+    "max_dd_dollars": 3525.2176007034877
+   },
+   "accounts": {
+    "direct": {
+     "p_pass": null,
+     "p_payout": 0.5895,
+     "p_payout_90": [
+      0.35801853760067376,
+      0.8209814623993263
+     ],
+     "p_lost": 0.406,
+     "net": 1979.35,
+     "net_90": [
+      -63.93658681377974,
+      4022.6365868137796
+     ],
+     "net_adverse": 1019.6125,
+     "net_half_edge": 358.0,
+     "drawdown": {
+      "median": 2567.397788876082,
+      "p90": 4339.169163799075,
+      "p95": 4990.353713580191
+     },
+     "days_to_payout": {
+      "p10": 77.0,
+      "median": 185.0,
+      "p90": 384.3000000000002
+     }
+    },
+    "pro": {
+     "p_pass": 0.63125,
+     "p_payout": 0.387,
+     "p_payout_90": [
+      0.15411949168243191,
+      0.6198805083175681
+     ],
+     "p_lost": 0.61275,
+     "net": 1963.8547987667841,
+     "net_90": [
+      -28.221991638596364,
+      3955.9315891721644
+     ],
+     "net_adverse": 1065.5271352018203,
+     "net_half_edge": 398.97824056356006,
+     "drawdown": {
+      "median": 2071.1873368059314,
+      "p90": 2975.8312993531126,
+      "p95": 3401.7246924468704
+     },
+     "days_to_payout": {
+      "p10": 98.0,
+      "median": 187.0,
+      "p90": 318.0
+     }
+    }
+   },
+   "gates_missed": {
+    "direct": [
+     "deflated Sharpe probability: 0.018, needs 0.95",
+     "family-wise SPA p-value: 0.387, needs 0.1",
+     "P(payout): 0.590, needs 0.6",
+     "P(account lost before payout): 0.406, needs 0.35",
+     "P(payout) at adverse costs: 0.456, needs 0.5",
+     "net per attempt, 90% interval low: -63.937, needs 0"
+    ],
+    "pro": [
+     "deflated Sharpe probability: 0.018, needs 0.95",
+     "family-wise SPA p-value: 0.387, needs 0.1",
+     "P(payout): 0.387, needs 0.6",
+     "P(account lost before payout): 0.613, needs 0.35",
+     "P(payout) at adverse costs: 0.272, needs 0.5",
+     "net per attempt, 90% interval low: -28.222, needs 0"
+    ]
+   },
+   "trials_counted": 439,
+   "execution": "Market entry at the next bar's open, stop before target inside a bar, targets need a trade through, flat by 14:59 CT",
+   "costs": "MNQ $0.50 a side plus about 1 point of slippage a side at an index of 28,000. Assumed: there is no MNQ data",
+   "size": "1 MNQ",
+   "account_rules": {
+    "pro": "LucidPro 50K / 2026-12-21 / 6ebf07a81dda",
+    "direct": "LucidDirect 50K / 2026-12-21 / b81369aad62b"
+   },
+   "scored": "2017-01-03 to 2022-12-30, reused development data",
+   "weaknesses": [
+    "It fails the luck tests.",
+    "No independent test exists.",
+    "It is a variation of the original."
+   ]
+  },
+  {
+   "version": "TC-4 pre-market",
+   "description": "A similar vote at 7:00 CT. Rejected: it made almost nothing",
+   "function": "premarket_vote",
+   "setting": {
+    "stop_atr": 0.12,
+    "exit": "8:25"
+   },
+   "settings_behind_the_results": {
+    "2017": {
+     "stop_atr": 0.2,
+     "exit": "10:00"
+    },
+    "2018": {
+     "stop_atr": 0.2,
+     "exit": "10:00"
+    },
+    "2019": {
+     "stop_atr": 0.2,
+     "exit": "8:25"
+    },
+    "2020": {
+     "stop_atr": 0.12,
+     "exit": "8:25"
+    },
+    "2021": {
+     "stop_atr": 0.12,
+     "exit": "8:25"
+    },
+    "2022": {
+     "stop_atr": 0.12,
+     "exit": "8:25"
+    }
+   },
+   "protected": null,
+   "hash": "2ec914a55f2da5ff",
+   "function_hash": "94b1fa9f3a3a47d0",
+   "source_commit": "a46fc4f3428156a8115621acf349b2839fc4db8b",
+   "experiment": "EXP-304",
+   "historical": {
+    "trades": 471,
+    "mean_r": 0.006983145717368456,
+    "ci95": [
+     -0.1082695459980409,
+     0.13449535682779562
+    ],
+    "profit_factor": 1.0146810843687761,
+    "sharpe_daily": 0.043597349447988855,
+    "max_dd_r": 39.182028198694454,
+    "max_dd_dollars": 6714.56710286984
+   },
+   "accounts": {
+    "direct": {
+     "p_pass": null,
+     "p_payout": 0.01575,
+     "p_payout_90": [
+      0.0,
+      0.11127489059010272
+     ],
+     "p_lost": 0.809,
+     "net": -486.2,
+     "net_90": [
+      -666.676937076843,
+      -305.72306292315693
+     ],
+     "net_adverse": -506.9,
+     "net_half_edge": -500.15,
+     "drawdown": {
+      "median": 2000.0,
+      "p90": 2447.1421546250253,
+      "p95": 2899.3678575261006
+     },
+     "days_to_payout": {
+      "p10": 189.4,
+      "median": 412.0,
+      "p90": 682.6
+     }
+    },
+    "pro": {
+     "p_pass": 0.1745,
+     "p_payout": 0.013,
+     "p_payout_90": [
+      0.0,
+      0.10376000685308803
+     ],
+     "p_lost": 0.878,
+     "net": -165.58939826388692,
+     "net_90": [
+      -323.0398387791504,
+      -8.138957748623426
+     ],
+     "net_adverse": -176.3333198121249,
+     "net_half_edge": -173.56909660905845,
+     "drawdown": {
+      "median": 2000.0,
+      "p90": 2007.9312794483665,
+      "p95": 2316.6742534512014
+     },
+     "days_to_payout": {
+      "p10": 331.90000000000003,
+      "median": 545.5,
+      "p90": 708.6
+     }
+    }
+   },
+   "gates_missed": {
+    "direct": [
+     "OOS mean net R, 95% CI low: -0.108, needs 0",
+     "OOS profit factor: 1.015, needs 1.1",
+     "OOS mean R at adverse costs: -0.041, needs 0",
+     "deflated Sharpe probability: 0.000, needs 0.95",
+     "family-wise SPA p-value: 1.000, needs 0.1",
+     "share of positive years: 0.500, needs 0.6",
+     "worst regime mean R: -0.163, needs -0.1",
+     "share of grid that is profitable: 0.500, needs 0.6",
+     "random-direction p-value: 0.393, needs 0.05",
+     "mean R without the best 5% of trades: -0.219, needs 0",
+     "P(payout): 0.016, needs 0.6",
+     "P(account lost before payout): 0.809, needs 0.35",
+     "P(payout) at adverse costs: 0.004, needs 0.5",
+     "P(payout) above no-edge control: 0.012, needs 0.1",
+     "expected net cash if half the edge is real: -500.150, needs 0",
+     "net per attempt, 90% interval low: -666.677, needs 0"
+    ],
+    "pro": [
+     "OOS mean net R, 95% CI low: -0.108, needs 0",
+     "OOS profit factor: 1.015, needs 1.1",
+     "OOS mean R at adverse costs: -0.041, needs 0",
+     "deflated Sharpe probability: 0.000, needs 0.95",
+     "family-wise SPA p-value: 1.000, needs 0.1",
+     "share of positive years: 0.500, needs 0.6",
+     "worst regime mean R: -0.163, needs -0.1",
+     "share of grid that is profitable: 0.500, needs 0.6",
+     "random-direction p-value: 0.393, needs 0.05",
+     "mean R without the best 5% of trades: -0.219, needs 0",
+     "P(payout): 0.013, needs 0.6",
+     "P(account lost before payout): 0.878, needs 0.35",
+     "P(payout) at adverse costs: 0.003, needs 0.5",
+     "P(payout) above no-edge control: 0.010, needs 0.1",
+     "expected net cash if half the edge is real: -173.569, needs 0",
+     "net per attempt, 90% interval low: -323.040, needs 0"
+    ]
+   },
+   "trials_counted": 439,
+   "execution": "Market entry at the next bar's open, stop before target inside a bar, targets need a trade through, flat by 14:59 CT",
+   "costs": "MNQ $0.50 a side plus about 1 point of slippage a side at an index of 28,000. Assumed: there is no MNQ data",
+   "size": "1 MNQ",
+   "account_rules": {
+    "pro": "LucidPro 50K / 2026-12-21 / 6ebf07a81dda",
+    "direct": "LucidDirect 50K / 2026-12-21 / b81369aad62b"
+   },
+   "scored": "2017-01-03 to 2022-12-30, reused development data",
+   "weaknesses": [
+    "It fails the luck tests.",
+    "No independent test exists.",
+    "It is a variation of the original."
+   ]
+  }
+ ],
+ "other_settings_tried": [
+  {
+   "function": "trend_vote",
+   "setting": {
+    "votes": 4,
+    "time": "9:30"
+   },
+   "hash": "7e7854f6c79d9e2e",
+   "mean_r_2019_2022": 0.25370444654688434,
+   "trades_2019_2022": 341
+  },
+  {
+   "function": "trend_vote",
+   "setting": {
+    "votes": 4,
+    "time": "10:30"
+   },
+   "hash": "a9aa1f9ece088a9f",
+   "mean_r_2019_2022": 0.13311129139404068,
+   "trades_2019_2022": 399
+  },
+  {
+   "function": "trend_vote",
+   "setting": {
+    "votes": 5,
+    "time": "10:30"
+   },
+   "hash": "275650ac9f2925be",
+   "mean_r_2019_2022": 0.13311129139404068,
+   "trades_2019_2022": 399
+  },
+  {
+   "function": "premarket_vote",
+   "setting": {
+    "stop_atr": 0.12,
+    "exit": "10:00"
+   },
+   "hash": "07ee1ecb199f34e2",
+   "mean_r_2019_2022": -0.09858285587400088,
+   "trades_2019_2022": 327
+  },
+  {
+   "function": "premarket_vote",
+   "setting": {
+    "stop_atr": 0.2,
+    "exit": "8:25"
+   },
+   "hash": "80eebf64742fd630",
+   "mean_r_2019_2022": -0.0234022482068121,
+   "trades_2019_2022": 327
+  },
+  {
+   "function": "premarket_vote",
+   "setting": {
+    "stop_atr": 0.2,
+    "exit": "10:00"
+   },
+   "hash": "2901ac036d1f2983",
+   "mean_r_2019_2022": -0.10813854237588999,
+   "trades_2019_2022": 327
+  },
+  {
+   "function": "vote_bounded",
+   "setting": {
+    "target_r": 1.0
+   },
+   "hash": "88822d7d5fa03365",
+   "mean_r_2019_2022": 0.10866384390076622,
+   "trades_2019_2022": 340
+  },
+  {
+   "function": "vote_bounded",
+   "setting": {
+    "target_r": 1.5
+   },
+   "hash": "02199d568a9aee3e",
+   "mean_r_2019_2022": 0.1679484844585584,
+   "trades_2019_2022": 340
+  },
+  {
+   "function": "vote_hourly",
+   "setting": {
+    "stop_atr": 0.12
+   },
+   "hash": "c0ac07345c6b106b",
+   "mean_r_2019_2022": 0.07752746753232492,
+   "trades_2019_2022": 1111
+  }
+ ]
+}

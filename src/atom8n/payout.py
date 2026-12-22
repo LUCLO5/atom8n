@@ -56,6 +56,7 @@ def simulate(t: DayTable, idx: np.ndarray, rules: RuleSet, policy: Policy, root:
     n_pay, cash = np.zeros(P, int), np.zeros(P)
     cyc, best, days_traded, last = np.zeros(P), np.zeros(P), np.zeros(P, int), np.full(P, -1)
     blocked = np.zeros(P, bool)
+    top, out, dd = bal.copy(), np.zeros(P), np.zeros(P)  # highest equity, cash withdrawn and worst fall, per account
     for d in range(D):
         if not live.any():
             break
@@ -71,10 +72,12 @@ def simulate(t: DayTable, idx: np.ndarray, rules: RuleSet, policy: Policy, root:
             pnl = np.where(go, np.nan_to_num(t.net[i, k]) * mult * q, 0.0)
             low = bal - (np.where(go, np.nan_to_num(t.mae[i, k]) * mult * q, 0.0) if R["mll_counts_unrealized"] else 0.0)
             dead = go & ((low <= floor) | (bal + pnl <= floor))
+            dd = np.maximum(dd, np.where(go, top - np.maximum(np.minimum(low, bal + pnl), floor) - out, 0.0))
             seen = low if R["dll_counts_unrealized"] else bal + pnl
             hit = go & ~dead & (start - seen >= dll)
             pnl = np.where(hit, np.minimum(pnl, -(dll - (start - bal))), pnl)
             bal = np.where(dead, floor, bal + pnl)
+            top = np.maximum(top, bal + out)
             breached |= dead
             traded |= go
             won |= go & ~dead & ~funded & (bal >= s0 + R.get("profit_target", np.inf))
@@ -107,6 +110,7 @@ def simulate(t: DayTable, idx: np.ndarray, rules: RuleSet, policy: Policy, root:
         blocked |= ask & ~ok
         pay = ask & ok
         bal = np.where(pay, bal - amt, bal)
+        out += np.where(pay, amt, 0.0)
         cash += np.where(pay, amt * R["payout_split"], 0.0)
         first_pay = np.where(pay & (first_pay < 0), d + 1, first_pay)
         n_pay += pay
@@ -120,12 +124,13 @@ def simulate(t: DayTable, idx: np.ndarray, rules: RuleSet, policy: Policy, root:
         if won.any():
             pass_day = np.where(won, d + 1, pass_day)
             bal, peak = np.where(won, s0, bal), np.where(won, s0, peak)
+            top = np.where(won, s0, top)
             floor = np.where(won, s0 - mll, floor)
             dll, scaled = np.where(won, base_dll, dll), scaled & ~won
             funded |= won
             cyc, best, days_traded = np.where(won, 0.0, cyc), np.where(won, 0.0, best), np.where(won, 0, days_traded)
     return dict(pass_day=pass_day, first_pay=first_pay, end_day=end_day, breached=breached, lapsed=lapsed, done=done, n_pay=n_pay,
-                cash=cash, balance=bal, floor=floor, funded=funded, blocked=blocked, open=live)
+                cash=cash, balance=bal, floor=floor, funded=funded, blocked=blocked, open=live, dd=dd)
 
 
 def summary(r: dict[str, np.ndarray], rules: RuleSet) -> dict[str, Any]:
@@ -144,6 +149,7 @@ def summary(r: dict[str, np.ndarray], rules: RuleSet) -> dict[str, Any]:
         "days_to_payout": {k: float(np.percentile(days, v)) if len(days) else None for k, v in dict(p10=10, median=50, p90=90).items()},
         "payouts_per_account": float(r["n_pay"].mean()), "mean_cash": float(r["cash"].mean()), "median_cash": float(np.median(r["cash"])),
         "expected_net": float(net.mean()), "expected_net_se": float(net.std() / np.sqrt(P)), "p_net_loss": float((net < 0).mean()),
+        "drawdown": {k: float(np.percentile(r["dd"], v)) for k, v in dict(median=50, p90=90, p95=95).items()},
         "expected_fees_to_first_payout": fee + (1 / p - 1) * retry if p > 0 else None,
     }
     if rules.raw["has_evaluation"]:

@@ -1,0 +1,20 @@
+round: ROUND-004
+status: REGISTERED, NOT RUN
+question: Can one named change improve a protected strategy's payout economics by more than chance?
+challengers:
+- trend_committee_child_001
+- trend_committee_child_002
+- trend_committee_capped_child_001
+- trend_committee_capped_child_002
+- multi_horizon_child_001
+- multi_horizon_child_002
+trial_budget: 8
+max_minutes: 45
+seed: 20261223
+datasets:
+- nq_2013_2018
+- nq_2019_2022
+ranking_rule: ad59dccd5cbd378c
+success: At least $250 more net per attempt than the unchanged parent, one-sided p at most 0.05 divided by all settings
+  tried. A champion must also meet every gate in protocol_v3.yaml
+expectation: A champion is very unlikely. The luck gate needs a Sharpe ratio near 2.7 and the best parent has 1.5

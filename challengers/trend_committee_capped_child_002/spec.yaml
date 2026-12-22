@@ -1,0 +1,25 @@
+id: trend_committee_capped_child_002
+parent: safety:trend_committee_capped_2r
+root: trend_committee_capped_2r
+experiment: EXP-504
+hypothesis: The entry already uses a 20-day average. If trend is the source of the edge, agreeing with a slower
+  trend should help.
+expected_effect: Fewer, better trades.
+change: Trade only with the 50-day trend.
+search_space:
+  with_trend:
+  - 50
+settings: 1
+trial_budget: 1
+seed: 20261223
+parent_params: null
+inherits:
+  function: vote_bounded
+  base_params:
+    target_r: 2.0
+  earlier_changes: []
+hashes:
+  signature: 068e9b7244ac790e
+  parent: cb46216a34ed11b8075c7e52d7216cc76b0e0bef2370a7cfa019bf17e1e7f0a3
+  config: df6f5292800ab1dd
+  changes_code: ca9f809380e2e7c91e9fd660dc6fb2df7d7c48e2cc0a0ce267457bfab4b2e1f7

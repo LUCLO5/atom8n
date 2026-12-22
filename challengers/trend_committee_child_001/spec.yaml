@@ -1,0 +1,27 @@
+id: trend_committee_child_001
+parent: safety:trend_committee_original
+root: trend_committee_original
+experiment: EXP-501
+hypothesis: On the most volatile days the stop is widest, so one loss uses up a large part of the $2,000 limit.
+  Skipping those days should save more accounts than it costs in profit.
+expected_effect: Fewer accounts lost before a payout; profit per trade about unchanged.
+change: Skip days in the top 20% or 10% of the past year's volatility.
+search_space:
+  vol_max:
+  - 0.8
+  - 0.9
+settings: 2
+trial_budget: 2
+seed: 20261223
+parent_params: null
+inherits:
+  function: trend_vote
+  base_params:
+    votes: 5
+    time: '9:30'
+  earlier_changes: []
+hashes:
+  signature: f37e424295cbc3d4
+  parent: f67c830b6cd2eb8425b2f4b9b7a134a8234a1821a6a9f2fb06cbffb3d952b427
+  config: c3702559a151d035
+  changes_code: ca9f809380e2e7c91e9fd660dc6fb2df7d7c48e2cc0a0ce267457bfab4b2e1f7

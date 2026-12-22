@@ -1,0 +1,25 @@
+id: multi_horizon_child_001
+parent: safety:multi_horizon_original
+root: multi_horizon_original
+experiment: EXP-505
+hypothesis: Without its best 5% of trades this strategy loses money. The same cap fixed that for the trend committee.
+expected_effect: Positive without the best 5% of trades; lower net.
+change: Add a profit target at twice the risk.
+search_space:
+  target_r:
+  - 2.0
+settings: 1
+trial_budget: 1
+seed: 20261223
+parent_params: null
+inherits:
+  function: multi_horizon
+  base_params:
+    time: '10:00'
+    stop_atr: 0.25
+  earlier_changes: []
+hashes:
+  signature: 2bd122a4253e6205
+  parent: e759f3ac1b3aafb06d76ba04800e5a09008114211428cf70474e21fa551d6729
+  config: f4bd487e9e80c697
+  changes_code: ca9f809380e2e7c91e9fd660dc6fb2df7d7c48e2cc0a0ce267457bfab4b2e1f7

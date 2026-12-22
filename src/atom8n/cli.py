@@ -54,6 +54,10 @@ def main(argv: list[str] | None = None) -> int:
     x.add_argument("--prev", help="follow: prior cash open,high,low,close and prior session close")
     x = sub.add_parser("live", help="show what blocks live trading (always refuses)")
     x.add_argument("--strategy", required=True)
+    x = sub.add_parser("vault", help="SAFETY, champions, ranking and bounded research rounds")
+    x.add_argument("action", choices=["verify", "round", "dashboard", "status"])
+    x.add_argument("--plan", type=Path, help="round: the registered plan, e.g. research/rounds/ROUND-004.yaml")
+    x.add_argument("--data", action="store_true", help="verify: also rebuild every trade from the development data")
     sub.add_parser("kill", help="create the kill file; paper trading flattens and stops")
     a = ap.parse_args(argv)
     try:
@@ -84,6 +88,8 @@ def _run(a: argparse.Namespace) -> int:
         k.touch()
         print(f"kill file created: {k}")
         return 0
+    if a.cmd == "vault":
+        return _vault(a, sessions)
     from .strategies import LIBRARIES, REGISTRY
 
     if a.cmd == "strategies":
@@ -158,6 +164,33 @@ def _run(a: argparse.Namespace) -> int:
     if not a.csv or not a.prev:
         raise ValueError("follow needs --csv and --prev")
     follow_csv(a.csv, full, sl, state_dir() / "paper", a.symbol, [float(v) for v in a.prev.split(",")])
+    return 0
+
+
+def _vault(a: argparse.Namespace, sessions: Path) -> int:
+    from .vault import dashboard
+    from .vault import round as rounds
+
+    v = rounds.Vault()
+    if a.action == "round":
+        if not a.plan:
+            raise ValueError("round needs --plan")
+        o = rounds.run(a.plan.resolve(), v)
+        dashboard.write(v)
+        print(json.dumps({k: o[k] for k in ("round", "settings", "trials_after", "improved", "frozen", "active", "stopped")}, indent=1))
+        print("Commit the results. No further round will start by itself.")
+        return 0
+    ok = rounds.integrity(v, sessions if a.data else None)
+    if a.action == "dashboard":
+        dashboard.write(v, ok["safety"])
+        print(f"wrote {dashboard.OUT.name}")
+    elif a.action == "verify":
+        for i, x in ok["safety"].items():
+            print(f"ok  SAFETY/{i}  {x['digest'][:16]}  {x['files']} files  {', '.join(k for k, z in x['checks'].items() if z)}")
+        print(f"ok  {len(ok['champions'])} champions, {ok['trials']} trials, history intact")
+    else:
+        P = json.loads(v.population.read_text())
+        print(json.dumps({"round": P["round"], "trials": ok["trials"], "champions": len(ok["champions"]), **{k: P["ranking"][k]["leaders"] for k in rounds.ACCOUNTS}}, indent=1))
     return 0
 
 

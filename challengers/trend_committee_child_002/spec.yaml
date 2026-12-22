@@ -1,0 +1,27 @@
+id: trend_committee_child_002
+parent: safety:trend_committee_original
+root: trend_committee_original
+experiment: EXP-502
+hypothesis: Ten trades made 47% of the profit. A distant target should even out results while keeping most of the
+  large wins that the 2R cap gives up.
+expected_effect: Less reliance on a few trades, with net between the original and the 2R version.
+change: Add a profit target at 3 or 4 times the risk.
+search_space:
+  target_r:
+  - 3.0
+  - 4.0
+settings: 2
+trial_budget: 2
+seed: 20261223
+parent_params: null
+inherits:
+  function: trend_vote
+  base_params:
+    votes: 5
+    time: '9:30'
+  earlier_changes: []
+hashes:
+  signature: c72425efc298f84d
+  parent: f67c830b6cd2eb8425b2f4b9b7a134a8234a1821a6a9f2fb06cbffb3d952b427
+  config: 5d520b31731d5cef
+  changes_code: ca9f809380e2e7c91e9fd660dc6fb2df7d7c48e2cc0a0ce267457bfab4b2e1f7

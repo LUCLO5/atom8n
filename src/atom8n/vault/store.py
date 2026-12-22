@@ -26,7 +26,12 @@ def _hash(prev: str, body: dict[str, Any]) -> str:
 class Events:
     def __init__(self, path: Path = EVENTS) -> None:
         self.path = path
-        self.rows: list[dict[str, Any]] = [json.loads(x) for x in path.read_text().splitlines() if x] if path.exists() else []
+        self.rows: list[dict[str, Any]] = []
+        self.sync()
+
+    def sync(self) -> None:
+        """Pick up whatever another part of the program has appended."""
+        self.rows[:] = [json.loads(x) for x in self.path.read_text().splitlines() if x] if self.path.exists() else []
         self.verify()
 
     def verify(self) -> None:
@@ -38,6 +43,7 @@ class Events:
             prev = r["hash"]
 
     def add(self, event: str, **data: Any) -> dict[str, Any]:
+        self.sync()
         body = json.loads(json.dumps({"at": dt.datetime.now(dt.UTC).isoformat(timespec="seconds"), "event": event, **data}, default=float))
         rec = {**body, "hash": _hash(self.rows[-1]["hash"] if self.rows else "", body)}
         self.path.parent.mkdir(parents=True, exist_ok=True)
@@ -47,6 +53,7 @@ class Events:
         return rec
 
     def of(self, *names: str) -> list[dict[str, Any]]:
+        self.sync()
         return [r for r in self.rows if r["event"] in names]
 
 
