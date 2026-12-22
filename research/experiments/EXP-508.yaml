@@ -1,0 +1,80 @@
+experiment: EXP-508
+kind: existing champion gates applied once to one preserved setting
+label: SELECTION-AFFECTED EVALUATION ON PREVIOUSLY USED DATA. NOT INDEPENDENT VALIDATION AND NOT A CHAMPION PROMOTION
+requested_by: owner, 2026-12-22. The owner authorised the 2017-2022 window
+snapshot:
+  id: moving_average_8_55
+  sha256: d5f77c9976043cc43a0c2039ffbcd466c202e2d4252211a43907424442eeb875
+  setting:
+    fast: 8
+    slow: 55
+    stop_atr: 0.25
+trades:
+  file: data/cache/a768c105e37d17ca.npy
+  sha256: ba3af91a92ad24c5f0992ca8dff25591b042159b45dd7a6d3460f70c8bcf093e
+payout_figures:
+  file: research/results/EXP-507.json
+  sha256: 4b815aae799c37005d53171cf3538a083f17f2314f08687df392128c42f31c23
+gate_code_sha256:
+  vault/lab.py: a3b0a6d56546207b10254f376fd5830f7982eea85063a3e7194c113baed0beae
+  vault/measure.py: 6a361d8186cbe7d4b8e9a9c7ed375edc4297affc5472b40a1e11f9b231d332e4
+  vault/trials.py: d5f06b0906d967ce0a72798a9e96a7fc26552699da8863929b9ae8a47d651fb4
+  validation.py: 8f818394d3da8fd13bd2be9a0ad7277a4910f5772addf37043d149b9bf4c6106
+  stats.py: a314908c371bcd91a86a952319c7962d3060a34e616f73530c797cb6af502529
+  montecarlo.py: 8de377a5df8bcb060d2c9942a4aa180c61b2946091068bf9feebbcaa5a0bc40c
+  costs.py: 2807b7af8a46321c1af2a045dea1af2d4e699afa0dd3b42d66d92fcdcd6e6032
+  kernel.py: e4c88f015cb9b1e7aec06f8b4e5b600e38a2c990a41c34a708908c4c4178e7fe
+thresholds:
+  file: configs/protocol_v3.yaml
+  sha256: 65a31c2e14790ea17506309609751c98454c4e50085eddd8d0b3ff4c8baa9e97
+  statistical:
+    min_trades: 200
+    mean_net_r_ci95_low_above: 0.0
+    profit_factor_min: 1.1
+    adverse_cost_mean_r_above: 0.0
+    deflated_sharpe_min: 0.95
+    spa_p_max: 0.1
+    positive_year_share_min: 0.6
+    worst_regime_mean_r_above: -0.1
+    neighbour_positive_share_min: 0.6
+    random_direction_p_max: 0.05
+    mean_r_without_best_5pct_above: 0.0
+  payout:
+    p_payout_min: 0.6
+    p_fail_before_payout_max: 0.35
+    adverse_p_payout_min: 0.5
+    p_payout_over_no_edge_min: 0.1
+    half_edge_expected_net_above: 0.0
+  net_low_above: 0
+windows:
+  evaluated:
+  - '2017-01-03'
+  - '2022-12-30'
+  used_to_select_8_55:
+  - '2019-01-01'
+  - '2022-12-30'
+  2017-2018: 'Historical evaluation data. Not independent: it is registered as development data and was used in
+    rounds 1 to 3'
+trials_in_luck_tests: 440
+seed: 20261223
+bootstrap: 2000
+random_benchmark: 200
+method:
+  interval, profit factor, costs: validation.metrics on the saved trades
+  deflated Sharpe: Lab.deflated at 440 trials, against the 338 stored return series
+  family-wise SPA: Lab.spa over the same family, with slot 4 added as a candidate
+  random direction: Lab.random_direction on slot 4's frozen signals, the same setting in every year
+  regimes and years: validation.regimes; volatility cut-offs come from 2013-2018 as the method requires
+  neighbours: read from the saved round 1 file; nothing is run
+  payout gates: read from EXP-507; nothing is simulated
+  verdicts: vault.lab.gates, unchanged
+control: The same calls must return the values already saved for all 81 earlier strategies, or the run stops
+trial_accounting: Adds no trial. The written rule counts settings and logged looks (vault.trials.count); 8/55 is
+  already counted. EXP-507 set a precedent of counting a look, so the owner is asked before any change
+decision: None. Slot 4 is not promoted whatever the result. No ranking, criterion or snapshot changes
+data:
+  used:
+  - nq_2013_2018
+  - nq_2019_2022
+  holdout_2023_2026: sealed, not accessed
+  EXP-401: not touched
