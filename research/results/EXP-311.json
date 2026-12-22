@@ -1,0 +1,865 @@
+{
+ "experiment": "EXP-311",
+ "strategy": "afternoon_extreme",
+ "title": "Afternoon continuation at the extreme",
+ "at": "2026-12-22T05:30:40+00:00",
+ "spec_commit": "00955aa5cfcd59e5aac63c46985eb38dab91601a",
+ "run_commit": "00955aa5cfcd59e5aac63c46985eb38dab91601a",
+ "code": "269ef58aa00c3ac5",
+ "protocol": "65a31c2e14790ea1",
+ "data": "2da58d389fa56004",
+ "sim_version": 3,
+ "configs_tried": 4,
+ "chosen_by_year": {
+  "2017": {
+   "time": "11:30",
+   "target_r": 0.0
+  },
+  "2018": {
+   "time": "11:30",
+   "target_r": 0.0
+  },
+  "2019": {
+   "time": "11:30",
+   "target_r": 0.0
+  },
+  "2020": {
+   "time": "12:30",
+   "target_r": 0.0
+  },
+  "2021": {
+   "time": "12:30",
+   "target_r": 1.5
+  },
+  "2022": {
+   "time": "12:30",
+   "target_r": 1.5
+  }
+ },
+ "final_params": {
+  "time": "12:30",
+  "target_r": 1.5
+ },
+ "oos_dates": [
+  "2017-01-03",
+  "2022-12-30"
+ ],
+ "oos": {
+  "trades": 417,
+  "days": 1486,
+  "mean_r": 0.19539481708915984,
+  "gross_mean_r": 0.23596352611320184,
+  "ci95": [
+   0.03596681073856585,
+   0.36308523292635064
+  ],
+  "ci90_low": 0.05528821473261401,
+  "profit_factor": 1.3679083434986272,
+  "win_rate": 0.44844124700239807,
+  "sharpe_daily": 0.9392246111073321,
+  "t_stat": 2.280754804903727,
+  "max_dd_r": 15.124040698956918,
+  "total_r": 81.47963872617967,
+  "losing_streak": 7,
+  "net_points_per_contract": 5018.287403219595,
+  "net_dollars_per_mnq": 10036.57480643919,
+  "median_stop_points": 64.09930304726052,
+  "worst_trade_r": -1.16172123015873,
+  "adverse_mean_r": 0.14900572806736342,
+  "severe_mean_r": 0.08481653456146011,
+  "original_price_mean_r": 0.12357648331403781
+ },
+ "holdout": "sealed",
+ "eligible_for_blind_test": false,
+ "regimes": {
+  "low_vol": {
+   "n": 73,
+   "mean_r": 0.40480997230016336
+  },
+  "mid_vol": {
+   "n": 97,
+   "mean_r": 0.06936619210263811
+  },
+  "high_vol": {
+   "n": 247,
+   "mean_r": 0.18299591139397503
+  },
+  "uptrend": {
+   "n": 272,
+   "mean_r": 0.1567678642190474
+  },
+  "downtrend": {
+   "n": 145,
+   "mean_r": 0.26785365281792245
+  },
+  "long": {
+   "n": 273,
+   "mean_r": 0.21053671627167272
+  },
+  "short": {
+   "n": 144,
+   "mean_r": 0.16668829988897924
+  },
+  "years": {
+   "2017": {
+    "n": 59,
+    "mean_r": 0.353380772515242,
+    "sum_r": 20.84946557839928
+   },
+   "2018": {
+    "n": 76,
+    "mean_r": 0.24627754024620818,
+    "sum_r": 18.71709305871182
+   },
+   "2019": {
+    "n": 57,
+    "mean_r": 0.004600911115507224,
+    "sum_r": 0.26225193358391174
+   },
+   "2020": {
+    "n": 69,
+    "mean_r": 0.14623568768744846,
+    "sum_r": 10.090262450433944
+   },
+   "2021": {
+    "n": 74,
+    "mean_r": -0.03119337786129376,
+    "sum_r": -2.308309961735738
+   },
+   "2022": {
+    "n": 82,
+    "mean_r": 0.41303506910715165,
+    "sum_r": 33.86887566678644
+   }
+  },
+  "extreme_days": {
+   "n": 17,
+   "mean_r": 0.9646761009408098,
+   "worst_r": -1.0410381652661065
+  }
+ },
+ "robustness": {
+  "deflated_sharpe": 0.0008007592702411712,
+  "spa_p": 0.8185,
+  "grid_total_r": [
+   11.37244776230754,
+   13.264758893885896,
+   65.71707699613648,
+   70.65411297413448
+  ],
+  "grid_positive_share": 1.0,
+  "random_direction_p": 0.004975124378109453,
+  "mean_r_without_best_5pct": -0.05390133404706816,
+  "one_bar_late_mean_r": 0.15854168447681663
+ },
+ "payout": {
+  "direct | 1 MNQ": {
+   "baseline": {
+    "p_payout": 0.37925,
+    "p_payout_ci": [
+     0.3643361093424851,
+     0.3943956047193298
+    ],
+    "p_fail_before_payout": 0.4145,
+    "p_breach_before_payout": 0.315,
+    "p_open": 0.20625,
+    "p_consistency_delay": 0.54475,
+    "days_to_payout": {
+     "p10": 137.0,
+     "median": 330.0,
+     "p90": 650.0
+    },
+    "payouts_per_account": 0.4765,
+    "mean_cash": 858.0375,
+    "median_cash": 0.0,
+    "expected_net": 343.0375,
+    "expected_net_se": 19.497330096668044,
+    "p_net_loss": 0.62075,
+    "expected_fees_to_first_payout": 1357.9433091628216
+   },
+   "adverse": {
+    "p_payout": 0.285,
+    "p_payout_ci": [
+     0.2712220006466036,
+     0.2991905751156342
+    ],
+    "p_fail_before_payout": 0.5085,
+    "p_breach_before_payout": 0.412,
+    "p_open": 0.2065,
+    "p_consistency_delay": 0.47325,
+    "days_to_payout": {
+     "p10": 134.9,
+     "median": 320.5,
+     "p90": 638.0
+    },
+    "payouts_per_account": 0.342,
+    "mean_cash": 615.7125,
+    "median_cash": 0.0,
+    "expected_net": 100.7125,
+    "expected_net_se": 16.873712857161507,
+    "p_net_loss": 0.715,
+    "expected_fees_to_first_payout": 1807.0175438596493
+   },
+   "half_edge": {
+    "p_payout": 0.1265,
+    "p_payout_ci": [
+     0.11655551887570469,
+     0.1371612115763691
+    ],
+    "p_fail_before_payout": 0.707,
+    "p_breach_before_payout": 0.62,
+    "p_open": 0.1665,
+    "p_consistency_delay": 0.30725,
+    "days_to_payout": {
+     "p10": 140.0,
+     "median": 312.0,
+     "p90": 598.5
+    },
+    "payouts_per_account": 0.13975,
+    "mean_cash": 251.55,
+    "median_cash": 0.0,
+    "expected_net": -263.45,
+    "expected_net_se": 10.920080099294143,
+    "p_net_loss": 0.8735,
+    "expected_fees_to_first_payout": 4071.1462450592885
+   },
+   "no_edge": {
+    "p_payout": 0.028,
+    "p_payout_ci": [
+     0.02332274110853068,
+     0.033583006611359136
+    ],
+    "p_fail_before_payout": 0.921,
+    "p_breach_before_payout": 0.862,
+    "p_open": 0.051,
+    "p_consistency_delay": 0.10575,
+    "days_to_payout": {
+     "p10": 117.2,
+     "median": 260.0,
+     "p90": 558.4000000000001
+    },
+    "payouts_per_account": 0.0285,
+    "mean_cash": 51.3,
+    "median_cash": 0.0,
+    "expected_net": -463.7,
+    "expected_net_se": 4.8204851934219235,
+    "p_net_loss": 0.972,
+    "expected_fees_to_first_payout": 18392.857142857145
+   }
+  },
+  "direct | 2 MNQ": {
+   "baseline": {
+    "p_payout": 0.272,
+    "p_payout_ci": [
+     0.25843326312719905,
+     0.28600425907647653
+    ],
+    "p_fail_before_payout": 0.63975,
+    "p_breach_before_payout": 0.5825,
+    "p_open": 0.08825,
+    "p_consistency_delay": 0.46575,
+    "days_to_payout": {
+     "p10": 74.0,
+     "median": 222.5,
+     "p90": 579.9000000000002
+    },
+    "payouts_per_account": 0.369,
+    "mean_cash": 664.7625,
+    "median_cash": 0.0,
+    "expected_net": 149.7625,
+    "expected_net_se": 19.463452568813107,
+    "p_net_loss": 0.728,
+    "expected_fees_to_first_payout": 1893.3823529411764
+   },
+   "adverse": {
+    "p_payout": 0.20875,
+    "p_payout_ci": [
+     0.1964374484323824,
+     0.2216214478036724
+    ],
+    "p_fail_before_payout": 0.7085,
+    "p_breach_before_payout": 0.65825,
+    "p_open": 0.08275,
+    "p_consistency_delay": 0.402,
+    "days_to_payout": {
+     "p10": 71.4,
+     "median": 208.0,
+     "p90": 556.0
+    },
+    "payouts_per_account": 0.267,
+    "mean_cash": 480.825,
+    "median_cash": 0.0,
+    "expected_net": -34.175,
+    "expected_net_se": 16.42778567987025,
+    "p_net_loss": 0.79125,
+    "expected_fees_to_first_payout": 2467.065868263473
+   },
+   "half_edge": {
+    "p_payout": 0.11025,
+    "p_payout_ci": [
+     0.10091520663703453,
+     0.12033270686683634
+    ],
+    "p_fail_before_payout": 0.829,
+    "p_breach_before_payout": 0.787,
+    "p_open": 0.06075,
+    "p_consistency_delay": 0.296,
+    "days_to_payout": {
+     "p10": 59.0,
+     "median": 177.0,
+     "p90": 523.0
+    },
+    "payouts_per_account": 0.123,
+    "mean_cash": 221.4,
+    "median_cash": 0.0,
+    "expected_net": -293.6,
+    "expected_net_se": 10.45205769214847,
+    "p_net_loss": 0.88975,
+    "expected_fees_to_first_payout": 4671.201814058957
+   },
+   "no_edge": {
+    "p_payout": 0.032,
+    "p_payout_ci": [
+     0.02697889519649172,
+     0.03791917669526343
+    ],
+    "p_fail_before_payout": 0.94825,
+    "p_breach_before_payout": 0.92175,
+    "p_open": 0.01975,
+    "p_consistency_delay": 0.1685,
+    "days_to_payout": {
+     "p10": 41.7,
+     "median": 117.0,
+     "p90": 319.79999999999995
+    },
+    "payouts_per_account": 0.033,
+    "mean_cash": 59.4,
+    "median_cash": 0.0,
+    "expected_net": -455.6,
+    "expected_net_se": 5.2409836862940145,
+    "p_net_loss": 0.968,
+    "expected_fees_to_first_payout": 16093.75
+   }
+  },
+  "direct | 3 MNQ": {
+   "baseline": {
+    "p_payout": 0.208,
+    "p_payout_ci": [
+     0.19570482888837423,
+     0.22085550656545583
+    ],
+    "p_fail_before_payout": 0.731,
+    "p_breach_before_payout": 0.694,
+    "p_open": 0.061,
+    "p_consistency_delay": 0.4025,
+    "days_to_payout": {
+     "p10": 67.0,
+     "median": 195.5,
+     "p90": 585.5999999999999
+    },
+    "payouts_per_account": 0.28475,
+    "mean_cash": 513.1125,
+    "median_cash": 0.0,
+    "expected_net": -1.8875,
+    "expected_net_se": 17.763717849480088,
+    "p_net_loss": 0.792,
+    "expected_fees_to_first_payout": 2475.961538461538
+   },
+   "adverse": {
+    "p_payout": 0.157,
+    "p_payout_ci": [
+     0.1460554039233521,
+     0.16860279833919492
+    ],
+    "p_fail_before_payout": 0.78675,
+    "p_breach_before_payout": 0.7535,
+    "p_open": 0.05625,
+    "p_consistency_delay": 0.35375,
+    "days_to_payout": {
+     "p10": 63.0,
+     "median": 180.0,
+     "p90": 545.0
+    },
+    "payouts_per_account": 0.204,
+    "mean_cash": 367.3125,
+    "median_cash": 0.0,
+    "expected_net": -147.6875,
+    "expected_net_se": 14.812428500618577,
+    "p_net_loss": 0.843,
+    "expected_fees_to_first_payout": 3280.254777070064
+   },
+   "half_edge": {
+    "p_payout": 0.0845,
+    "p_payout_ci": [
+     0.07627405025194602,
+     0.09352327639554173
+    ],
+    "p_fail_before_payout": 0.87525,
+    "p_breach_before_payout": 0.84675,
+    "p_open": 0.04025,
+    "p_consistency_delay": 0.279,
+    "days_to_payout": {
+     "p10": 52.7,
+     "median": 168.0,
+     "p90": 514.8000000000001
+    },
+    "payouts_per_account": 0.09425,
+    "mean_cash": 169.65,
+    "median_cash": 0.0,
+    "expected_net": -345.35,
+    "expected_net_se": 9.260249422936727,
+    "p_net_loss": 0.9155,
+    "expected_fees_to_first_payout": 6094.674556213018
+   },
+   "no_edge": {
+    "p_payout": 0.02225,
+    "p_payout_ci": [
+     0.01811671171886844,
+     0.027300070003964942
+    ],
+    "p_fail_before_payout": 0.96225,
+    "p_breach_before_payout": 0.94275,
+    "p_open": 0.0155,
+    "p_consistency_delay": 0.1835,
+    "days_to_payout": {
+     "p10": 39.6,
+     "median": 105.0,
+     "p90": 303.0
+    },
+    "payouts_per_account": 0.02325,
+    "mean_cash": 41.85,
+    "median_cash": 0.0,
+    "expected_net": -473.15,
+    "expected_net_se": 4.473772946294883,
+    "p_net_loss": 0.97775,
+    "expected_fees_to_first_payout": 23146.06741573034
+   }
+  },
+  "pro | 1 MNQ": {
+   "baseline": {
+    "p_payout": 0.30375,
+    "p_payout_ci": [
+     0.28969218697384047,
+     0.31818440834401623
+    ],
+    "p_fail_before_payout": 0.57,
+    "p_breach_before_payout": 0.46225,
+    "p_open": 0.12625,
+    "p_consistency_delay": 0.30875,
+    "days_to_payout": {
+     "p10": 271.4,
+     "median": 470.0,
+     "p90": 694.0
+    },
+    "payouts_per_account": 0.57625,
+    "mean_cash": 667.7608345792539,
+    "median_cash": 0.0,
+    "expected_net": 487.7608345792539,
+    "expected_net_se": 21.348128468584328,
+    "p_net_loss": 0.69625,
+    "expected_fees_to_first_payout": 468.8148148148148,
+    "p_pass": 0.61475,
+    "p_payout_given_pass": 0.4941032940219601,
+    "days_to_pass_median": 243.0
+   },
+   "adverse": {
+    "p_payout": 0.20425,
+    "p_payout_ci": [
+     0.19204271195898834,
+     0.21702481958371797
+    ],
+    "p_fail_before_payout": 0.67175,
+    "p_breach_before_payout": 0.57175,
+    "p_open": 0.124,
+    "p_consistency_delay": 0.22,
+    "days_to_payout": {
+     "p10": 272.0,
+     "median": 473.0,
+     "p90": 677.4
+    },
+    "payouts_per_account": 0.3585,
+    "mean_cash": 405.1971117399505,
+    "median_cash": 0.0,
+    "expected_net": 225.19711173995043,
+    "expected_net_se": 16.527967952762094,
+    "p_net_loss": 0.79575,
+    "expected_fees_to_first_payout": 670.891064871481,
+    "p_pass": 0.529,
+    "p_payout_given_pass": 0.3861058601134216,
+    "days_to_pass_median": 250.0
+   },
+   "half_edge": {
+    "p_payout": 0.074,
+    "p_payout_ci": [
+     0.06628997116129305,
+     0.08252750453504816
+    ],
+    "p_fail_before_payout": 0.846,
+    "p_breach_before_payout": 0.7635,
+    "p_open": 0.08,
+    "p_consistency_delay": 0.07975,
+    "days_to_payout": {
+     "p10": 280.0,
+     "median": 469.5,
+     "p90": 674.5
+    },
+    "payouts_per_account": 0.113,
+    "mean_cash": 122.29624773784299,
+    "median_cash": 0.0,
+    "expected_net": -57.70375226215699,
+    "expected_net_se": 8.63858017459283,
+    "p_net_loss": 0.926,
+    "expected_fees_to_first_payout": 1756.7027027027027,
+    "p_pass": 0.34125,
+    "p_payout_given_pass": 0.21684981684981686,
+    "days_to_pass_median": 262.0
+   },
+   "no_edge": {
+    "p_payout": 0.01125,
+    "p_payout_ci": [
+     0.008418549869237022,
+     0.015019340380966681
+    ],
+    "p_fail_before_payout": 0.968,
+    "p_breach_before_payout": 0.91125,
+    "p_open": 0.02075,
+    "p_consistency_delay": 0.014,
+    "days_to_payout": {
+     "p10": 261.6,
+     "median": 442.0,
+     "p90": 604.2
+    },
+    "payouts_per_account": 0.01375,
+    "mean_cash": 12.867238896380709,
+    "median_cash": 0.0,
+    "expected_net": -167.1327611036193,
+    "expected_net_se": 2.296016269611903,
+    "p_net_loss": 0.98875,
+    "expected_fees_to_first_payout": 11254.0,
+    "p_pass": 0.117,
+    "p_payout_given_pass": 0.09615384615384616,
+    "days_to_pass_median": 233.0
+   }
+  },
+  "pro | 2 MNQ": {
+   "baseline": {
+    "p_payout": 0.21225,
+    "p_payout_ci": [
+     0.19985719205493627,
+     0.22519498783150071
+    ],
+    "p_fail_before_payout": 0.784,
+    "p_breach_before_payout": 0.7475,
+    "p_open": 0.00375,
+    "p_consistency_delay": 0.224,
+    "days_to_payout": {
+     "p10": 92.0,
+     "median": 184.0,
+     "p90": 374.20000000000005
+    },
+    "payouts_per_account": 0.48625,
+    "mean_cash": 826.9386528144427,
+    "median_cash": 0.0,
+    "expected_net": 646.9386528144428,
+    "expected_net_se": 33.19228326010679,
+    "p_net_loss": 0.78775,
+    "expected_fees_to_first_payout": 647.6395759717313,
+    "p_pass": 0.4725,
+    "p_payout_given_pass": 0.4492063492063492,
+    "days_to_pass_median": 78.0
+   },
+   "adverse": {
+    "p_payout": 0.15875,
+    "p_payout_ci": [
+     0.14775293256607797,
+     0.17040191152166012
+    ],
+    "p_fail_before_payout": 0.838,
+    "p_breach_before_payout": 0.80525,
+    "p_open": 0.00325,
+    "p_consistency_delay": 0.172,
+    "days_to_payout": {
+     "p10": 88.0,
+     "median": 185.0,
+     "p90": 364.4000000000001
+    },
+    "payouts_per_account": 0.32425,
+    "mean_cash": 530.4378274520266,
+    "median_cash": 0.0,
+    "expected_net": 350.43782745202657,
+    "expected_net_se": 25.55557672315958,
+    "p_net_loss": 0.84125,
+    "expected_fees_to_first_payout": 847.7007874015748,
+    "p_pass": 0.41025,
+    "p_payout_given_pass": 0.3869591712370506,
+    "days_to_pass_median": 76.0
+   },
+   "half_edge": {
+    "p_payout": 0.07825,
+    "p_payout_ci": [
+     0.07032591485382284,
+     0.08698340527512531
+    ],
+    "p_fail_before_payout": 0.9195,
+    "p_breach_before_payout": 0.8915,
+    "p_open": 0.00225,
+    "p_consistency_delay": 0.091,
+    "days_to_payout": {
+     "p10": 85.2,
+     "median": 183.0,
+     "p90": 331.00000000000006
+    },
+    "payouts_per_account": 0.12625,
+    "mean_cash": 182.6154666735557,
+    "median_cash": 0.0,
+    "expected_net": 2.615466673555712,
+    "expected_net_se": 13.235171367484353,
+    "p_net_loss": 0.92175,
+    "expected_fees_to_first_payout": 1664.223642172524,
+    "p_pass": 0.3075,
+    "p_payout_given_pass": 0.25447154471544714,
+    "days_to_pass_median": 73.0
+   },
+   "no_edge": {
+    "p_payout": 0.0215,
+    "p_payout_ci": [
+     0.017442911671376772,
+     0.02647530926923186
+    ],
+    "p_fail_before_payout": 0.97825,
+    "p_breach_before_payout": 0.95675,
+    "p_open": 0.00025,
+    "p_consistency_delay": 0.02925,
+    "days_to_payout": {
+     "p10": 76.0,
+     "median": 156.0,
+     "p90": 291.5
+    },
+    "payouts_per_account": 0.027,
+    "mean_cash": 32.912136807307256,
+    "median_cash": 0.0,
+    "expected_net": -147.08786319269274,
+    "expected_net_se": 4.500168916711236,
+    "p_net_loss": 0.9785,
+    "expected_fees_to_first_payout": 5914.465116279071,
+    "p_pass": 0.18275,
+    "p_payout_given_pass": 0.11764705882352941,
+    "days_to_pass_median": 67.0
+   }
+  },
+  "pro | 3 MNQ": {
+   "baseline": {
+    "p_payout": 0.152,
+    "p_payout_ci": [
+     0.14120805333664302,
+     0.1634597437110723
+    ],
+    "p_fail_before_payout": 0.84675,
+    "p_breach_before_payout": 0.82975,
+    "p_open": 0.00125,
+    "p_consistency_delay": 0.1665,
+    "days_to_payout": {
+     "p10": 49.0,
+     "median": 105.5,
+     "p90": 242.30000000000007
+    },
+    "payouts_per_account": 0.34625,
+    "mean_cash": 647.0403229648542,
+    "median_cash": 0.0,
+    "expected_net": 467.0403229648542,
+    "expected_net_se": 31.46627702443312,
+    "p_net_loss": 0.848,
+    "expected_fees_to_first_payout": 882.9473684210527,
+    "p_pass": 0.41325,
+    "p_payout_given_pass": 0.367816091954023,
+    "days_to_pass_median": 39.0
+   },
+   "adverse": {
+    "p_payout": 0.11625,
+    "p_payout_ci": [
+     0.10668298493146691,
+     0.126553414830202
+    ],
+    "p_fail_before_payout": 0.883,
+    "p_breach_before_payout": 0.8665,
+    "p_open": 0.00075,
+    "p_consistency_delay": 0.13575,
+    "days_to_payout": {
+     "p10": 45.400000000000006,
+     "median": 103.0,
+     "p90": 244.60000000000002
+    },
+    "payouts_per_account": 0.24125,
+    "mean_cash": 439.85403443156173,
+    "median_cash": 0.0,
+    "expected_net": 259.85403443156173,
+    "expected_net_se": 24.98189207254675,
+    "p_net_loss": 0.88375,
+    "expected_fees_to_first_payout": 1137.8709677419354,
+    "p_pass": 0.366,
+    "p_payout_given_pass": 0.3176229508196721,
+    "days_to_pass_median": 38.0
+   },
+   "half_edge": {
+    "p_payout": 0.0665,
+    "p_payout_ci": [
+     0.05918707447796223,
+     0.07464479339613149
+    ],
+    "p_fail_before_payout": 0.9325,
+    "p_breach_before_payout": 0.91925,
+    "p_open": 0.001,
+    "p_consistency_delay": 0.083,
+    "days_to_payout": {
+     "p10": 42.0,
+     "median": 95.5,
+     "p90": 203.5
+    },
+    "payouts_per_account": 0.10875,
+    "mean_cash": 181.0024962666837,
+    "median_cash": 0.0,
+    "expected_net": 1.00249626668368,
+    "expected_net_se": 14.10806011385954,
+    "p_net_loss": 0.9335,
+    "expected_fees_to_first_payout": 1948.7368421052631,
+    "p_pass": 0.2935,
+    "p_payout_given_pass": 0.22657580919931858,
+    "days_to_pass_median": 36.0
+   },
+   "no_edge": {
+    "p_payout": 0.02425,
+    "p_payout_ci": [
+     0.01991987736365025,
+     0.029493066445115807
+    ],
+    "p_fail_before_payout": 0.9755,
+    "p_breach_before_payout": 0.96225,
+    "p_open": 0.00025,
+    "p_consistency_delay": 0.03975,
+    "days_to_payout": {
+     "p10": 41.6,
+     "median": 82.0,
+     "p90": 199.00000000000003
+    },
+    "payouts_per_account": 0.031,
+    "mean_cash": 45.474894901090885,
+    "median_cash": 0.0,
+    "expected_net": -134.5251050989091,
+    "expected_net_se": 5.759969955933835,
+    "p_net_loss": 0.97575,
+    "expected_fees_to_first_payout": 5249.876288659793,
+    "p_pass": 0.20225,
+    "p_payout_given_pass": 0.11990111248454882,
+    "days_to_pass_median": 32.0
+   }
+  }
+ },
+ "best_path": "pro | 2 MNQ",
+ "stages": {
+  "single_strategy": false,
+  "multiple_testing": false,
+  "payout": false
+ },
+ "status": "FAIL",
+ "reasons": [
+  "deflated Sharpe probability = 0.001 (limit 0.95)",
+  "family-wise SPA p-value = 0.819 (limit 0.1)",
+  "mean R without the best 5% of trades = -0.054 (limit 0)",
+  "pro | 2 MNQ: P(payout) = 0.212 (limit 0.6)",
+  "pro | 2 MNQ: P(account lost before payout) = 0.784 (limit 0.35)",
+  "pro | 2 MNQ: P(payout) at adverse costs = 0.159 (limit 0.5)"
+ ],
+ "gates": [
+  {
+   "name": "OOS mean net R, 95% CI low",
+   "value": 0.03596681073856585,
+   "limit": 0.0,
+   "ok": true
+  },
+  {
+   "name": "OOS profit factor",
+   "value": 1.3679083434986272,
+   "limit": 1.1,
+   "ok": true
+  },
+  {
+   "name": "OOS mean R at adverse costs",
+   "value": 0.14900572806736342,
+   "limit": 0.0,
+   "ok": true
+  },
+  {
+   "name": "deflated Sharpe probability",
+   "value": 0.0008007592702411712,
+   "limit": 0.95,
+   "ok": false
+  },
+  {
+   "name": "family-wise SPA p-value",
+   "value": 0.8185,
+   "limit": 0.1,
+   "ok": false
+  },
+  {
+   "name": "share of positive years",
+   "value": 0.8333333333333334,
+   "limit": 0.6,
+   "ok": true
+  },
+  {
+   "name": "worst regime mean R",
+   "value": 0.06936619210263811,
+   "limit": -0.1,
+   "ok": true
+  },
+  {
+   "name": "share of grid that is profitable",
+   "value": 1.0,
+   "limit": 0.6,
+   "ok": true
+  },
+  {
+   "name": "random-direction p-value",
+   "value": 0.004975124378109453,
+   "limit": 0.05,
+   "ok": true
+  },
+  {
+   "name": "mean R without the best 5% of trades",
+   "value": -0.05390133404706816,
+   "limit": 0.0,
+   "ok": false
+  },
+  {
+   "name": "pro | 2 MNQ: P(payout)",
+   "value": 0.21225,
+   "limit": 0.6,
+   "ok": false
+  },
+  {
+   "name": "pro | 2 MNQ: P(account lost before payout)",
+   "value": 0.784,
+   "limit": 0.35,
+   "ok": false
+  },
+  {
+   "name": "pro | 2 MNQ: P(payout) at adverse costs",
+   "value": 0.15875,
+   "limit": 0.5,
+   "ok": false
+  },
+  {
+   "name": "pro | 2 MNQ: P(payout) above no-edge control",
+   "value": 0.19075,
+   "limit": 0.1,
+   "ok": true
+  },
+  {
+   "name": "pro | 2 MNQ: expected net cash if half the edge is real",
+   "value": 2.615466673555712,
+   "limit": 0.0,
+   "ok": true
+  }
+ ],
+ "trials_counted": 432
+}

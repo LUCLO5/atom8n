@@ -1,0 +1,50 @@
+experiment: EXP-312
+batch: C
+kind: combination of existing strategies
+hypothesis: Diversifying across weakly correlated strategies raises the Sharpe ratio enough to clear the evidence
+  bar.
+why_now: The best single strategy has an annual Sharpe ratio near 1.5. EXP-300 showed about 2.65 is needed. Combination
+  is the only realistic route left on this data. If it fails, more single rules on the same bars cannot succeed
+  either.
+rules: Each year, rank all 81 strategies by t-statistic over the previous four years (one day purged), keep the
+  best k with pairwise correlation under 0.5, trade them side by side at equal risk for the next year.
+parameters:
+  k:
+  - 3
+  - 6
+  - 12
+max_configurations: 3
+data:
+  development:
+  - '2013-01-01'
+  - '2018-12-31'
+  validation_reused:
+  - '2019-01-01'
+  - '2022-12-31'
+  holdout: sealed, not accessed
+position_sizing:
+- 1 MNQ
+- 2 MNQ
+- 3 MNQ
+known_limit: The payout simulator books simultaneous trades one after another, which understates joint drawdown.
+  Payout figures here are optimistic.
+statistics:
+  min_trades: 200
+  mean_net_r_ci95_low_above: 0.0
+  profit_factor_min: 1.1
+  adverse_cost_mean_r_above: 0.0
+  deflated_sharpe_min: 0.95
+  spa_p_max: 0.1
+  positive_year_share_min: 0.6
+  worst_regime_mean_r_above: -0.1
+  neighbour_positive_share_min: 0.6
+  random_direction_p_max: 0.05
+  mean_r_without_best_5pct_above: 0.0
+account_success:
+  p_payout_min: 0.6
+  p_fail_before_payout_max: 0.35
+  adverse_p_payout_min: 0.5
+  p_payout_over_no_edge_min: 0.1
+  half_edge_expected_net_above: 0.0
+reject_if: deflated Sharpe probability under 0.95 for the best k
+stop_after: 3 configurations, one judgement

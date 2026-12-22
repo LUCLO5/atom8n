@@ -212,6 +212,36 @@ def afternoon_extreme(s: Sessions, f: Features, p: P) -> Signals:
     return Signals(_at(f, RTH_OPEN + q, side, 0.15, slot(14, 59), p["target_r"]))
 
 
+# ---- batch C: a calendar premium known in advance -------------------------------------------------------------
+def month_position(dates: np.ndarray) -> np.ndarray:
+    """+1, +2, ... from the first exchange day of the month; -1 is the last. Uses the published holiday calendar only."""
+    import calendar as cal
+    import datetime as dt
+
+    from ..calendar import is_standard_day
+
+    # early closes are trading days too, so only full closures would shift this count; the difference is at most one day
+    out = np.zeros(len(dates), int)
+    cache: dict[tuple[int, int], list[dt.date]] = {}
+    for i, d in enumerate(dates.astype("datetime64[D]").astype(object)):
+        key = (d.year, d.month)
+        if key not in cache:
+            n = cal.monthrange(*key)[1]
+            cache[key] = [x for x in (dt.date(*key, j) for j in range(1, n + 1)) if is_standard_day(x)]
+        days = cache[key]
+        if d in days:
+            k = days.index(d)
+            out[i] = k + 1 if k < 8 else k - len(days)
+    return out
+
+
+def turn_of_month(s: Sessions, f: Features, p: P) -> Signals:
+    m = month_position(s.dates)
+    before, after = {"-1 to +3": (1, 3), "-2 to +4": (2, 4)}[p["window"]]
+    on = ((m < 0) & (m >= -before)) | ((m > 0) & (m <= after))
+    return Signals(_at(f, RTH_OPEN + 4, on.astype(float), p["stop_atr"], slot(14, 59)))
+
+
 N = "session diversification"
 
 
@@ -258,4 +288,10 @@ BATCH_B = [
        "A market that holds its extreme into midday has not found opposing interest.", "Price in the top or bottom 15% of a range over 0.5 ATR at 11:30 or 12:30 CT.",
        "0.15 ATR stop. None or 1.5R target. Exit 14:59 CT.", "Trend days", source="Original; the midday observation came from the counted 2013-2018 exploration"),
 ]
-LIBRARY3: list[Strategy] = [*BATCH_A, *BATCH_B]
+BATCH_C = [
+    _s("turn_of_month", "Turn-of-month premium", "calendar premium", turn_of_month, dict(window=["-1 to +3", "-2 to +4"], stop_atr=[0.3, 0.5]),
+       "Salaries and fund flows arrive at month end. The dates are known in advance and the effect was published long before this sample.",
+       "Buy at 8:35 CT on the last one or two and first three or four trading days of the month.", "ATR stop. Exit 14:59 CT.", "All",
+       source="McConnell & Xu, Equity Returns at the Turn of the Month, FAJ 64(2), 2008"),
+]
+LIBRARY3: list[Strategy] = [*BATCH_A, *BATCH_B, *BATCH_C]

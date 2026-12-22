@@ -1,0 +1,58 @@
+experiment: EXP-313
+batch: C
+strategy: turn_of_month
+title: Turn-of-month premium
+hypothesis: Salaries and fund flows arrive at month end. The dates are known in advance and the effect was published
+  long before this sample.
+why_now: A premium with outside evidence and dates fixed in advance. It does not depend on any price pattern tried
+  so far.
+entry: Buy at 8:35 CT on the last one or two and first three or four trading days of the month.
+exit: ATR stop. Exit 14:59 CT.
+conditions: All
+proxies: none
+source: McConnell & Xu, Equity Returns at the Turn of the Month, FAJ 64(2), 2008
+data:
+  development:
+  - '2013-01-01'
+  - '2018-12-31'
+  validation_reused:
+  - '2019-01-01'
+  - '2022-12-31'
+  holdout: sealed, not accessed
+parameters:
+  window:
+  - -1 to +3
+  - -2 to +4
+  stop_atr:
+  - 0.3
+  - 0.5
+max_configurations: 4
+search: exhaustive over the grid above; nothing else
+max_trades_per_day: 1
+position_sizing:
+- 1 MNQ
+- 2 MNQ
+- 3 MNQ
+costs: configs/costs.yaml baseline; adverse and severe reported
+execution: next bar open for market orders; stop before target; NQ prices used for MNQ
+statistics:
+  min_trades: 200
+  mean_net_r_ci95_low_above: 0.0
+  profit_factor_min: 1.1
+  adverse_cost_mean_r_above: 0.0
+  deflated_sharpe_min: 0.95
+  spa_p_max: 0.1
+  positive_year_share_min: 0.6
+  worst_regime_mean_r_above: -0.1
+  neighbour_positive_share_min: 0.6
+  random_direction_p_max: 0.05
+  mean_r_without_best_5pct_above: 0.0
+account_success:
+  p_payout_min: 0.6
+  p_fail_before_payout_max: 0.35
+  adverse_p_payout_min: 0.5
+  p_payout_over_no_edge_min: 0.1
+  half_edge_expected_net_above: 0.0
+reject_if: any statistical or payout gate is missed
+stop_after: 4 configurations, one judgement
+source_hash: 79f5c34bb1c62405
