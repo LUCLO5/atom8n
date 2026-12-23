@@ -9,7 +9,7 @@
 - **Provisional no-go** on funding or building any of the four existing strategies under standard E. The owner has accepted this.
 - **The target is not impossible.** It is unlikely to be *shown* for these four within a practical time. A strategy with a true Sharpe near 2.2 to 2.6 could show it in five years.
 - **A better test helps little.** A better candidate, or a smaller dollar risk per trade, helps a lot.
-- **Next action:** approve a small, free, paper-only screen for materially different ideas (section 5). It ends the project cheaply if nothing qualifies.
+- **The paper screen found no qualifying idea** (section 5). Recommended next action: stop, and reopen only on the conditions in section 4.
 
 ## 1. Decision E: the joint claim
 
@@ -134,7 +134,7 @@ Any one of these, without changing the 60%, 35% or 95%:
 
 ## 5. Proposed next phase: a requirements-first search
 
-**Not approved.** The aim is to find a materially different candidate, or stop cheaply. Each stage needs its own approval, and passing one does not authorise the next.
+**Stage 1 was approved and is done: all eight ideas were rejected, so the search stops** ([paper screen](PAPER_SCREEN.md)). Stages 2 to 5 were never approved. The aim was to find a materially different candidate, or stop cheaply. Each stage needs its own approval, and passing one does not authorise the next.
 
 | Stage | What happens | Limit | Continue only if |
 |---|---|---|---|
@@ -240,7 +240,7 @@ Each stage starts only when the one before it is complete.
 | # | Stage | Status |
 |--:|---|---|
 | 0 | Payout standard, E | **Approved in principle.** Final wording proposed in section 1 |
-| 1 | Search for a different candidate, section 5 | **Needs approval.** Everything below waits for it |
+| 1 | Search for a different candidate, section 5 | **Stopped at the paper screen: no-go.** Everything below is on hold |
 | 2 | Independent review of the statistics, including E | Brief drafted, nobody contacted. On hold |
 | 3 | Rules approved: B, C, cap, inputs, repairs R1 to R6 | Pending |
 | 4 | Data source and execution feasibility | Not started, needs approval |
